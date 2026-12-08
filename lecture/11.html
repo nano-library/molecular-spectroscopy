@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Mass Spectrometry</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="10.html" rel="prev">\(\leftarrow\) <sup>13</sup>C NMR</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="12.html" rel="next">Structure Interpretation \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Mass Spectrometry</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+<style>
+  .ms-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 0.96rem;
+  }
+  .ms-table th,
+  .ms-table td {
+    border: 1px solid var(--rule);
+    padding: 0.45rem 0.65rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .ms-table thead th,
+  .ms-table tbody th,
+  .ms-table tr:first-child th,
+  .ms-table tr:first-child td,
+  .ms-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<h3>Mass Spectrometry (MS): Fundamentals and Instrumentation</h3>
+
+<p>
+Unlike optical techniques such as IR, Raman, UV–Vis, or NMR spectroscopy, <strong>Mass Spectrometry (MS)</strong> is <em>spectrometry</em> rather than <em>spectroscopy</em> because it <strong>does not involve the absorption or emission of quantized electromagnetic energy</strong> (\(h\nu\)) between discrete molecular energy states. Instead, neutral sample molecules are ionized in the gas phase, fragmented into smaller ions, and separated according to their <strong>mass-to-charge ratio (\(m/z\))</strong>.
+</p>
+
+<h4>Electron Ionization Mass Spectrometry (EI-MS)</h4>
+
+<ol>
+  <li><strong>Electron Ionization (\(e^-\) Bombardment):</strong> Vaporized neutral sample molecules (\(\mathrm{M}\)) are bombarded with a beam of high-energy ionizing electrons (\(e^-\), typically \(70\ \text{eV}\)), knocking out a valence electron to generate a positively charged radical cation called the <strong>molecular ion (\([\mathrm{M}]^{+\bullet}\) or \(\mathrm{M}^+\))</strong>:
+    \[
+    \mathrm{M} + e^- \longrightarrow [\mathrm{M}]^{+\bullet} + 2e^-
+    \]
+  </li>
+  <li><strong>Bond Cleavage and Fragmentation:</strong> Excess internal energy imparted during ionization breaks chemical bonds, producing smaller positively charged fragment ions (\(m_1^+, m_2^+\)), neutral radicals/molecules, and occasionally multiply charged ions (\(m_1^{2+}\)).</li>
+  <li><strong>Mass Analysis and Detection:</strong> Electric and magnetic fields deflect ions according to their mass-to-charge ratio \(m/z\). Since most ions carry a single positive charge (\(z = 1\)), \(m/z\) numerically equals the ion mass \(m\) in Daltons (\(\text{Da}\)).</li>
+</ol>
+
+<h4>Key Features of a Mass Spectrum</h4>
+
+<ul>
+  <li><strong>Base Peak (\(100\%\) Relative Intensity):</strong> The most intense peak in the mass spectrum is assigned a relative intensity of \(100\%\), and all other peak heights are normalized relative to it. The base peak corresponds to the <strong>most stable, most abundant ion</strong> reaching the detector.</li>
+  <li><strong>Molecular Ion Peak (\([\mathrm{M}]^{+\bullet}\)):</strong> Formed when a molecule is ionized without breaking any covalent bonds. It normally appears at the highest \(m/z\) value (excluding heavier isotopic satellites) and directly gives the <strong>molecular weight</strong> of the compound.</li>
+  <li><strong>Limitation for Constitutional Isomers:</strong> Constitutional isomers share the same molecular formula and therefore exhibit the exact same molecular ion \(m/z\) value—for example, 1-propanol (\(\mathrm{CH_3CH_2CH_2OH}\)) and 2-propanol (\(\mathrm{(CH_3)_2CHOH}\)) both have formula \(\mathrm{C_3H_8O}\) and show \(M^+\) at \(m/z = 3(12) + 8(1) + 1(16) = 60\). Isomers must instead be distinguished by their fragmentation patterns.</li>
+</ul>
+
+<svg id="svg-ms-principle-and-ch3cl" viewBox="0 0 720 330" width="100%" role="img"
+     aria-label="Electron ionization mass spectrometer principle and mass spectrum of chloromethane showing m/z 15, 35, and 3:1 molecular ion peaks at m/z 50 and 52"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ms-principle-and-ch3cl .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-principle-and-ch3cl .sub    { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-principle-and-ch3cl .axtxt  { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-principle-and-ch3cl .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ms-principle-and-ch3cl .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-ms-principle-and-ch3cl-head-txt); }
+    #svg-ms-principle-and-ch3cl .box    { stroke: var(--text); stroke-width: 1.6; fill: var(--code-bg); }
+    #svg-ms-principle-and-ch3cl .plate  { stroke: var(--text); stroke-width: 2; fill: none; }
+    #svg-ms-principle-and-ch3cl .ebeam  { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-end: url(#svg-ms-principle-and-ch3cl-head-acc); }
+    #svg-ms-principle-and-ch3cl .ion    { stroke: var(--link); stroke-width: 1.7; fill: none; marker-end: url(#svg-ms-principle-and-ch3cl-head-lnk); }
+    #svg-ms-principle-and-ch3cl .pk-f   { stroke: var(--link); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+    #svg-ms-principle-and-ch3cl .pk-m   { stroke: var(--accent); stroke-width: 2.6; fill: none; stroke-linecap: round; }
+    #svg-ms-principle-and-ch3cl .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-ms-principle-and-ch3cl .head-txt { fill: var(--text); }
+    #svg-ms-principle-and-ch3cl .head-acc { fill: var(--accent); }
+    #svg-ms-principle-and-ch3cl .head-lnk { fill: var(--link); }
+    #svg-ms-principle-and-ch3cl .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                          font: 14.5px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ms-principle-and-ch3cl .lbl.left { justify-content: flex-start; }
+    #svg-ms-principle-and-ch3cl .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-ms-principle-and-ch3cl .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-ms-principle-and-ch3cl .lbl.sm   { font-size: 13.5px; }
+  </style>
+  <defs>
+    <marker id="svg-ms-principle-and-ch3cl-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ms-principle-and-ch3cl-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ms-principle-and-ch3cl-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Electron Ionization (EI-MS) and Chlorine Isotope Signature in CH₃Cl</text>
+  <line class="div" x1="340" y1="42" x2="340" y2="314"/>
+
+  <!-- Left Panel: EI-MS Ionization & Deflection -->
+  <text class="sub" x="170" y="56">EI-MS Ionization &amp; m/z Separation</text>
+
+  <!-- Ionizing electron beam -->
+  <line class="ebeam" x1="28" y1="104" x2="84" y2="144"/>
+  <foreignObject x="16" y="76" width="96" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\text{Ionizing } e^-\)</div>
+  </foreignObject>
+
+  <!-- Sample Box -->
+  <rect class="box" x="62" y="148" width="66" height="24" rx="2"/>
+  <text class="axtxt" x="95" y="165">Sample</text>
+
+  <!-- Fragment rays -->
+  <line class="ion" x1="128" y1="152" x2="196" y2="114"/>
+  <line class="ion" x1="128" y1="160" x2="202" y2="144"/>
+  <line class="ion" x1="128" y1="168" x2="196" y2="174"/>
+
+  <foreignObject x="200" y="96" width="124" height="44" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm" style="flex-direction:column;align-items:flex-start;">
+      <span>\(\text{Fragments } m_1, m_2, m_3\)</span>
+      <span>\(m_1^+,\ m_1^{2+}\ (z = 1, 2)\)</span>
+    </div>
+  </foreignObject>
+
+  <!-- Deflection Analyzer Plates -->
+  <line class="plate" x1="88" y1="214" x2="148" y2="214"/>
+  <line class="plate" x1="88" y1="246" x2="148" y2="246"/>
+  <path class="ion" d="M 62 230 L 116 230 Q 146 230, 168 258"/>
+  <foreignObject x="174" y="218" width="144" height="36" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm" style="flex-direction:column;align-items:flex-start;">
+      <span>\(\text{Deflection by } m/z\)</span>
+      <span>\((\text{typically } z = 1)\)</span>
+    </div>
+  </foreignObject>
+
+  <text class="cap" x="170" y="298">Mass spectrometry separates ions by m/z</text>
+
+  <!-- Right Panel: CH3Cl Mass Spectrum -->
+  <text class="sub" x="530" y="56">Mass Spectrum of Chloromethane (CH₃Cl)</text>
+
+  <line class="axis" x1="418" y1="234" x2="418" y2="78"/>
+  <line class="axis" x1="418" y1="234" x2="692" y2="234"/>
+  <text class="axtxt" x="380" y="146">Relative</text>
+  <text class="axtxt" x="380" y="164">Intensity</text>
+
+  <!-- Peaks: m/z 15 (CH3+), m/z 35 (35Cl+), m/z 50 (M+, 35Cl), m/z 52 (M+2, 37Cl) -->
+  <line class="pk-f" x1="468" y1="234" x2="468" y2="112"/>
+  <line class="pk-f" x1="544" y1="234" x2="544" y2="204"/>
+  <line class="pk-m" x1="612" y1="234" x2="612" y2="116"/>
+  <line class="pk-m" x1="628" y1="234" x2="628" y2="195"/>
+
+  <!-- Peak Labels -->
+  <foreignObject x="444" y="86" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3^+}\)</div>
+  </foreignObject>
+  <foreignObject x="520" y="178" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(^{35}\mathrm{Cl^+}\)</div>
+  </foreignObject>
+  <foreignObject x="574" y="88" width="84" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\([\mathrm{M}]^+\ (^{35}\mathrm{Cl})\)</div>
+  </foreignObject>
+  <foreignObject x="632" y="172" width="76" height="36" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc sm" style="flex-direction:column;align-items:flex-start;">
+      <span>\([\mathrm{M}+2]^+\ (^{37}\mathrm{Cl})\)</span>
+      <span>\(\text{Ratio } 3 : 1\)</span>
+    </div>
+  </foreignObject>
+
+  <!-- m/z ticks -->
+  <foreignObject x="456" y="238" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(15\)</div></foreignObject>
+  <foreignObject x="532" y="238" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(35\)</div></foreignObject>
+  <foreignObject x="598" y="238" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(50\)</div></foreignObject>
+  <foreignObject x="622" y="238" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(52\)</div></foreignObject>
+  <foreignObject x="536" y="262" width="38" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m/z\)</div></foreignObject>
+
+  <text class="cap" x="530" y="298">M⁺ (50) and [M+2]⁺ (52) in 3 : 1 ratio confirm 1 Cl</text>
+</svg>
+
+<h4>Fragment Ion Stability and Peak Intensity</h4>
+
+<p>
+In mass spectrometry, <strong>peak intensity is governed directly by fragment ion stability</strong>:
+</p>
+
+<ul>
+  <li><strong>High stability \(\implies\) High probability of reaching the detector \(\implies\) Intense peak (Base Peak).</strong></li>
+  <li><strong>Low stability \(\implies\) Low probability of reaching the detector (rapid further fragmentation) \(\implies\) Weak peak.</strong></li>
+</ul>
+
+<p>
+<strong>Isomeric Butanols (\(\mathrm{C_4H_{10}O}\), \(\mathrm{MW} = 74\)):</strong> Both <em>tert</em>-butanol and 1-butanol have molecular weight \(4(12) + 10(1) + 1(16) = 74\) and lose an \(-\mathrm{OH}\) radical (\(17\ \text{Da}\)) to form a butyl cation at \(m/z = 74 - 17 = 57\):
+</p>
+
+<ul>
+  <li><strong><em>tert</em>-Butanol (\(\mathrm{(CH_3)_3C-OH}\)):</strong> Cleavage of the \(\mathrm{C-OH}\) bond generates a highly stabilized <strong>tertiary carbocation</strong> (\(\mathrm{(CH_3)_3C^+}\)) at \(m/z = 57\), which appears as an <strong>intense base peak (\(100\%\))</strong> alongside a weak molecular ion peak \(M^+\) at \(m/z = 74\).</li>
+  <li><strong>1-Butanol (\(\mathrm{CH_3-CH_2-CH_2-CH_2-OH}\)):</strong> Cleavage of the \(\mathrm{C-OH}\) bond yields an unstable <strong>primary carbocation</strong> (\(\mathrm{CH_3CH_2CH_2CH_2^+}\)) at \(m/z = 57\), producing a much <strong>less intense peak</strong>.</li>
+</ul>
+
+<p>
+<strong>Ethanol (\(\mathrm{C_2H_6O}\), \(\mathrm{CH_3-CH_2-OH}\), \(\mathrm{MW} = 46\)):</strong> Electron ionization produces the molecular ion peak \(M^+\) at \(m/z = 2(12) + 6(1) + 1(16) = 46\), accompanied by bond-cleavage fragment cations at \(m/z = 15\) (\(\mathrm{CH_3^+}\)) and \(m/z = 29\) (\([\mathrm{CH_3-CH_2}]^+\)).
+</p>
+
+<svg id="svg-ms-fragment-stability" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="Mass spectra illustrating carbocation stability in tert-butanol (intense base peak at m/z 57) and fragmentation of ethanol (m/z 15, 29, 46)"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ms-fragment-stability .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-fragment-stability .sub    { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-fragment-stability .axtxt  { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-fragment-stability .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ms-fragment-stability .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-ms-fragment-stability-head-txt); }
+    #svg-ms-fragment-stability .pk-f   { stroke: var(--link); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    #svg-ms-fragment-stability .pk-m   { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    #svg-ms-fragment-stability .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-ms-fragment-stability .head-txt { fill: var(--text); }
+    #svg-ms-fragment-stability .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                         font: 14.5px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ms-fragment-stability .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-ms-fragment-stability .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-ms-fragment-stability .lbl.sm   { font-size: 13.5px; }
+  </style>
+  <defs>
+    <marker id="svg-ms-fragment-stability-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Fragment Ion Stability and Fragmentation Spectra</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="300"/>
+
+  <!-- Left Panel: tert-Butanol -->
+  <text class="sub" x="180" y="56">tert-Butanol: (CH₃)₃C–OH (C₄H₁₀O)</text>
+
+  <line class="axis" x1="72" y1="224" x2="72" y2="82"/>
+  <line class="axis" x1="72" y1="224" x2="328" y2="224"/>
+  <text class="axtxt" x="38" y="142">Relative</text>
+  <text class="axtxt" x="38" y="160">Intensity</text>
+
+  <!-- m/z 57 base peak and m/z 74 weak M+ -->
+  <line class="pk-f" x1="214" y1="224" x2="214" y2="104"/>
+  <line class="pk-m" x1="278" y1="224" x2="278" y2="198"/>
+
+  <foreignObject x="148" y="76" width="132" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\((\mathrm{CH_3})_3\mathrm{C^+}\ (\text{Base peak})\)</div>
+  </foreignObject>
+  <foreignObject x="256" y="172" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{M^+}\)</div>
+  </foreignObject>
+
+  <foreignObject x="200" y="228" width="28" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(57\)</div></foreignObject>
+  <foreignObject x="264" y="228" width="28" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(74\)</div></foreignObject>
+  <foreignObject x="180" y="250" width="38" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m/z\)</div></foreignObject>
+
+  <text class="cap" x="180" y="286">Stable 3° carbocation (m/z 57) gives intense peak</text>
+
+  <!-- Right Panel: Ethanol -->
+  <text class="sub" x="540" y="56">Ethanol: CH₃–CH₂–OH (C₂H₆O)</text>
+
+  <line class="axis" x1="432" y1="224" x2="432" y2="82"/>
+  <line class="axis" x1="432" y1="224" x2="692" y2="224"/>
+  <text class="axtxt" x="398" y="142">Relative</text>
+  <text class="axtxt" x="398" y="160">Intensity</text>
+
+  <!-- m/z 15, m/z 29, m/z 46 -->
+  <line class="pk-f" x1="484" y1="224" x2="484" y2="142"/>
+  <line class="pk-f" x1="556" y1="224" x2="556" y2="124"/>
+  <line class="pk-m" x1="636" y1="224" x2="636" y2="104"/>
+
+  <foreignObject x="460" y="116" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3^+}\)</div>
+  </foreignObject>
+  <foreignObject x="518" y="98" width="76" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\([\mathrm{CH_3CH_2}]^+\)</div>
+  </foreignObject>
+  <foreignObject x="604" y="76" width="64" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{M^+}\ (100\%)\)</div>
+  </foreignObject>
+
+  <foreignObject x="472" y="228" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(15\)</div></foreignObject>
+  <foreignObject x="544" y="228" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(29\)</div></foreignObject>
+  <foreignObject x="624" y="228" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(46\)</div></foreignObject>
+  <foreignObject x="540" y="250" width="38" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m/z\)</div></foreignObject>
+
+  <text class="cap" x="540" y="286">Fragments at m/z 15, 29 and molecular ion at 46</text>
+</svg>
+
+<h4>Diagnostic Isotope Patterns in Mass Spectrometry</h4>
+
+<p>
+Naturally occurring heavy isotopes produce characteristic satellite peaks above the monoisotopic molecular ion \(M^+\), allowing direct identification of specific elements and carbon counts:
+</p>
+
+<table class="ms-table">
+  <thead>
+    <tr>
+      <th>Element / Isotope Pair</th>
+      <th>Natural Abundance Ratio</th>
+      <th>Diagnostic Peak Pattern</th>
+      <th>Example Compound &amp; \(m/z\) Peaks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Carbon (\(^{12}\mathrm{C} : {}^{13}\mathrm{C}\))</td>
+      <td>\(98.9\% : 1.1\%\)</td>
+      <td>\([\mathrm{M}+1]^+\) intensity \(\approx 1.1\% \times N_{\mathrm{C}}\)</td>
+      <td>1-Decanol (\(\mathrm{C_{10}H_{22}O}\)): \(m/z = 158\) (\(M^+\)) and \(159\) (\([\mathrm{M}+1]^+\))</td>
+    </tr>
+    <tr>
+      <td>\(1\) Chlorine (\(^{35}\mathrm{Cl} : {}^{37}\mathrm{Cl}\))</td>
+      <td>\(3 : 1\) (\(75.8\% : 24.2\%\))</td>
+      <td>\(M^+ : [\mathrm{M}+2]^+\) doublet in \(3 : 1\) ratio</td>
+      <td>Chloromethane (\(\mathrm{CH_3Cl}\)): \(m/z = 50\) and \(52\) (\(3 : 1\))</td>
+    </tr>
+    <tr>
+      <td>\(1\) Bromine (\(^{79}\mathrm{Br} : {}^{81}\mathrm{Br}\))</td>
+      <td>\(1 : 1\) (\(50.7\% : 49.3\%\))</td>
+      <td>\(M^+ : [\mathrm{M}+2]^+\) doublet in \(1 : 1\) ratio</td>
+      <td>Bromomethane (\(\mathrm{CH_3Br}\)): \(m/z = 94\) and \(96\) (\(1 : 1\))</td>
+    </tr>
+    <tr>
+      <td>\(2\) Bromines (\(^{79}\mathrm{Br},\ {}^{81}\mathrm{Br}\))</td>
+      <td>\((1 : 1)^2 = 1 : 2 : 1\)</td>
+      <td>\(M^+ : [\mathrm{M}+2]^+ : [\mathrm{M}+4]^+\) triplet in \(1 : 2 : 1\) ratio</td>
+      <td>Dibromomethane (\(\mathrm{CH_2Br_2}\)): \(m/z = 172,\ 174,\ 176\) (\(1 : 2 : 1\))</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Carbon-13 (\([\mathrm{M}+1]^+\)) Satellite Peak:</strong> Because \(^{13}\mathrm{C}\) has a \(1.1\%\) natural abundance, a molecule with \(N_{\mathrm{C}}\) carbon atoms shows an \([\mathrm{M}+1]^+\) peak with relative intensity \(\approx 1.1\% \times N_{\mathrm{C}}\) of \(M^+\). For 1-decanol (\(\mathrm{CH_3-(CH_2)_8-CH_2-OH}\), \(\mathrm{C_{10}H_{22}O}\)), \(M^+ = 120 + 22 + 16 = 158\), accompanied by a small \(^{13}\mathrm{C}\) satellite peak at \(m/z = 159\) (\(\approx 11\%\) of \(M^+\)).</li>
+  <li><strong>Monobromo Compounds (\(1 : 1\) Doublet):</strong> Bromine consists of two nearly equally abundant isotopes, \(^{79}\mathrm{Br}\) (\(50\%\)) and \(^{81}\mathrm{Br}\) (\(50\%\)). A molecule with one bromine atom displays two equally intense peaks separated by \(2\ \text{Da}\) (\(M^+\) and \([\mathrm{M}+2]^+\) in a \(1 : 1\) ratio)—for example, \(\mathrm{CH_3Br}\) exhibits \(M^+ = 15 + 79 = 94\) and \([\mathrm{M}+2]^+ = 15 + 81 = 96\) in a \(1 : 1\) ratio.</li>
+  <li><strong>Dibromo Compounds (\(1 : 2 : 1\) Triplet):</strong> In dibromomethane (\(\mathrm{CH_2Br_2}\), \(\mathrm{CH_2} = 14\ \text{Da}\)), combining two bromine atoms yields four equally probable isotopic pairs:
+    <ol>
+      <li>\(^{79}\mathrm{Br} + {}^{79}\mathrm{Br}\) (\(1\) way) \(\implies m/z = 14 + 79 + 79 = 172\) (\(M^+\)).</li>
+      <li>\(^{79}\mathrm{Br} + {}^{81}\mathrm{Br}\) and \(^{81}\mathrm{Br} + {}^{79}\mathrm{Br}\) (\(2\) ways) \(\implies m/z = 14 + 79 + 81 = 174\) (\([\mathrm{M}+2]^+\)).</li>
+      <li>\(^{81}\mathrm{Br} + {}^{81}\mathrm{Br}\) (\(1\) way) \(\implies m/z = 14 + 81 + 81 = 176\) (\([\mathrm{M}+4]^+\)).</li>
+    </ol>
+    Thus, \(\mathrm{CH_2Br_2}\) exhibits a diagnostic triplet at \(m/z = 172,\ 174,\ 176\) with an intensity ratio of <strong>\(1 : 2 : 1\)</strong>.
+  </li>
+</ul>
+
+<svg id="svg-ms-isotope-patterns" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="Diagnostic bromine isotope clusters in mass spectrometry: 1:1 doublet for monobromo compounds and 1:2:1 triplet at m/z 172, 174, 176 for dibromomethane"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ms-isotope-patterns .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-isotope-patterns .sub    { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-isotope-patterns .axtxt  { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ms-isotope-patterns .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ms-isotope-patterns .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-ms-isotope-patterns-head-txt); }
+    #svg-ms-isotope-patterns .pk-l   { stroke: var(--link); stroke-width: 2.6; fill: none; stroke-linecap: round; }
+    #svg-ms-isotope-patterns .pk-a   { stroke: var(--accent); stroke-width: 2.6; fill: none; stroke-linecap: round; }
+    #svg-ms-isotope-patterns .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-ms-isotope-patterns .head-txt { fill: var(--text); }
+    #svg-ms-isotope-patterns .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                       font: 14.5px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ms-isotope-patterns .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-ms-isotope-patterns .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-ms-isotope-patterns .lbl.sm   { font-size: 13.5px; }
+  </style>
+  <defs>
+    <marker id="svg-ms-isotope-patterns-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Bromine Isotope Patterns in Mass Spectrometry</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="300"/>
+
+  <!-- Left Panel: 1 Bromine (CH3Br, m/z 94 & 96, 1:1) -->
+  <text class="sub" x="180" y="56">One Br Atom: CH₃Br (1 : 1 Doublet)</text>
+
+  <line class="axis" x1="72" y1="224" x2="72" y2="82"/>
+  <line class="axis" x1="72" y1="224" x2="328" y2="224"/>
+  <text class="axtxt" x="38" y="142">Relative</text>
+  <text class="axtxt" x="38" y="160">Intensity</text>
+
+  <line class="pk-l" x1="214" y1="224" x2="214" y2="112"/>
+  <line class="pk-l" x1="238" y1="224" x2="238" y2="112"/>
+
+  <foreignObject x="166" y="84" width="120" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{M^+}\ (^{79}\mathrm{Br}),\ [\mathrm{M}+2]^+\ (^{81}\mathrm{Br})\)</div>
+  </foreignObject>
+
+  <foreignObject x="200" y="228" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(94\)</div></foreignObject>
+  <foreignObject x="228" y="228" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(96\)</div></foreignObject>
+  <foreignObject x="180" y="250" width="38" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m/z\)</div></foreignObject>
+
+  <text class="cap" x="180" y="286">Equal 1 : 1 peaks separated by 2 Da indicate 1 Br</text>
+
+  <!-- Right Panel: 2 Bromines (CH2Br2, m/z 172, 174, 176, 1:2:1) -->
+  <text class="sub" x="540" y="56">Two Br Atoms: CH₂Br₂ (1 : 2 : 1 Triplet)</text>
+
+  <line class="axis" x1="432" y1="224" x2="432" y2="82"/>
+  <line class="axis" x1="432" y1="224" x2="692" y2="224"/>
+  <text class="axtxt" x="398" y="142">Relative</text>
+  <text class="axtxt" x="398" y="160">Intensity</text>
+
+  <line class="pk-a" x1="566" y1="224" x2="566" y2="164"/>
+  <line class="pk-a" x1="596" y1="224" x2="596" y2="104"/>
+  <line class="pk-a" x1="626" y1="224" x2="626" y2="164"/>
+
+  <foreignObject x="536" y="138" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(^{79}\mathrm{Br}_2\)</div>
+  </foreignObject>
+  <foreignObject x="562" y="78" width="68" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(^{79}\mathrm{Br}^{81}\mathrm{Br}\)</div>
+  </foreignObject>
+  <foreignObject x="612" y="138" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(^{81}\mathrm{Br}_2\)</div>
+  </foreignObject>
+
+  <foreignObject x="550" y="228" width="30" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(172\)</div></foreignObject>
+  <foreignObject x="581" y="228" width="30" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(174\)</div></foreignObject>
+  <foreignObject x="612" y="228" width="30" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(176\)</div></foreignObject>
+  <foreignObject x="540" y="250" width="38" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m/z\)</div></foreignObject>
+
+  <text class="cap" x="540" y="286">1 : 2 : 1 intensity ratio at m/z 172, 174, 176</text>
+</svg>
+
+<h4>Worked Example: Identifying Halogen Isotopes from Molecular Ion Clusters</h4>
+
+<div class="problem">
+  <p>
+    <strong>Problem:</strong> Explain how mass spectrometry distinguishes between <strong>chloromethane (\(\mathrm{CH_3Cl}\))</strong> and <strong>dibromomethane (\(\mathrm{CH_2Br_2}\))</strong> using only the \(m/z\) values and relative intensities of their molecular ion clusters.
+  </p>
+
+  <details class="solution" open>
+    <summary>Solution</summary>
+
+    <ol>
+      <li>
+        <strong>Chloromethane (\(\mathrm{CH_3Cl}\)):</strong>
+        <ul>
+          <li>The methyl fragment has mass \(12 + 3(1) = 15\ \text{Da}\), while chlorine occurs naturally as \(^{35}\mathrm{Cl}\) (\(75\%\)) and \(^{37}\mathrm{Cl}\) (\(25\%\)) in a \(3 : 1\) ratio.</li>
+          <li>Therefore, \(\mathrm{CH_3Cl}\) produces a <strong>doublet</strong> of molecular ion peaks separated by \(2\ \text{Da}\) at \(m/z = 15 + 35 = 50\) (\(M^+\)) and \(m/z = 15 + 37 = 52\) (\([\mathrm{M}+2]^+\)) with a relative intensity ratio of <strong>\(3 : 1\)</strong>.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Dibromomethane (\(\mathrm{CH_2Br_2}\)):</strong>
+        <ul>
+          <li>The \(\mathrm{CH_2}\) unit has mass \(12 + 2(1) = 14\ \text{Da}\), while bromine occurs naturally as \(^{79}\mathrm{Br}\) (\(50\%\)) and \(^{81}\mathrm{Br}\) (\(50\%\)) in a \(1 : 1\) ratio.</li>
+          <li>With two bromine atoms, the four isotopic combinations (\(^{79}\mathrm{Br}^{79}\mathrm{Br}\); \(^{79}\mathrm{Br}^{81}\mathrm{Br}\) and \(^{81}\mathrm{Br}^{79}\mathrm{Br}\); \(^{81}\mathrm{Br}^{81}\mathrm{Br}\)) yield a <strong>triplet</strong> of molecular ion peaks at \(m/z = 172,\ 174,\) and \(176\) with a relative intensity ratio of <strong>\(1 : 2 : 1\)</strong>.</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+</div>        
+        
+
+
+        <hr>
+    </div>
+</body>

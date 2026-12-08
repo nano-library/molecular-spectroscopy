@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Raman Spectroscopy and the Mutual Exclusion Rule</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="7.html" rel="prev">\(\leftarrow\) Infrared Spectroscopy</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="9.html" rel="next">Nuclear Magnetic Resonance \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Raman Spectroscopy and the Mutual Exclusion Rule</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+<style>
+  .raman-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 0.96rem;
+  }
+  .raman-table th,
+  .raman-table td {
+    border: 1px solid var(--rule);
+    padding: 0.5rem 0.65rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .raman-table thead th,
+  .raman-table tbody th,
+  .raman-table tr:first-child th,
+  .raman-table tr:first-child td,
+  .raman-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<h3>Raman Spectroscopy</h3>
+
+<p>
+Whereas infrared (IR) spectroscopy relies on the direct <strong>absorption</strong> of resonant infrared photons by a molecule, <strong>Raman spectroscopy</strong> is based on the inelastic <strong>scattering</strong> of monochromatic light (typically from a visible or near-IR laser) by molecular vibrations.
+</p>
+
+<h4>Mechanism of Rayleigh and Raman Scattering</h4>
+
+<p>
+When a beam of monochromatic light with photon energy \(h\nu\) (or \(hc\tilde{\nu}\)) interacts with a molecule, the oscillating electric field of the radiation momentarily distorts the molecule's electron cloud, exciting the molecule from an initial vibrational level into a short-lived, <strong>non-quantized virtual state</strong>. The molecule immediately relaxes by emitting a scattered photon of energy \(h\nu'\):
+</p>
+
+<ul>
+  <li><strong>Rayleigh Scattering (Elastic):</strong> The molecule starts in the ground vibrational state (\(v = 0\)), reaches the virtual state, and returns to the same ground state (\(v = 0\)). The scattered photon has the exact same energy as the incident photon (\(h\nu' = h\nu\), \(\Delta E = 0\)). Nearly all scattered photons—all except roughly \(1\) in \(10^6\) molecules—undergo Rayleigh scattering.</li>
+  <li><strong>Stokes Raman Scattering (Inelastic):</strong> Only about \(1\) in \(10^6\) (\(10^{-6}\)) incident photons undergo Raman scattering. In Stokes scattering, a molecule initially in \(v = 0\) is excited to the virtual state and relaxes to an excited vibrational level (\(v = 1\)). Because the molecule gains vibrational energy \(\Delta E\), the scattered photon emerges with <strong>lower energy</strong> (\(h\nu' < h\nu\)):
+    \[
+    \Delta E = h\nu - h\nu' > 0
+    \]
+  </li>
+  <li><strong>Anti-Stokes Raman Scattering (Inelastic):</strong> If a molecule is already in a thermally populated excited vibrational state (\(v = 1\) or higher) prior to irradiation, excitation to the virtual state followed by relaxation to the ground state (\(v = 0\)) transfers vibrational energy to the scattered photon. The scattered photon emerges with <strong>higher energy</strong> (\(h\nu' > h\nu\)):
+    \[
+    \Delta E = h\nu - h\nu' < 0 \qquad \bigl(|\Delta E| = h\nu' - h\nu\bigr)
+    \]
+  </li>
+</ul>
+
+<svg id="svg-raman-energy-levels" viewBox="0 0 720 355" width="100%" role="img"
+     aria-label="Potential energy diagram showing Rayleigh, Stokes Raman, and anti-Stokes Raman scattering transitions via a virtual state"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-raman-energy-levels .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-raman-energy-levels .sub   { font: 700 15px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-raman-energy-levels .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-raman-energy-levels .axis  { stroke: var(--text); stroke-width: 1.6; fill: none; marker-end: url(#svg-raman-energy-levels-head-txt); }
+    #svg-raman-energy-levels .curve { stroke: var(--text); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    #svg-raman-energy-levels .vib   { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-raman-energy-levels .virt  { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+    #svg-raman-energy-levels .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-raman-energy-levels .ray   { stroke: var(--text); stroke-width: 1.8; fill: none; marker-end: url(#svg-raman-energy-levels-head-txt); }
+    #svg-raman-energy-levels .stk   { stroke: var(--link); stroke-width: 1.9; fill: none; marker-end: url(#svg-raman-energy-levels-head-lnk); }
+    #svg-raman-energy-levels .astk  { stroke: var(--accent); stroke-width: 1.9; fill: none; marker-end: url(#svg-raman-energy-levels-head-acc); }
+    #svg-raman-energy-levels .head-txt { fill: var(--text); }
+    #svg-raman-energy-levels .head-lnk { fill: var(--link); }
+    #svg-raman-energy-levels .head-acc { fill: var(--accent); }
+    #svg-raman-energy-levels .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                      font: 15px/1.2 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-raman-energy-levels .lbl.left { justify-content: flex-start; }
+    #svg-raman-energy-levels .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-raman-energy-levels .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-raman-energy-levels .lbl.bold { font-weight: 700; }
+    #svg-raman-energy-levels .lbl.sm   { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-raman-energy-levels-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-raman-energy-levels-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-raman-energy-levels-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Energy-Level Diagram for Rayleigh and Raman Scattering</text>
+  <line class="div" x1="468" y1="44" x2="468" y2="314"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="72" y1="292" x2="72" y2="54"/>
+  <line class="axis" x1="72" y1="292" x2="412" y2="292"/>
+  <foreignObject x="36" y="50" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(E\)</div>
+  </foreignObject>
+  <foreignObject x="415" y="280" width="44" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(R_{\mathrm{AB}}\)</div>
+  </foreignObject>
+
+  <!-- Potential Energy Curve -->
+  <path class="curve" d="M 106 72 C 114 195, 136 276, 170 276 C 215 276, 265 182, 336 150 C 362 140, 384 139, 405 139"/>
+
+  <!-- Virtual State -->
+  <line class="virt" x1="112" y1="92" x2="386" y2="92"/>
+  <text class="sub" x="252" y="81">Virtual state (not quantized)</text>
+
+  <!-- Vibrational Levels -->
+  <line class="vib" x1="122" y1="184" x2="282" y2="184"/>
+  <line class="vib" x1="126" y1="208" x2="262" y2="208"/>
+  <line class="vib" x1="132" y1="232" x2="368" y2="232"/>
+  <line class="vib" x1="142" y1="258" x2="368" y2="258"/>
+
+  <foreignObject x="372" y="246" width="46" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(v = 0\)</div>
+  </foreignObject>
+  <foreignObject x="372" y="220" width="46" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(v = 1\)</div>
+  </foreignObject>
+  <foreignObject x="268" y="196" width="46" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(v = 2\)</div>
+  </foreignObject>
+
+  <!-- 1. Rayleigh Transitions (x = 165 up, 181 down) -->
+  <line class="ray" x1="165" y1="258" x2="165" y2="94"/>
+  <line class="ray" x1="181" y1="92" x2="181" y2="256"/>
+  <foreignObject x="148" y="264" width="50" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm bold">\(h\nu' = h\nu\)</div>
+  </foreignObject>
+
+  <!-- 2. Stokes Transitions (x = 235 up, 251 down to v=1) -->
+  <line class="stk" x1="235" y1="258" x2="235" y2="94"/>
+  <line class="stk" x1="251" y1="92" x2="251" y2="230"/>
+  <foreignObject x="218" y="264" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm lnk">\(h\nu' &lt; h\nu\)</div>
+  </foreignObject>
+
+  <!-- 3. Anti-Stokes Transitions (x = 305 up from v=1, 321 down to v=0) -->
+  <line class="astk" x1="305" y1="232" x2="305" y2="94"/>
+  <line class="astk" x1="321" y1="92" x2="321" y2="256"/>
+  <foreignObject x="288" y="264" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm acc">\(h\nu' &gt; h\nu\)</div>
+  </foreignObject>
+
+  <!-- Right Panel: Summary of Transitions -->
+  <foreignObject x="482" y="54" width="224" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left bold">\(\text{1. Rayleigh Scattering}\)</div>
+  </foreignObject>
+  <foreignObject x="482" y="78" width="224" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(v=0 \to \text{virtual} \to v=0\)</div>
+  </foreignObject>
+  <foreignObject x="482" y="100" width="224" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(h\nu' = h\nu \quad (\Delta E = 0)\)</div>
+  </foreignObject>
+
+  <foreignObject x="482" y="142" width="224" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk">\(\text{2. Stokes Raman Scattering}\)</div>
+  </foreignObject>
+  <foreignObject x="482" y="166" width="224" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(v=0 \to \text{virtual} \to v=1\)</div>
+  </foreignObject>
+  <foreignObject x="482" y="188" width="224" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(\Delta E = h\nu - h\nu' &gt; 0\)</div>
+  </foreignObject>
+
+  <foreignObject x="482" y="230" width="224" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc">\(\text{3. Anti-Stokes Raman Scattering}\)</div>
+  </foreignObject>
+  <foreignObject x="482" y="254" width="224" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(v=1 \to \text{virtual} \to v=0\)</div>
+  </foreignObject>
+  <foreignObject x="482" y="276" width="224" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(\Delta E = h\nu - h\nu' &lt; 0\)</div>
+  </foreignObject>
+
+  <text class="cap" x="360" y="338">Virtual states are non-quantized intermediate states distinct from real electronic states</text>
+</svg>
+
+<h4>Distinction from Fluorescence and Thermal Population</h4>
+
+<ul>
+  <li><strong>Raman Scattering vs. Fluorescence:</strong> Fluorescence requires real absorption of a photon into a quantized excited electronic state followed by spontaneous emission after a finite lifetime. Raman scattering is an instantaneous inelastic scattering process mediated by a non-quantized virtual state and occurs at any excitation frequency. Establishing that the Raman effect was not fluorescence was experimentally challenging due to its low scattering cross-section (\(10^{-6}\)) and directly motivated the development of the <strong>laser</strong> as an intense monochromatic excitation source.</li>
+  <li><strong>Excited-State Population via the Boltzmann Distribution:</strong> Whether a significant fraction of molecules initially occupies \(v = 1\) (enabling anti-Stokes scattering) is governed by the <strong>Boltzmann distribution</strong>:
+    \[
+    \frac{N_f}{N_i} = e^{-\frac{\Delta E}{k_B T}}
+    \]
+    where \(N_i\) and \(N_f\) are the populations of the lower (\(v = 0\)) and upper (\(v = 1\)) vibrational states, \(\Delta E\) is the vibrational energy spacing, \(k_B\) is the Boltzmann constant, and \(T\) is the absolute temperature. Because \(N_f &lt; N_i\) at thermal equilibrium, anti-Stokes lines are always weaker than Stokes lines, and their relative intensity ratio allows experimental determination of the sample temperature \(T\).</li>
+</ul>
+
+<h4>Polarizability, Induced Dipole Moment, and Selection Rules</h4>
+
+<p>
+A molecule does not require a permanent dipole moment (\(\mu\) may be zero) to be Raman active. Instead, the gross selection rule for vibrational Raman spectroscopy is that the molecular <strong>polarizability</strong> \(\alpha\) must change during the normal vibration:
+</p>
+
+\[
+\Delta\alpha \neq 0 \quad \text{(Raman active)}
+\]
+
+<p>
+When a molecule is placed in an external electric field \(\mathbf{E}\), its electron cloud is displaced relative to the nuclei, generating an <strong>induced dipole moment</strong> \(\boldsymbol{\mu}'\):
+</p>
+
+\[
+\boldsymbol{\mu}' = \boldsymbol{\alpha}\mathbf{E}
+\]
+
+<p>
+Larger atoms with loosely bound outer electrons (such as \(\mathrm{Xe}\) compared to \(\mathrm{Ne}\)) have more easily distorted electron clouds and therefore higher polarizability. Because most molecules are anisotropic, \(\boldsymbol{\alpha}\) is not a scalar quantity but a symmetric \(3 \times 3\) <strong>polarizability tensor</strong> relating the Cartesian components of \(\boldsymbol{\mu}'\) and \(\mathbf{E}\):
+</p>
+
+\[
+\begin{pmatrix} \mu'_x \\ \mu'_y \\ \mu'_z \end{pmatrix} =
+\begin{pmatrix}
+\alpha_{xx} & \alpha_{xy} & \alpha_{xz} \\
+\alpha_{yx} & \alpha_{yy} & \alpha_{yz} \\
+\alpha_{zx} & \alpha_{zy} & \alpha_{zz}
+\end{pmatrix}
+\begin{pmatrix} E_x \\ E_y \\ E_z \end{pmatrix}
+\]
+
+<p>
+Here, diagonal elements (such as \(\alpha_{xx}\)) give the induced dipole along \(x\) due to an electric field along \(x\), while off-diagonal elements (such as \(\alpha_{xy}\)) give the induced dipole along \(x\) when the electric field is applied along \(y\).
+</p>
+
+<h4>The Polarizability Ellipsoid and Normal Modes of \(\mathrm{H_2O}\) and \(\mathrm{CO_2}\)</h4>
+
+<p>
+The directional dependence of polarizability is visualized by constructing a <strong>polarizability ellipsoid</strong> around the molecule, where the distance \(r\) from the molecular center to the ellipsoid surface in any direction is plotted inversely proportional to the square root of the polarizability in that direction (\(r \propto 1/\sqrt{\alpha}\)):
+</p>
+
+<ul>
+  <li>When a bond stretches, the valence electrons become less tightly held by the nuclei, increasing \(\alpha\) and causing the ellipsoid radius \(r \propto 1/\sqrt{\alpha}\) to <strong>shrink</strong>.</li>
+  <li>When a bond compresses, the electrons are held more tightly, decreasing \(\alpha\) and causing the ellipsoid radius to <strong>expand</strong>.</li>
+  <li>A normal mode is <strong>Raman active</strong> (\(\Delta\alpha \neq 0\)) if the polarizability ellipsoid changes in <strong>size</strong>, <strong>shape</strong>, or <strong>spatial orientation</strong> during the vibration.</li>
+</ul>
+
+<svg id="svg-polarizability-ellipsoids" viewBox="0 0 720 455" width="100%" role="img"
+     aria-label="Polarizability ellipsoids across compressed, equilibrium, and stretched phases for H2O and CO2 normal modes"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-polarizability-ellipsoids .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-polarizability-ellipsoids .sub  { font: 700 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-polarizability-ellipsoids .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-polarizability-ellipsoids .bond { stroke: var(--text); stroke-width: 2; stroke-linecap: round; fill: none; }
+    #svg-polarizability-ellipsoids .div  { stroke: var(--rule); stroke-width: 1; }
+    #svg-polarizability-ellipsoids .ell-act { fill: var(--link); fill-opacity: 0.12; stroke: var(--link); stroke-width: 1.8; }
+    #svg-polarizability-ellipsoids .ell-ina { fill: var(--accent); fill-opacity: 0.12; stroke: var(--accent); stroke-width: 1.8; }
+    #svg-polarizability-ellipsoids .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                            font: 14px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-polarizability-ellipsoids .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-polarizability-ellipsoids .lbl.acc { color: var(--accent); font-weight: 700; }
+  </style>
+
+  <text class="ttl" x="360" y="25">Polarizability Ellipsoids Across Vibrational Phases</text>
+  <text class="cap" x="360" y="45">Ellipsoid radius scales inversely with polarizability; Raman activity requires a change in size or orientation</text>
+
+  <!-- Grid Dividers -->
+  <line class="div" x1="360" y1="56" x2="360" y2="444"/>
+  <line class="div" x1="16" y1="250" x2="704" y2="250"/>
+
+  <!-- Top-Left: H2O Symmetric Stretching -->
+  <text class="sub" x="180" y="75">H₂O Symmetric Stretching</text>
+
+  <!-- Compressed H2O -->
+  <foreignObject x="50" y="88" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="56" y1="108" x2="46" y2="122"/>
+  <line class="bond" x1="68" y1="108" x2="78" y2="122"/>
+  <foreignObject x="32" y="121" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="72" y="121" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="62" cy="176" rx="22" ry="22"/>
+
+  <!-- Equilibrium H2O -->
+  <foreignObject x="168" y="86" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="173" y1="106" x2="158" y2="126"/>
+  <line class="bond" x1="187" y1="106" x2="202" y2="126"/>
+  <foreignObject x="142" y="125" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="198" y="125" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="180" cy="176" rx="15" ry="15"/>
+
+  <!-- Stretched H2O -->
+  <foreignObject x="286" y="84" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="290" y1="104" x2="270" y2="130"/>
+  <line class="bond" x1="306" y1="104" x2="326" y2="130"/>
+  <foreignObject x="252" y="129" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="324" y="129" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="298" cy="176" rx="9" ry="9"/>
+
+  <foreignObject x="24" y="216" width="312" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\text{Size changes} \implies \Delta\alpha \neq 0\ (\text{Raman active})\)</div>
+  </foreignObject>
+
+  <!-- Top-Right: H2O Asymmetric Stretching -->
+  <text class="sub" x="540" y="75">H₂O Asymmetric Stretching</text>
+
+  <!-- Left long, right short H2O -->
+  <foreignObject x="410" y="85" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="414" y1="105" x2="394" y2="130"/>
+  <line class="bond" x1="428" y1="105" x2="439" y2="120"/>
+  <foreignObject x="378" y="129" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="435" y="119" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="422" cy="176" rx="18" ry="11" transform="rotate(-32 422 176)"/>
+
+  <!-- Equilibrium H2O -->
+  <foreignObject x="528" y="86" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="533" y1="106" x2="518" y2="126"/>
+  <line class="bond" x1="547" y1="106" x2="562" y2="126"/>
+  <foreignObject x="502" y="125" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="558" y="125" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="540" cy="176" rx="11" ry="18"/>
+
+  <!-- Left short, right long H2O -->
+  <foreignObject x="646" y="85" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="652" y1="105" x2="641" y2="120"/>
+  <line class="bond" x1="666" y1="105" x2="686" y2="130"/>
+  <foreignObject x="625" y="119" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="682" y="129" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="658" cy="176" rx="18" ry="11" transform="rotate(32 658 176)"/>
+
+  <foreignObject x="384" y="216" width="312" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\text{Orientation tilts} \implies \Delta\alpha \neq 0\ (\text{Raman active})\)</div>
+  </foreignObject>
+
+  <!-- Bottom-Left: CO2 Symmetric Stretching -->
+  <text class="sub" x="180" y="272">CO₂ Symmetric Stretching</text>
+
+  <!-- Compressed CO2 -->
+  <foreignObject x="22" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="42" y1="302" x2="54" y2="302"/><line class="bond" x1="42" y1="306" x2="54" y2="306"/>
+  <foreignObject x="52" y="294" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <line class="bond" x1="70" y1="302" x2="82" y2="302"/><line class="bond" x1="70" y1="306" x2="82" y2="306"/>
+  <foreignObject x="80" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="62" cy="364" rx="16" ry="25"/>
+
+  <!-- Equilibrium CO2 -->
+  <foreignObject x="132" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="152" y1="302" x2="172" y2="302"/><line class="bond" x1="152" y1="306" x2="172" y2="306"/>
+  <foreignObject x="170" y="294" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <line class="bond" x1="188" y1="302" x2="208" y2="302"/><line class="bond" x1="188" y1="306" x2="208" y2="306"/>
+  <foreignObject x="206" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="180" cy="364" rx="12" ry="18"/>
+
+  <!-- Stretched CO2 -->
+  <foreignObject x="242" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="262" y1="302" x2="290" y2="302"/><line class="bond" x1="262" y1="306" x2="290" y2="306"/>
+  <foreignObject x="288" y="294" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <line class="bond" x1="306" y1="302" x2="334" y2="302"/><line class="bond" x1="306" y1="306" x2="334" y2="306"/>
+  <foreignObject x="332" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <ellipse class="ell-act" cx="298" cy="364" rx="8" ry="12"/>
+
+  <foreignObject x="24" y="412" width="312" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\text{Large size change} \implies \Delta\alpha \neq 0\ (\text{Raman active})\)</div>
+  </foreignObject>
+
+  <!-- Bottom-Right: CO2 Asymmetric Stretching -->
+  <text class="sub" x="540" y="272">CO₂ Asymmetric Stretching</text>
+
+  <!-- Left short, right long CO2 -->
+  <foreignObject x="378" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="398" y1="302" x2="412" y2="302"/><line class="bond" x1="398" y1="306" x2="412" y2="306"/>
+  <foreignObject x="410" y="294" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <line class="bond" x1="428" y1="302" x2="454" y2="302"/><line class="bond" x1="428" y1="306" x2="454" y2="306"/>
+  <foreignObject x="452" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <ellipse class="ell-ina" cx="422" cy="364" rx="13" ry="18"/>
+
+  <!-- Equilibrium CO2 -->
+  <foreignObject x="492" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="512" y1="302" x2="532" y2="302"/><line class="bond" x1="512" y1="306" x2="532" y2="306"/>
+  <foreignObject x="530" y="294" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <line class="bond" x1="548" y1="302" x2="568" y2="302"/><line class="bond" x1="548" y1="306" x2="568" y2="306"/>
+  <foreignObject x="566" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <ellipse class="ell-ina" cx="540" cy="364" rx="14" ry="19"/>
+
+  <!-- Left long, right short CO2 -->
+  <foreignObject x="606" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <line class="bond" x1="626" y1="302" x2="652" y2="302"/><line class="bond" x1="626" y1="306" x2="652" y2="306"/>
+  <foreignObject x="650" y="294" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <line class="bond" x1="668" y1="302" x2="682" y2="302"/><line class="bond" x1="668" y1="306" x2="682" y2="306"/>
+  <foreignObject x="680" y="294" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <ellipse class="ell-ina" cx="658" cy="364" rx="13" ry="18"/>
+
+  <foreignObject x="384" y="412" width="312" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\text{Net change} \approx 0 \implies \Delta\alpha \approx 0\ (\text{Raman inactive})\)</div>
+  </foreignObject>
+</svg>
+
+<table class="raman-table">
+  <thead>
+    <tr>
+      <th>Molecule</th>
+      <th>Vibrational Mode</th>
+      <th>Dipole Change (\(\Delta\mu\))</th>
+      <th>IR Activity</th>
+      <th>Polarizability Change (\(\Delta\alpha\))</th>
+      <th>Raman Activity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="3">\(\mathrm{H_2O}\) (Bent)</th>
+      <td>Symmetric stretching</td>
+      <td>\(\Delta\mu \neq 0\)</td>
+      <td>Active</td>
+      <td>\(\Delta\alpha \neq 0\) (size changes)</td>
+      <td>Active</td>
+    </tr>
+    <tr>
+      <td>Asymmetric stretching</td>
+      <td>\(\Delta\mu \neq 0\)</td>
+      <td>Active</td>
+      <td>\(\Delta\alpha \neq 0\) (direction tilts)</td>
+      <td>Active</td>
+    </tr>
+    <tr>
+      <td>Bending</td>
+      <td>\(\Delta\mu \neq 0\)</td>
+      <td>Active</td>
+      <td>\(\Delta\alpha \neq 0\) (shape changes)</td>
+      <td>Active</td>
+    </tr>
+    <tr>
+      <th rowspan="2">\(\mathrm{CO_2}\) (Linear)</th>
+      <td>Symmetric stretching</td>
+      <td>\(\Delta\mu = 0\)</td>
+      <td>Inactive</td>
+      <td>\(\Delta\alpha \neq 0\) (large size change)</td>
+      <td>Active</td>
+    </tr>
+    <tr>
+      <td>Asymmetric stretching</td>
+      <td>\(\Delta\mu \neq 0\)</td>
+      <td>Active</td>
+      <td>\(\Delta\alpha \approx 0\) (symmetric extremes)</td>
+      <td>Inactive</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+Thus, all three normal modes of \(\mathrm{H_2O}\) are Raman active, whereas for centrosymmetric \(\mathrm{CO_2}\), the symmetric stretch is Raman active (IR inactive) and the asymmetric stretch is IR active (Raman inactive).
+</p>
+
+<h4>Variation of Polarizability with Vibrational Displacement Coordinate (\(\xi\))</h4>
+
+<p>
+Plotting the molecular polarizability \(\alpha\) against the vibrational displacement coordinate \(\xi\) (where \(\xi = 0\) represents the equilibrium geometry and \(-\xi, +\xi\) represent opposite extremes of the vibration) explains why symmetric and asymmetric stretches differ in Raman activity:
+</p>
+
+<ul>
+  <li><strong>Symmetric Stretching:</strong> \(\alpha(\xi)\) increases continuously across the displacement coordinate from \(-\xi\) to \(+\xi\), giving a nonzero derivative at equilibrium, \(\left(\partial\alpha/\partial\xi\right)_{\xi=0} \neq 0\), so \(\Delta\alpha \neq 0\) (Raman active).</li>
+  <li><strong>Asymmetric Stretching:</strong> Because stretching one bond while compressing the opposite identical bond produces the same polarizability at \(-\xi\) and \(+\xi\), \(\alpha(\xi)\) is symmetric about \(\xi = 0\) with zero slope at equilibrium, \(\left(\partial\alpha/\partial\xi\right)_{\xi=0} = 0\), so \(\Delta\alpha \approx 0\) (Raman inactive).</li>
+</ul>
+
+<svg id="svg-alpha-vs-displacement" viewBox="0 0 720 295" width="100%" role="img"
+     aria-label="Plots of polarizability alpha versus vibrational displacement coordinate xi for symmetric and asymmetric stretching"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-alpha-vs-displacement .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-alpha-vs-displacement .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-alpha-vs-displacement .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-alpha-vs-displacement .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-alpha-vs-displacement-head-txt); }
+    #svg-alpha-vs-displacement .xaxis { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-alpha-vs-displacement .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-alpha-vs-displacement .guide { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    #svg-alpha-vs-displacement .cur-s { stroke: var(--link); stroke-width: 2.3; fill: none; stroke-linecap: round; }
+    #svg-alpha-vs-displacement .cur-a { stroke: var(--accent); stroke-width: 2.3; fill: none; stroke-linecap: round; }
+    #svg-alpha-vs-displacement .darr  { stroke: var(--link); stroke-width: 1.5; fill: none;
+                                        marker-start: url(#svg-alpha-vs-displacement-start-lnk);
+                                        marker-end: url(#svg-alpha-vs-displacement-end-lnk); }
+    #svg-alpha-vs-displacement .flat  { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
+    #svg-alpha-vs-displacement .tmark { stroke: var(--text); stroke-width: 1.4; }
+    #svg-alpha-vs-displacement .head-txt { fill: var(--text); }
+    #svg-alpha-vs-displacement .head-lnk { fill: var(--link); }
+    #svg-alpha-vs-displacement .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                        font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-alpha-vs-displacement .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-alpha-vs-displacement .lbl.acc { color: var(--accent); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-alpha-vs-displacement-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-alpha-vs-displacement-end-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-alpha-vs-displacement-start-lnk" viewBox="0 0 10 10" refX="1" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-lnk" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Polarizability vs. Vibrational Displacement Coordinate</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="282"/>
+
+  <!-- Left Panel: Symmetric Stretching -->
+  <text class="sub" x="180" y="56">Symmetric Stretching</text>
+
+  <line class="axis" x1="180" y1="224" x2="180" y2="68"/>
+  <line class="xaxis" x1="56" y1="224" x2="304" y2="224"/>
+  <foreignObject x="186" y="64" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\alpha\)</div>
+  </foreignObject>
+
+  <!-- Ticks -->
+  <line class="tmark" x1="86" y1="220" x2="86" y2="228"/>
+  <foreignObject x="70" y="230" width="32" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(-\xi\)</div>
+  </foreignObject>
+  <foreignObject x="168" y="230" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(0\)</div>
+  </foreignObject>
+  <line class="tmark" x1="274" y1="220" x2="274" y2="228"/>
+  <foreignObject x="258" y="230" width="32" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(+\xi\)</div>
+  </foreignObject>
+
+  <!-- Monotonic curve -->
+  <path class="cur-s" d="M 74 210 C 112 202, 144 172, 180 150 C 216 128, 248 110, 286 78"/>
+
+  <!-- Guides and Delta alpha -->
+  <line class="guide" x1="152" y1="224" x2="152" y2="167"/>
+  <line class="guide" x1="208" y1="224" x2="208" y2="133"/>
+  <line class="guide" x1="130" y1="167" x2="152" y2="167"/>
+  <line class="guide" x1="130" y1="133" x2="208" y2="133"/>
+  <line class="darr" x1="134" y1="165" x2="134" y2="135"/>
+  <foreignObject x="86" y="138" width="44" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\Delta\alpha\)</div>
+  </foreignObject>
+
+  <text class="cap" x="180" y="274">Nonzero slope at equilibrium (Raman active)</text>
+
+  <!-- Right Panel: Asymmetric Stretching -->
+  <text class="sub" x="540" y="56">Asymmetric Stretching</text>
+
+  <line class="axis" x1="540" y1="224" x2="540" y2="68"/>
+  <line class="xaxis" x1="416" y1="224" x2="664" y2="224"/>
+  <foreignObject x="546" y="64" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\alpha\)</div>
+  </foreignObject>
+
+  <!-- Ticks -->
+  <line class="tmark" x1="446" y1="220" x2="446" y2="228"/>
+  <foreignObject x="430" y="230" width="32" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(-\xi\)</div>
+  </foreignObject>
+  <foreignObject x="528" y="230" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(0\)</div>
+  </foreignObject>
+  <line class="tmark" x1="634" y1="220" x2="634" y2="228"/>
+  <foreignObject x="618" y="230" width="32" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(+\xi\)</div>
+  </foreignObject>
+
+  <!-- U-shaped symmetric curve -->
+  <path class="cur-a" d="M 436 96 C 468 142, 502 156, 540 156 C 578 156, 612 142, 644 96"/>
+
+  <!-- Guides and Delta alpha ~ 0 -->
+  <line class="guide" x1="512" y1="224" x2="512" y2="154"/>
+  <line class="guide" x1="568" y1="224" x2="568" y2="154"/>
+  <line class="flat" x1="504" y1="154" x2="576" y2="154"/>
+  <foreignObject x="504" y="124" width="72" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\Delta\alpha \approx 0\)</div>
+  </foreignObject>
+
+  <text class="cap" x="540" y="274">Zero slope at equilibrium (Raman inactive)</text>
+</svg>
+
+<h4>Raman Spectrum and Raman Shift (\(\Delta\tilde{\nu}\))</h4>
+
+<p>
+A Raman spectrum plots scattered light intensity against the wavenumber shift \(\Delta\tilde{\nu}\) relative to the incident excitation laser line (\(\Delta\tilde{\nu} = 0\)):
+</p>
+
+<ul>
+  <li><strong>Rayleigh Peak (\(\Delta\tilde{\nu} = 0\)):</strong> Dominates the center of the spectrum due to elastic scattering by the overwhelming majority of molecules (\(1 - 10^{-6}\)).</li>
+  <li><strong>Stokes Lines (\(-\Delta\tilde{\nu}\), lower scattered frequency):</strong> Appear at lower scattered photon energy/frequency than the laser line (for example, shifted by \(200\ \text{cm}^{-1}\)). They are much more intense than anti-Stokes lines because most molecules reside in the ground vibrational level (\(v = 0\)) at room temperature.</li>
+  <li><strong>Anti-Stokes Lines (\(+\Delta\tilde{\nu}\), higher scattered frequency):</strong> Appear symmetrically at the same vibrational wavenumber shift on the higher-frequency side of the Rayleigh peak, with substantially lower intensity governed by the Boltzmann factor \(N_f/N_i = e^{-\Delta E/(k_B T)}\).</li>
+</ul>
+
+<p>
+In terms of the excitation laser wavelength \(\lambda_L\) (in \(\text{nm}\)) and the measured scattered wavelength \(\lambda\) (in \(\text{nm}\)), the <strong>Raman shift</strong> \(\Delta\tilde{\nu}\) (in \(\text{cm}^{-1}\)) is calculated as:
+</p>
+
+\[
+\Delta\tilde{\nu}\ (\text{cm}^{-1}) = \pm 10^7 \left(\frac{1}{\lambda_L\ (\text{nm})} - \frac{1}{\lambda\ (\text{nm})}\right)
+\]
+
+<p>
+where the \(+\) and \(-\) signs distinguish the <strong>Stokes</strong> (\(\lambda &gt; \lambda_L\)) and <strong>anti-Stokes</strong> (\(\lambda &lt; \lambda_L\)) lines.
+</p>
+
+<svg id="svg-raman-spectrum" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="Schematic Raman spectrum showing central Rayleigh peak, stronger Stokes lines, and weaker anti-Stokes lines"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-raman-spectrum .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-raman-spectrum .sub    { font: 700 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-raman-spectrum .axtxt  { font: 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: end; }
+    #svg-raman-spectrum .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-raman-spectrum .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-raman-spectrum-head-txt); }
+    #svg-raman-spectrum .xaxis  { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-raman-spectrum .arr-l  { stroke: var(--accent); stroke-width: 1.5; fill: none; marker-end: url(#svg-raman-spectrum-head-acc); }
+    #svg-raman-spectrum .arr-r  { stroke: var(--link); stroke-width: 1.5; fill: none; marker-end: url(#svg-raman-spectrum-head-lnk); }
+    #svg-raman-spectrum .ray    { stroke: var(--text); stroke-width: 2; fill: var(--text); fill-opacity: 0.08; stroke-linejoin: round; }
+    #svg-raman-spectrum .stk    { stroke: var(--link); stroke-width: 2; fill: var(--link); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-raman-spectrum .astk   { stroke: var(--accent); stroke-width: 2; fill: var(--accent); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-raman-spectrum .tmark  { stroke: var(--text); stroke-width: 1.4; }
+    #svg-raman-spectrum .head-txt { fill: var(--text); }
+    #svg-raman-spectrum .head-lnk { fill: var(--link); }
+    #svg-raman-spectrum .head-acc { fill: var(--accent); }
+    #svg-raman-spectrum .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                  font: 15px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-raman-spectrum .lbl.left { justify-content: flex-start; }
+    #svg-raman-spectrum .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-raman-spectrum .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-raman-spectrum .lbl.sm   { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-raman-spectrum-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-raman-spectrum-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-raman-spectrum-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Schematic Raman Scattering Spectrum</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="360" y1="234" x2="360" y2="48"/>
+  <line class="xaxis" x1="56" y1="234" x2="664" y2="234"/>
+  <text class="axtxt" x="350" y="62">Intensity</text>
+
+  <!-- Central Rayleigh Peak -->
+  <path class="ray" d="M 332 234 C 344 233, 351 155, 360 66 C 369 155, 376 233, 388 234 Z"/>
+  <text class="sub" x="454" y="66">Rayleigh scattering</text>
+  <foreignObject x="380" y="72" width="156" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1 - 10^{-6}\text{ of molecules}\)</div>
+  </foreignObject>
+
+  <!-- Anti-Stokes Lines (Left side) -->
+  <path class="astk" d="
+    M 84 232
+    C 110 231, 128 220, 144 220
+    C 158 220, 172 227, 190 227
+    C 212 227, 236 222, 255 204
+    C 272 222, 294 232, 316 233
+    L 316 234 L 84 234 Z
+  "/>
+  <text class="sub" x="215" y="156">Anti-Stokes lines</text>
+  <foreignObject x="210" y="164" width="90" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm acc">\(200\ \text{cm}^{-1}\)</div>
+  </foreignObject>
+
+  <!-- Stokes Lines (Right side) -->
+  <path class="stk" d="
+    M 404 234 L 404 233
+    C 426 231, 448 205, 465 154
+    C 482 205, 504 222, 526 222
+    C 544 222, 558 210, 574 210
+    C 590 210, 608 230, 636 232
+    L 636 234 Z
+  "/>
+  <text class="sub" x="515" y="114">Stokes lines</text>
+  <foreignObject x="424" y="122" width="90" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm lnk">\(200\ \text{cm}^{-1}\)</div>
+  </foreignObject>
+
+  <!-- Boltzmann Formula Annotation -->
+  <foreignObject x="82" y="88" width="160" height="32" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\dfrac{N_f}{N_i} = e^{-\frac{\Delta E}{k_B T}}\)</div>
+  </foreignObject>
+
+  <!-- Origin and Shift Labels -->
+  <line class="tmark" x1="332" y1="230" x2="332" y2="238"/>
+  <line class="tmark" x1="388" y1="230" x2="388" y2="238"/>
+  <foreignObject x="348" y="238" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(0\)</div>
+  </foreignObject>
+
+  <line class="arr-l" x1="185" y1="264" x2="115" y2="264"/>
+  <foreignObject x="62" y="252" width="48" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(+\Delta\tilde{\nu}\)</div>
+  </foreignObject>
+
+  <line class="arr-r" x1="535" y1="264" x2="605" y2="264"/>
+  <foreignObject x="610" y="252" width="48" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(-\Delta\tilde{\nu}\)</div>
+  </foreignObject>
+
+  <text class="cap" x="360" y="298">Schematic Raman spectrum showing intense Rayleigh scattering and symmetric Stokes/anti-Stokes shifts</text>
+</svg>
+
+
+        <hr>
+    </div>
+</body>

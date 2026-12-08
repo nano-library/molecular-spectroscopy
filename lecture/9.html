@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Nuclear Magnetic Resonance (NMR) and Chemical Shift</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="8.html" rel="prev">\(\leftarrow\) Raman Spectroscopy</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="10.html" rel="next"><sup>13</sup>C NMR\(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Nuclear Magnetic Resonance (NMR) and Chemical Shift</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+<h3>Fourier Transform NMR Spectroscopy</h3>
+
+<p>
+In Nuclear Magnetic Resonance (NMR) spectroscopy, a sample containing NMR-active nuclei (such as \(^1\mathrm{H}\) with nuclear spin \(I = \frac{1}{2}\)) is placed inside a strong, static external magnetic field \(B_0\). Using a Cartesian laboratory coordinate frame:
+</p>
+
+<ul>
+  <li><strong>\(z\)-axis:</strong> Direction of the applied static magnetic field \(B_0\). At thermal equilibrium, a slight excess of nuclear spins aligns parallel to \(B_0\), creating a net macroscopic magnetization vector \(\mathbf{M}_0\) along \(+z\).</li>
+  <li><strong>\(y\)-axis:</strong> Direction along which a short, high-power <strong>radiofrequency (RF) pulse</strong> is applied via a transmitter coil.</li>
+  <li><strong>\(x\)-axis:</strong> Direction of the <strong>detector</strong> (receiver coil), which senses oscillating magnetization in the transverse \(xy\)-plane.</li>
+</ul>
+
+<h4>Measurement of an NMR Spectrum via a \(90^\circ\) Pulse</h4>
+
+<ol>
+  <li><strong>Application of a \(90^\circ\) RF Pulse:</strong> Applying a resonant RF pulse along the \(y\)-axis rotates (tips) the net magnetization vector \(\mathbf{M}_0\) by \(90^\circ\) from the \(+z\)-axis into the transverse \(xy\)-plane (along \(+x\)).</li>
+  <li><strong>Precession and Free Induction Decay (FID):</strong> Once in the \(xy\)-plane, the transverse magnetization precesses about \(B_0\) at the Larmor frequency and induces an oscillating voltage in the detector coil along \(x\). As the nuclear spins lose phase coherence and return toward thermal equilibrium, the detected signal decays exponentially with time, producing a time-domain signal called the <strong>Free Induction Decay (FID)</strong>.</li>
+  <li><strong>Fourier Transform (FT) of the Signal:</strong> A mathematical <strong>Fourier transform</strong> converts the recorded time-domain signal \(S(t)\) (intensity vs. time) into a conventional frequency-domain NMR spectrum \(S(\nu)\) (intensity vs. frequency \(\nu\)), resolving each distinct nuclear resonance frequency as an absorption peak.</li>
+</ol>
+
+<svg id="svg-ft-nmr-pulse-fid" viewBox="0 0 720 310" width="100%" role="img"
+     aria-label="Fourier Transform NMR measurement showing equilibrium magnetization along z, 90-degree RF pulse tipping into xy-plane, FID signal, and Fourier transform to frequency spectrum"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ft-nmr-pulse-fid .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ft-nmr-pulse-fid .sub    { font: 700 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ft-nmr-pulse-fid .axtxt  { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ft-nmr-pulse-fid .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ft-nmr-pulse-fid .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-ft-nmr-pulse-fid-head-txt); }
+    #svg-ft-nmr-pulse-fid .mag    { stroke: var(--accent); stroke-width: 2.8; fill: none; marker-end: url(#svg-ft-nmr-pulse-fid-head-acc); }
+    #svg-ft-nmr-pulse-fid .rot    { stroke: var(--link); stroke-width: 1.8; stroke-dasharray: 4 3; fill: none; marker-end: url(#svg-ft-nmr-pulse-fid-head-lnk); }
+    #svg-ft-nmr-pulse-fid .coil   { stroke: var(--link); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+    #svg-ft-nmr-pulse-fid .curve  { stroke: var(--link); stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-ft-nmr-pulse-fid .ftarr  { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-end: url(#svg-ft-nmr-pulse-fid-head-acc); }
+    #svg-ft-nmr-pulse-fid .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-ft-nmr-pulse-fid .head-txt { fill: var(--text); }
+    #svg-ft-nmr-pulse-fid .head-acc { fill: var(--accent); }
+    #svg-ft-nmr-pulse-fid .head-lnk { fill: var(--link); }
+    #svg-ft-nmr-pulse-fid .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                    font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ft-nmr-pulse-fid .lbl.left { justify-content: flex-start; }
+    #svg-ft-nmr-pulse-fid .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-ft-nmr-pulse-fid .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-ft-nmr-pulse-fid .lbl.sm   { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-ft-nmr-pulse-fid-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ft-nmr-pulse-fid-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ft-nmr-pulse-fid-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">FT-NMR Excitation, FID Detection, and Fourier Transformation</text>
+  <line class="div" x1="210" y1="44" x2="210" y2="275"/>
+  <line class="div" x1="435" y1="44" x2="435" y2="275"/>
+
+  <!-- Panel 1: Equilibrium in B0 -->
+  <text class="sub" x="108" y="56">1. Equilibrium</text>
+  <line class="axis" x1="92" y1="185" x2="92" y2="88"/>
+  <line class="axis" x1="92" y1="185" x2="176" y2="185"/>
+  <line class="axis" x1="92" y1="185" x2="46" y2="226"/>
+
+  <!-- Net magnetization along +z -->
+  <line class="mag" x1="92" y1="185" x2="92" y2="112"/>
+  <foreignObject x="68" y="64" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(z\ (B_0)\)</div>
+  </foreignObject>
+  <foreignObject x="100" y="114" width="38" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\mathbf{M}_0\)</div>
+  </foreignObject>
+  <foreignObject x="144" y="190" width="60" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(x\ (\text{det.})\)</div>
+  </foreignObject>
+  <foreignObject x="16" y="226" width="62" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(y\ (\text{RF})\)</div>
+  </foreignObject>
+  <text class="cap" x="108" y="264">Aligned with B₀</text>
+
+  <!-- Panel 2: 90-degree pulse -->
+  <text class="sub" x="322" y="56">2. 90° RF Pulse</text>
+  <line class="axis" x1="292" y1="185" x2="292" y2="88"/>
+  <line class="axis" x1="292" y1="185" x2="365" y2="185"/>
+  <line class="axis" x1="292" y1="185" x2="246" y2="226"/>
+
+  <!-- Curved tipping arrow -->
+  <path class="rot" d="M 304 126 A 54 54 0 0 1 344 172"/>
+  <foreignObject x="314" y="106" width="46" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(90^\circ\)</div>
+  </foreignObject>
+
+  <!-- Tipped magnetization along +x -->
+  <line class="mag" x1="292" y1="185" x2="354" y2="185"/>
+
+  <!-- Detector coil symbol on x -->
+  <path class="coil" d="M 374 166 L 386 166 C 392 166, 392 175, 386 175 L 380 175 C 392 175, 392 185, 386 185 L 380 185 C 392 185, 392 195, 386 195 L 380 195 C 392 195, 392 204, 386 204 L 374 204"/>
+  <text class="axtxt" x="394" y="222">Detector</text>
+  <text class="cap" x="322" y="264">Tipped into xy-plane</text>
+
+  <!-- Panel 3: FID and FT -->
+  <text class="sub" x="578" y="56">3. FID &amp; Fourier Transform</text>
+
+  <!-- FID plot (time domain) -->
+  <line class="axis" x1="474" y1="215" x2="474" y2="108"/>
+  <line class="axis" x1="474" y1="215" x2="556" y2="215"/>
+  <text class="axtxt" x="474" y="98">Intensity</text>
+  <text class="axtxt" x="515" y="234">time</text>
+  <path class="curve" d="M 476 118 Q 496 182, 550 209"/>
+  <foreignObject x="488" y="128" width="46" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(S(t)\)</div>
+  </foreignObject>
+
+  <!-- FT Arrow -->
+  <line class="ftarr" x1="564" y1="165" x2="598" y2="165"/>
+  <foreignObject x="560" y="138" width="42" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\text{FT}\)</div>
+  </foreignObject>
+
+  <!-- Frequency-domain plot -->
+  <line class="axis" x1="612" y1="215" x2="612" y2="108"/>
+  <line class="axis" x1="612" y1="215" x2="704" y2="215"/>
+  <text class="axtxt" x="618" y="98">Intensity</text>
+  <foreignObject x="626" y="220" width="66" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\nu\ (\text{freq.})\)</div>
+  </foreignObject>
+  <path class="curve" d="M 616 208 C 638 207, 648 198, 658 134 C 668 198, 678 207, 698 208"/>
+  <foreignObject x="668" y="130" width="42" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(S(\nu)\)</div>
+  </foreignObject>
+
+  <text class="cap" x="578" y="264">Time-domain decay to frequency peak</text>
+  <text class="cap" x="360" y="296">Schematic representation of pulsed FT-NMR signal acquisition and transformation</text>
+</svg>
+
+<h4>Relaxation Times (\(T_1\) and \(T_2\))</h4>
+
+<p>
+Following excitation by an RF pulse, the perturbed nuclear spin system returns to thermal equilibrium through two distinct relaxation processes:
+</p>
+
+<ul>
+  <li><strong>Spin-Lattice Relaxation Time (\(T_1\)):</strong> Longitudinal relaxation along the \(z\)-axis, during which excited nuclear spins transfer excess energy to the surrounding molecular environment ("lattice"), restoring the equilibrium longitudinal magnetization \(\mathbf{M}_0\) along \(+z\).</li>
+  <li><strong>Spin-Spin Relaxation Time (\(T_2\)):</strong> Transverse relaxation in the \(xy\)-plane, during which individual precessing nuclear spins exchange energy with neighboring spins and lose phase coherence ("fanning out"), causing the transverse magnetization and FID signal to decay to zero.</li>
+</ul>
+
+<h4>1. Measuring Spin-Lattice Relaxation Time (\(T_1\)) — Inversion Recovery</h4>
+
+<p>
+The spin-lattice relaxation time \(T_1\) is measured using an <strong>inversion-recovery pulse sequence</strong>:
+</p>
+
+<ol>
+  <li>A \(180^\circ\) RF pulse inverts the equilibrium longitudinal magnetization from \(+z\) to the \(-z\) direction.</li>
+  <li>During a waiting interval \(\tau\), longitudinal magnetization relaxes exponentially back along the \(z\)-axis through zero toward its equilibrium \(+z\) value.</li>
+  <li>Applying a subsequent \(90^\circ\) read pulse rotates the partially recovered longitudinal magnetization into the \(xy\)-plane so its amplitude can be measured by the detector as a function of delay time, yielding \(T_1\).</li>
+</ol>
+
+<h4>2. Measuring Spin-Spin Relaxation Time (\(T_2\)) — Spin Echo</h4>
+
+<p>
+The spin-spin relaxation time \(T_2\) is measured using a <strong>spin-echo pulse sequence</strong> (\(90^\circ \rightarrow 180^\circ\)):
+</p>
+
+<ol>
+  <li>A \(90^\circ\) pulse tips the net magnetization into the transverse \(xy\)-plane, where spins begin dephasing due to local field variations and spin-spin interactions.</li>
+  <li>After a delay, a \(180^\circ\) refocusing pulse reverses the precession sense of the dephased spins in the \(xy\)-plane, causing them to rephase and form a <strong>spin echo</strong> whose peak amplitude decays exponentially according to \(T_2\).</li>
+</ol>
+
+<svg id="svg-nmr-relaxation-sequences" viewBox="0 0 720 295" width="100%" role="img"
+     aria-label="Inversion recovery pulse sequence for T1 relaxation and spin-echo pulse sequence for T2 relaxation"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-relaxation-sequences .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-relaxation-sequences .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-relaxation-sequences .axtxt { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-relaxation-sequences .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-nmr-relaxation-sequences .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-nmr-relaxation-sequences-head-txt); }
+    #svg-nmr-relaxation-sequences .base  { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-nmr-relaxation-sequences .pulse { stroke: var(--link); stroke-width: 2; fill: var(--link); fill-opacity: 0.12; }
+    #svg-nmr-relaxation-sequences .vec   { stroke: var(--accent); stroke-width: 2.5; fill: none; marker-end: url(#svg-nmr-relaxation-sequences-head-acc); }
+    #svg-nmr-relaxation-sequences .rec   { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+    #svg-nmr-relaxation-sequences .env   { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+    #svg-nmr-relaxation-sequences .echo  { stroke: var(--link); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-relaxation-sequences .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-nmr-relaxation-sequences .head-txt { fill: var(--text); }
+    #svg-nmr-relaxation-sequences .head-acc { fill: var(--accent); }
+    #svg-nmr-relaxation-sequences .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                           font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-relaxation-sequences .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-nmr-relaxation-sequences .lbl.acc { color: var(--accent); font-weight: 700; }
+    #svg-nmr-relaxation-sequences .lbl.sm  { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-nmr-relaxation-sequences-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-nmr-relaxation-sequences-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Measurement of Spin-Lattice (T₁) and Spin-Spin (T₂) Relaxation</text>
+  <line class="div" x1="360" y1="44" x2="360" y2="280"/>
+
+  <!-- Left Panel: T1 Inversion Recovery -->
+  <text class="sub" x="180" y="56">Spin-Lattice Relaxation (T₁)</text>
+
+  <line class="axis" x1="36" y1="238" x2="36" y2="82"/>
+  <line class="base" x1="36" y1="168" x2="334" y2="168"/>
+  <foreignObject x="16" y="64" width="42" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(M_z\)</div>
+  </foreignObject>
+  <text class="axtxt" x="318" y="185">time</text>
+
+  <!-- Initial +z magnetization -->
+  <line class="vec" x1="60" y1="168" x2="60" y2="128"/>
+
+  <!-- 180-degree pulse -->
+  <rect class="pulse" x="84" y="138" width="28" height="30"/>
+  <foreignObject x="76" y="112" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(180^\circ\)</div>
+  </foreignObject>
+
+  <!-- Inverted -z magnetization -->
+  <line class="vec" x1="128" y1="168" x2="128" y2="208"/>
+
+  <!-- Recovery curve from -z through zero back to +z -->
+  <path class="rec" d="M 128 208 C 175 204, 225 162, 278 128"/>
+
+  <!-- Recovered +z magnetization -->
+  <line class="vec" x1="278" y1="168" x2="278" y2="128"/>
+  <foreignObject x="174" y="128" width="42" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(T_1\)</div>
+  </foreignObject>
+
+  <text class="cap" x="180" y="264">Inversion recovery of longitudinal magnetization</text>
+
+  <!-- Right Panel: T2 Spin Echo -->
+  <text class="sub" x="540" y="56">Spin-Spin Relaxation (T₂)</text>
+
+  <!-- Pulse sequence on left half of right panel -->
+  <line class="axis" x1="382" y1="210" x2="382" y2="96"/>
+  <line class="base" x1="382" y1="210" x2="526" y2="210"/>
+  <text class="axtxt" x="454" y="92">RF Pulses</text>
+
+  <rect class="pulse" x="404" y="180" width="16" height="30"/>
+  <foreignObject x="392" y="154" width="40" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(90^\circ\)</div>
+  </foreignObject>
+
+  <rect class="pulse" x="456" y="180" width="32" height="30"/>
+  <foreignObject x="450" y="154" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(180^\circ\)</div>
+  </foreignObject>
+
+  <!-- T2 Decay and Spin Echo on right half -->
+  <line class="axis" x1="546" y1="210" x2="546" y2="96"/>
+  <line class="base" x1="546" y1="210" x2="704" y2="210"/>
+  <foreignObject x="524" y="76" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(M_{xy}\)</div>
+  </foreignObject>
+  <text class="axtxt" x="688" y="227">time</text>
+
+  <!-- T2 decay envelope -->
+  <path class="env" d="M 548 110 Q 596 154, 694 198"/>
+  <foreignObject x="608" y="106" width="96" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(T_2\ \text{relaxation}\)</div>
+  </foreignObject>
+
+  <!-- Spin echo signal -->
+  <path class="echo" d="M 550 206 C 570 204, 582 188, 592 142 C 602 188, 616 202, 646 206 L 694 208"/>
+
+  <text class="cap" x="540" y="264">Transverse dephasing and spin-echo decay</text>
+</svg>
+
+<h3>Chemical Shift and Nuclear Shielding</h3>
+
+<p>
+In an actual molecule, each nucleus is surrounded by an electron cloud. When placed in an external magnetic field \(B_0\), the circulating electrons generate a small induced secondary magnetic field that <strong>opposes</strong> \(B_0\) (diamagnetic shielding). Consequently, the effective local magnetic field \(B\) experienced by a nucleus is slightly reduced below \(B_0\):
+</p>
+
+\[
+B = B_0(1 - \sigma)
+\]
+
+<p>Where:</p>
+
+<ul>
+  <li>\(B\) = Effective local magnetic field experienced by the nucleus (\(\text{T}\)).</li>
+  <li>\(B_0\) = Applied external magnetic field (\(\text{T}\)).</li>
+  <li>\(\sigma\) = Dimensionless <strong>shielding constant</strong>, which increases with the local electron density around the nucleus.</li>
+</ul>
+
+<h4>Case Study 1: Methanol (\(\mathrm{CH_3OH}\))</h4>
+
+<p>
+Methanol contains two chemically non-equivalent sets of protons in different electronic environments:
+</p>
+
+<ul>
+  <li><strong>Hydroxyl proton (\(\mathrm{H_A}\) in \(\mathrm{-OH}\)):</strong> Attached directly to the strongly electronegative oxygen atom, which withdraws electron density. Therefore, \(\mathrm{H_A}\) has <strong>low electron density</strong> (small shielding constant \(\sigma_{\mathrm{OH}}\)), experiences a <strong>higher effective magnetic field</strong> \(B_{\mathrm{OH}}\), has a <strong>larger Zeeman energy gap</strong> \(\Delta E\), and resonates at a <strong>higher frequency</strong> (further to the left / downfield).</li>
+  <li><strong>Methyl protons (\(\mathrm{H_B}\) in \(\mathrm{-CH_3}\)):</strong> Attached to carbon, retaining <strong>higher electron density</strong> (larger shielding constant \(\sigma_{\mathrm{CH_3}}\)). Therefore, \(\mathrm{H_B}\) experiences a <strong>lower effective magnetic field</strong> \(B_{\mathrm{CH_3}}\), has a <strong>smaller Zeeman energy gap</strong> \(\Delta E\), and resonates at a <strong>lower frequency</strong> (further to the right / upfield).</li>
+</ul>
+
+<svg id="svg-methanol-shielding-zeeman" viewBox="0 0 720 330" width="100%" role="img"
+     aria-label="Zeeman energy level splitting and 1H-NMR spectrum of methanol showing OH and CH3 resonances"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-methanol-shielding-zeeman .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-methanol-shielding-zeeman .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-methanol-shielding-zeeman .axtxt { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-methanol-shielding-zeeman .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-methanol-shielding-zeeman .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-methanol-shielding-zeeman-head-txt); }
+    #svg-methanol-shielding-zeeman .lvl-oh  { stroke: var(--accent); stroke-width: 2; fill: none; }
+    #svg-methanol-shielding-zeeman .lvl-ch3 { stroke: var(--link); stroke-width: 2; fill: none; }
+    #svg-methanol-shielding-zeeman .trans-oh  { stroke: var(--accent); stroke-width: 1.7; fill: none;
+                                                marker-start: url(#svg-methanol-shielding-zeeman-start-acc);
+                                                marker-end: url(#svg-methanol-shielding-zeeman-end-acc); }
+    #svg-methanol-shielding-zeeman .trans-ch3 { stroke: var(--link); stroke-width: 1.7; fill: none;
+                                                marker-start: url(#svg-methanol-shielding-zeeman-start-lnk);
+                                                marker-end: url(#svg-methanol-shielding-zeeman-end-lnk); }
+    #svg-methanol-shielding-zeeman .spec  { stroke: var(--link); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-methanol-shielding-zeeman .earr  { stroke: var(--accent); stroke-width: 1.5; fill: none; marker-end: url(#svg-methanol-shielding-zeeman-end-acc); }
+    #svg-methanol-shielding-zeeman .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-methanol-shielding-zeeman .head-txt { fill: var(--text); }
+    #svg-methanol-shielding-zeeman .head-acc { fill: var(--accent); }
+    #svg-methanol-shielding-zeeman .head-lnk { fill: var(--link); }
+    #svg-methanol-shielding-zeeman .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                            font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-methanol-shielding-zeeman .lbl.left { justify-content: flex-start; }
+    #svg-methanol-shielding-zeeman .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-methanol-shielding-zeeman .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-methanol-shielding-zeeman .lbl.sm   { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-methanol-shielding-zeeman-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-methanol-shielding-zeeman-end-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-methanol-shielding-zeeman-start-acc" viewBox="0 0 10 10" refX="1" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+    <marker id="svg-methanol-shielding-zeeman-end-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-methanol-shielding-zeeman-start-lnk" viewBox="0 0 10 10" refX="1" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-lnk" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Nuclear Shielding and Zeeman Splitting in Methanol (CH₃OH)</text>
+  <line class="div" x1="365" y1="44" x2="365" y2="314"/>
+
+  <!-- Left Panel: Zeeman Splitting -->
+  <text class="sub" x="184" y="56">Zeeman Energy Levels (I = 1/2)</text>
+
+  <!-- Diverging Energy Levels -->
+  <line class="lvl-oh" x1="94" y1="158" x2="288" y2="82"/>
+  <line class="lvl-ch3" x1="94" y1="158" x2="288" y2="114"/>
+  <line class="lvl-ch3" x1="94" y1="158" x2="288" y2="202"/>
+  <line class="lvl-oh" x1="94" y1="158" x2="288" y2="234"/>
+
+  <foreignObject x="16" y="146" width="74" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(m_I = \pm\frac{1}{2}\)</div>
+  </foreignObject>
+
+  <!-- End labels on right of lines -->
+  <foreignObject x="292" y="70" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc sm">\(\mathrm{OH}\)</div>
+  </foreignObject>
+  <foreignObject x="292" y="102" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\mathrm{CH_3}\)</div>
+  </foreignObject>
+  <foreignObject x="292" y="190" width="48" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\mathrm{CH_3}\)</div>
+  </foreignObject>
+  <foreignObject x="292" y="222" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc sm">\(\mathrm{OH}\)</div>
+  </foreignObject>
+
+  <!-- Vertical Transition Arrows -->
+  <line class="trans-oh" x1="176" y1="128" x2="176" y2="188"/>
+  <foreignObject x="104" y="102" width="76" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\text{High } B_{\mathrm{OH}}\)</div>
+  </foreignObject>
+
+  <line class="trans-ch3" x1="236" y1="128" x2="236" y2="188"/>
+  <foreignObject x="240" y="146" width="84" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\text{Low } B_{\mathrm{CH_3}}\)</div>
+  </foreignObject>
+
+  <!-- B0 axis at bottom -->
+  <line class="axis" x1="94" y1="262" x2="288" y2="262"/>
+  <foreignObject x="174" y="266" width="34" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(B_0\)</div>
+  </foreignObject>
+
+  <text class="cap" x="184" y="304">Deshielded OH experiences larger field and ΔE</text>
+
+  <!-- Right Panel: Methanol Spectrum -->
+  <text class="sub" x="542" y="56">¹H-NMR Spectrum of CH₃OH</text>
+
+  <line class="axis" x1="406" y1="232" x2="406" y2="78"/>
+  <line class="axis" x1="406" y1="232" x2="692" y2="232"/>
+  <text class="axtxt" x="406" y="68">Intensity</text>
+
+  <!-- Spectrum trace: OH peak (1H) on left, CH3 peak (3H) on right -->
+  <path class="spec" d="
+    M 412 224
+    C 444 223, 456 218, 464 196
+    C 472 218, 484 223, 520 224
+    C 562 224, 586 220, 602 140
+    C 618 220, 638 223, 680 224
+  "/>
+
+  <!-- Peak annotations -->
+  <foreignObject x="412" y="114" width="136" height="44" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm" style="flex-direction:column;">
+      <span>\(B = B_0(1 - \sigma_{\mathrm{OH}})\)</span>
+      <span>\(\mathrm{OH}\ (\text{high }\Delta E)\)</span>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="546" y="84" width="144" height="44" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm" style="flex-direction:column;">
+      <span>\(B = B_0(1 - \sigma_{\mathrm{CH_3}})\)</span>
+      <span>\(\mathrm{CH_3}\ (\text{low }\Delta E)\)</span>
+    </div>
+  </foreignObject>
+
+  <!-- Frequency and Energy Direction Arrows -->
+  <line class="earr" x1="564" y1="254" x2="494" y2="254"/>
+  <foreignObject x="466" y="242" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\nu\)</div>
+  </foreignObject>
+
+  <line class="earr" x1="564" y1="278" x2="494" y2="278"/>
+  <foreignObject x="466" y="266" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(E\)</div>
+  </foreignObject>
+
+  <text class="cap" x="542" y="304">Resonance frequency increases toward the left</text>
+</svg>
+
+<h4>Case Study 2: Ethanol (\(\mathrm{CH_3-CH_2-OH}\)) and Signal Intensities</h4>
+
+<p>
+The integrated intensity (area) of an NMR signal is directly proportional to the <strong>number of chemically equivalent protons</strong> responsible for that peak. Ethanol (\(\mathrm{CH_3-CH_2-OH}\)) contains three distinct sets of chemically equivalent protons, giving three signals with an intensity ratio of <strong>\(3 : 2 : 1\)</strong>:
+</p>
+
+<ul>
+  <li><strong>\(\mathrm{OH}\) proton (\(\mathrm{H_A}\), \(1\ \text{proton}\)):</strong> Lowest electron density due to attachment to electronegative oxygen \(\implies\) experiences the highest local magnetic field \(\implies\) resonates furthest downfield (left), with relative intensity \(1\).</li>
+  <li><strong>\(\mathrm{CH_2}\) protons (\(\mathrm{H_B}\), \(2\ \text{protons}\)):</strong> Intermediate electron density (inductively affected by adjacent oxygen) \(\implies\) intermediate local magnetic field \(\implies\) resonates in the middle, with relative intensity \(2\).</li>
+  <li><strong>\(\mathrm{CH_3}\) protons (\(\mathrm{H_C}\), \(3\ \text{protons}\)):</strong> Highest electron density (furthest from oxygen) \(\implies\) experiences the lowest local magnetic field \(\implies\) resonates furthest upfield (right), with relative intensity \(3\).</li>
+</ul>
+
+<p>
+<strong>Absence of \(^{13}\mathrm{C}\) Splitting in Routine \(^1\mathrm{H}\)-NMR:</strong> The dominant carbon isotope \(^{12}\mathrm{C}\) (\(\approx 98.9\%\) natural abundance) has nuclear spin \(I = 0\) and is NMR-inactive. Although \(^{13}\mathrm{C}\) has spin \(I = \frac{1}{2}\), its very low natural abundance (\(\approx 1.1\%\)) means it has negligible influence on routine \(^1\mathrm{H}\)-NMR spectra.
+</p>
+
+<h4>The Chemical Shift Scale (\(\delta\)) and TMS Reference Standard</h4>
+
+<p>
+Because the absolute resonance frequency \(\nu\) of a nucleus is proportional to the applied magnetic field strength \(B_0\) of the spectrometer, peak positions are reported on a field-independent dimensionless scale called the <strong>chemical shift (\(\delta\))</strong>, measured in parts per million (\(\text{ppm}\)) relative to an internal reference compound, <strong>Tetramethylsilane (\(\mathrm{TMS}\), \(\mathrm{Si(CH_3)_4}\))</strong>:
+</p>
+
+\[
+\delta\ (\text{ppm}) = \frac{\nu_{\text{sample}} - \nu_{\text{TMS}}}{\nu_{\text{spectrometer}}} \times 10^6
+\]
+
+<p>
+<strong>Why \(\mathrm{TMS}\) is Used as the Reference Standard (\(\delta = 0\)):</strong>
+</p>
+
+<ul>
+  <li><strong>Electropositivity of Silicon:</strong> Silicon (\(\mathrm{Si}\)) is more electropositive than carbon, which donates electron density toward the four methyl groups. Consequently, the protons in \(\mathrm{TMS}\) possess very high electron density (strong diamagnetic shielding) and resonate at a lower frequency than almost all organic protons.</li>
+  <li><strong>12 Chemically Equivalent Protons:</strong> All \(12\) hydrogen atoms in \(\mathrm{Si(CH_3)_4}\) are chemically equivalent, producing a single, sharp, high-intensity peak that is <strong>set to zero</strong> (\(\delta = 0\)) on the right side of the spectrum.</li>
+</ul>
+
+<svg id="svg-ethanol-tms-spectrum" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="Schematic 1H-NMR spectrum of ethanol referenced to TMS at delta equals 0"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ethanol-tms-spectrum .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ethanol-tms-spectrum .axtxt { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ethanol-tms-spectrum .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ethanol-tms-spectrum .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-ethanol-tms-spectrum-head-txt); }
+    #svg-ethanol-tms-spectrum .spec  { stroke: var(--link); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-ethanol-tms-spectrum .tms   { stroke: var(--accent); stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-ethanol-tms-spectrum .darr  { stroke: var(--link); stroke-width: 1.5; fill: none; marker-end: url(#svg-ethanol-tms-spectrum-head-lnk); }
+    #svg-ethanol-tms-spectrum .tmark { stroke: var(--text); stroke-width: 1.4; }
+    #svg-ethanol-tms-spectrum .head-txt { fill: var(--text); }
+    #svg-ethanol-tms-spectrum .head-lnk { fill: var(--link); }
+    #svg-ethanol-tms-spectrum .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                       font: 15px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ethanol-tms-spectrum .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-ethanol-tms-spectrum .lbl.acc { color: var(--accent); font-weight: 700; }
+    #svg-ethanol-tms-spectrum .lbl.sm  { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-ethanol-tms-spectrum-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ethanol-tms-spectrum-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">¹H-NMR Spectrum of Ethanol (CH₃CH₂OH) Referenced to TMS</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="88" y1="224" x2="88" y2="62"/>
+  <line class="axis" x1="88" y1="224" x2="668" y2="224"/>
+  <text class="axtxt" x="52" y="78">Intensity</text>
+
+  <!-- Ethanol Peaks: OH (1H) at x=190, CH2 (2H) at x=315, CH3 (3H) at x=475 -->
+  <path class="spec" d="
+    M 102 216
+    C 162 216, 178 210, 190 184
+    C 202 210, 218 216, 285 216
+    C 298 216, 306 206, 315 152
+    C 324 206, 332 216, 442 216
+    C 458 216, 466 202, 475 118
+    C 484 202, 492 216, 575 216
+  "/>
+
+  <!-- TMS Reference Peak at x=605 -->
+  <path class="tms" d="
+    M 575 216
+    C 592 216, 598 200, 605 84
+    C 612 200, 618 216, 646 216
+  "/>
+
+  <!-- Peak Labels -->
+  <foreignObject x="132" y="138" width="116" height="40" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm" style="flex-direction:column;">
+      <span>\(\mathrm{OH}\ (1\mathrm{H})\)</span>
+      <span>\(\text{low } e^-\ \text{density}\)</span>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="255" y="106" width="120" height="40" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm" style="flex-direction:column;">
+      <span>\(\mathrm{CH_2}\ (2\mathrm{H})\)</span>
+      <span>\(\text{intermediate } e^-\)</span>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="415" y="72" width="120" height="40" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm" style="flex-direction:column;">
+      <span>\(\mathrm{CH_3}\ (3\mathrm{H})\)</span>
+      <span>\(\text{high } e^-\ \text{density}\)</span>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="562" y="42" width="136" height="40" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm" style="flex-direction:column;">
+      <span>\(\mathrm{TMS}\ \bigl(\mathrm{Si(CH_3)_4}\bigr)\)</span>
+      <span>\(12\ \text{equiv. }\mathrm{H\ atoms}\)</span>
+    </div>
+  </foreignObject>
+
+  <!-- TMS zero tick -->
+  <line class="tmark" x1="605" y1="220" x2="605" y2="228"/>
+  <foreignObject x="593" y="232" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(0\)</div>
+  </foreignObject>
+
+  <!-- Chemical shift direction arrow -->
+  <line class="darr" x1="435" y1="262" x2="295" y2="262"/>
+  <foreignObject x="315" y="266" width="100" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\text{Chemical shift }\delta\)</div>
+  </foreignObject>
+
+  <text class="cap" x="360" y="302">Schematic low-resolution spectrum showing 1 : 2 : 3 intensity ratio referenced to TMS at δ = 0</text>
+</svg>
+
+<h3>Nuclear Magnetic Resonance (NMR) Spectroscopy</h3>
+
+<p>
+Nuclear Magnetic Resonance (NMR) spectroscopy probes transitions between nuclear spin energy levels in the presence of an external static magnetic field \(B_0\). Because the local magnetic environment of each nucleus depends on its surrounding electron density, NMR provides chemically sensitive structural information about a molecule.
+</p>
+
+<ul>
+  <li><strong>Laboratory Coordinate Axes:</strong> The static external magnetic field \(B_0\) is directed along the <strong>\(z\)-axis</strong>, the radiofrequency (RF) excitation pulse is applied along the <strong>\(y\)-axis</strong>, and the <strong>detector</strong> (receiver coil) lies along the <strong>\(x\)-axis</strong>.</li>
+  <li><strong>Nuclear Spin States (\(I = \frac{1}{2}\)):</strong> For a spin-\(\frac{1}{2}\) nucleus such as \(^1\mathrm{H}\), application of \(B_0\) splits the degenerate spin states into two Zeeman energy levels:
+    <ul>
+      <li>A lower-energy state aligned <strong>along</strong> \(B_0\) (\(m_I = +\frac{1}{2}\)).</li>
+      <li>A higher-energy state aligned <strong>opposed</strong> to \(B_0\) (\(m_I = -\frac{1}{2}\)).</li>
+    </ul>
+  </li>
+  <li><strong>Resonance Frequency:</strong> The Larmor resonance frequency \(\nu\) of a bare nucleus is directly proportional to the applied magnetic field strength \(B_0\):
+    \[
+    \nu = \frac{\gamma B_0}{2\pi}
+    \]
+    where \(\gamma\) is the magnetogyric (gyromagnetic) ratio of the nucleus.
+  </li>
+</ul>
+
+<h4>Nuclear Shielding and Chemically Inequivalent Protons</h4>
+
+<p>
+Circulating electrons around a nucleus induce a weak secondary magnetic field that opposes \(B_0\). As a result, the effective local magnetic field \(B\) experienced by a nucleus is reduced according to its dimensionless <strong>shielding constant \(\sigma\)</strong>:
+</p>
+
+\[
+B = (1 - \sigma)B_0
+\]
+
+<ul>
+  <li><strong>Greater \(\sigma\) (high electron density):</strong> Stronger diamagnetic shielding \(\implies\) the nucleus experiences a <strong>smaller effective magnetic field</strong> \(B\), resulting in a smaller energy splitting \(\Delta E\) and resonance at a lower frequency \(\nu\).</li>
+  <li><strong>Smaller \(\sigma\) (low electron density):</strong> Weaker shielding (deshielding by nearby electronegative atoms) \(\implies\) the nucleus experiences a <strong>greater effective magnetic field</strong> \(B\), resulting in a larger energy splitting \(\Delta E\) and resonance at a higher frequency \(\nu\).</li>
+</ul>
+
+<p>
+<strong>Example 1 — Methanol (\(\mathrm{CH_3OH}\)):</strong> Methanol has two sets of <strong>chemically inequivalent</strong> protons:
+</p>
+
+<ul>
+  <li><strong>\(\mathrm{CH_3}\) protons (\(\mathrm{H_A}\), \(3\ \text{protons}\)):</strong> Higher electron density (\(\sigma_{\mathrm{CH_3}} > \sigma_{\mathrm{OH}}\)), experiencing \(B_{\mathrm{CH_3}} = (1 - \sigma_{\mathrm{CH_3}})B_0\) and resonating at lower frequency.</li>
+  <li><strong>\(\mathrm{OH}\) proton (\(\mathrm{H_B}\), \(1\ \text{proton}\)):</strong> Attached to electronegative oxygen (lower electron density), experiencing a greater local magnetic field \(B_{\mathrm{OH}} = (1 - \sigma_{\mathrm{OH}})B_0\) and resonating at higher frequency (further to the left).</li>
+</ul>
+
+<svg id="svg-nmr-zeeman-shielding" viewBox="0 0 720 340" width="100%" role="img"
+     aria-label="Laboratory NMR axes, nuclear spin Zeeman splitting, and 1H-NMR spectrum of methanol"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-zeeman-shielding .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-zeeman-shielding .sub    { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-zeeman-shielding .axtxt  { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-zeeman-shielding .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-nmr-zeeman-shielding .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-nmr-zeeman-shielding-head-txt); }
+    #svg-nmr-zeeman-shielding .bvec   { stroke: var(--accent); stroke-width: 2.2; fill: none; marker-end: url(#svg-nmr-zeeman-shielding-head-acc); }
+    #svg-nmr-zeeman-shielding .coil   { stroke: var(--link); stroke-width: 1.7; fill: none; stroke-linecap: round; }
+    #svg-nmr-zeeman-shielding .lvl    { stroke: var(--text); stroke-width: 2; fill: none; }
+    #svg-nmr-zeeman-shielding .trans  { stroke: var(--accent); stroke-width: 1.8; fill: none;
+                                        marker-start: url(#svg-nmr-zeeman-shielding-start-acc);
+                                        marker-end: url(#svg-nmr-zeeman-shielding-end-acc); }
+    #svg-nmr-zeeman-shielding .spec   { stroke: var(--link); stroke-width: 2.2; fill: var(--link); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-nmr-zeeman-shielding .earr   { stroke: var(--accent); stroke-width: 1.5; fill: none; marker-end: url(#svg-nmr-zeeman-shielding-end-acc); }
+    #svg-nmr-zeeman-shielding .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-nmr-zeeman-shielding .head-txt { fill: var(--text); }
+    #svg-nmr-zeeman-shielding .head-acc { fill: var(--accent); }
+    #svg-nmr-zeeman-shielding .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                        font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-zeeman-shielding .lbl.left { justify-content: flex-start; }
+    #svg-nmr-zeeman-shielding .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-nmr-zeeman-shielding .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-nmr-zeeman-shielding .lbl.sm   { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-nmr-zeeman-shielding-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-nmr-zeeman-shielding-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-nmr-zeeman-shielding-end-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-nmr-zeeman-shielding-start-acc" viewBox="0 0 10 10" refX="1" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">NMR Experimental Geometry, Spin Splitting, and Shielding in CH₃OH</text>
+  <line class="div" x1="355" y1="42" x2="355" y2="324"/>
+
+  <!-- Left Panel: Axes & Zeeman Splitting -->
+  <text class="sub" x="180" y="56">Axes &amp; Spin-1/2 Splitting</text>
+
+  <!-- Coordinate frame -->
+  <line class="axis" x1="64" y1="158" x2="64" y2="94"/>
+  <line class="axis" x1="64" y1="158" x2="118" y2="158"/>
+  <line class="axis" x1="64" y1="158" x2="34" y2="188"/>
+
+  <line class="bvec" x1="76" y1="138" x2="76" y2="104"/>
+  <foreignObject x="52" y="72" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(z\)</div>
+  </foreignObject>
+  <foreignObject x="80" y="108" width="28" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(B_0\)</div>
+  </foreignObject>
+  <foreignObject x="118" y="148" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(x\)</div>
+  </foreignObject>
+  <foreignObject x="16" y="186" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(y\ (\text{RF})\)</div>
+  </foreignObject>
+
+  <!-- Detector coil -->
+  <path class="coil" d="M 102 112 L 114 112 C 119 112, 119 120, 114 120 L 108 120 C 119 120, 119 128, 114 128 L 108 128 C 119 128, 119 136, 114 136 L 102 136"/>
+  <text class="axtxt" x="122" y="98">Detector</text>
+
+  <!-- Zeeman Splitting Levels -->
+  <line class="lvl" x1="166" y1="152" x2="278" y2="98"/>
+  <line class="lvl" x1="166" y1="152" x2="278" y2="206"/>
+  <line class="trans" x1="238" y1="118" x2="238" y2="186"/>
+
+  <foreignObject x="198" y="72" width="144" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\text{Opposed }\bigl(m_I = -\frac{1}{2}\bigr)\)</div>
+  </foreignObject>
+  <foreignObject x="198" y="208" width="144" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\text{Along }\bigl(m_I = +\frac{1}{2}\bigr)\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="166" y1="244" x2="288" y2="244"/>
+  <foreignObject x="212" y="247" width="32" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(B_0\)</div>
+  </foreignObject>
+
+  <foreignObject x="50" y="274" width="260" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(B = (1 - \sigma)B_0\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="316">Greater σ reduces the local field B</text>
+
+  <!-- Right Panel: Methanol Spectrum -->
+  <text class="sub" x="536" y="56">¹H-NMR Spectrum of CH₃OH</text>
+
+  <line class="axis" x1="406" y1="224" x2="406" y2="78"/>
+  <line class="axis" x1="406" y1="224" x2="688" y2="224"/>
+  <text class="axtxt" x="406" y="68">Intensity</text>
+
+  <!-- OH (1H) and CH3 (3H) peaks -->
+  <path class="spec" d="
+    M 416 218
+    C 444 217, 456 212, 464 188
+    C 472 212, 484 217, 520 218
+    C 562 218, 582 214, 598 134
+    C 614 214, 634 217, 674 218 Z
+  "/>
+
+  <foreignObject x="424" y="162" width="80" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{OH}\ (1\mathrm{H})\)</div>
+  </foreignObject>
+  <foreignObject x="556" y="106" width="84" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3}\ (3\mathrm{H})\)</div>
+  </foreignObject>
+
+  <!-- Frequency & Energy direction arrows -->
+  <line class="earr" x1="560" y1="244" x2="490" y2="244"/>
+  <foreignObject x="464" y="233" width="22" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\nu\)</div>
+  </foreignObject>
+
+  <line class="earr" x1="560" y1="264" x2="490" y2="264"/>
+  <foreignObject x="464" y="253" width="22" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(E\)</div>
+  </foreignObject>
+
+  <!-- Local field equations -->
+  <foreignObject x="372" y="286" width="164" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(B_{\mathrm{OH}} = (1 - \sigma_{\mathrm{OH}})B_0\)</div>
+  </foreignObject>
+  <foreignObject x="540" y="286" width="168" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(B_{\mathrm{CH_3}} = (1 - \sigma_{\mathrm{CH_3}})B_0\)</div>
+  </foreignObject>
+</svg>
+
+<h4>Signal Integration and Chemically Inequivalent Proton Sets</h4>
+
+<p>
+The integrated area under each NMR peak is directly proportional to the <strong>number of chemically equivalent protons</strong> contributing to that signal:
+</p>
+
+<ul>
+  <li><strong>Example 2 — Ethanol (\(\mathrm{CH_3-CH_2-OH}\)):</strong> Ethanol has <strong>\(3\) chemically inequivalent</strong> sets of protons—three \(\mathrm{CH_3}\) protons (\(\mathrm{H_C}\)), two \(\mathrm{CH_2}\) protons (\(\mathrm{H_B}\)), and one \(\mathrm{OH}\) proton (\(\mathrm{H_A}\))—producing three signals with integrated peak areas in the ratio <strong>\(1 : 2 : 3\)</strong> (from left to right: \(\mathrm{OH} : \mathrm{CH_2} : \mathrm{CH_3}\)).</li>
+  <li><strong>Example 3 — Two Chemically Inequivalent \(\mathrm{CH_3}\) Groups:</strong> A molecule containing two chemically distinct methyl environments \(\mathrm{A}\) and \(\mathrm{B}\) (such as an ester \(\mathrm{CH_3-C(=O)-O-CH_3}\), written in the lecture notes with two inequivalent \(\mathrm{CH_3}\) groups labeled \(\mathrm{A}\) and \(\mathrm{B}\)) displays two separate \(\mathrm{CH_3}\) signals corresponding to the two distinct electronic environments.</li>
+</ul>
+
+<h4>Chemical Shift (\(\delta\)) Scale and Tetramethylsilane (\(\mathrm{TMS}\))</h4>
+
+<p>
+Because the absolute resonance frequency \(\nu\) varies with the spectrometer's magnetic field strength \(B_0\), liquid-state NMR spectra are reported using the field-independent <strong>chemical shift (\(\delta\))</strong> in parts per million (\(\text{ppm}\)), measured relative to an internal standard added to the sample:
+</p>
+
+\[
+\delta\ (\text{ppm}) = \frac{\nu_{\mathrm{H}} - \nu_{\mathrm{TMS}}}{\nu_0} \times 10^6 = \frac{\nu_{\mathrm{H}}\ (\text{Hz}) - \nu_{\mathrm{TMS}}\ (\text{Hz})}{\nu_0\ (\text{MHz})}
+\]
+
+<p>
+where \(\nu_{\mathrm{H}} - \nu_{\mathrm{TMS}}\) is the frequency difference in hertz (\(\text{Hz}\)) and \(\nu_0\) is the operating frequency of the spectrometer in megahertz (\(\text{MHz} = 10^6\ \text{Hz}\)).
+</p>
+
+<ul>
+  <li><strong>Why Tetramethylsilane (\(\mathrm{TMS}\), \(\mathrm{Si(CH_3)_4}\)) is the Standard (\(\delta = 0\ \text{ppm}\)):</strong>
+    <ol>
+      <li><strong>High Shielding:</strong> Silicon (\(\mathrm{Si}\)) is more electropositive than carbon, whereas organic functional groups often contain more electronegative atoms (\(\mathrm{S, O, N}\)). Consequently, the protons in \(\mathrm{TMS}\) experience higher electron density and a weaker local magnetic field than almost all organic protons, resonating at the far right of the spectrum where \(\delta\) is defined as \(0\ \text{ppm}\).</li>
+      <li><strong>Single Intense Peak:</strong> All \(12\) protons in \(\mathrm{Si(CH_3)_4}\) are chemically equivalent, yielding a single sharp reference peak even at low concentration.</li>
+    </ol>
+  </li>
+  <li><strong>Deuterated Solvents:</strong> Liquid-state NMR samples are dissolved in proton-free solvents—such as <strong>deuterated chloroform (\(\mathrm{CDCl_3}\))</strong> or <strong>deuterated acetone (\(\mathrm{CD_3COCD_3}\))</strong>—so that solvent signals do not overwhelm the sample's \(^1\mathrm{H}\)-NMR spectrum.</li>
+  <li><strong>Typical \(\delta\) Range and Negative Chemical Shifts:</strong> Most organic protons resonate within \(\delta = 0\text{--}15\ \text{ppm}\). However, if protons are bonded to a carbon attached to an element even more electropositive than silicon—such as <strong>methyllithium (\(\mathrm{Li-CH_3}\))</strong>—the protons experience even stronger shielding than in \(\mathrm{TMS}\), resulting in a <strong>negative chemical shift (\(\delta &lt; 0\ \text{ppm}\))</strong>.</li>
+</ul>
+
+<h4>Expectation vs. Reality: Spin–Spin Interaction in Ethanol</h4>
+
+<p>
+Based solely on chemical shift equivalence, the \(^1\mathrm{H}\)-NMR spectrum of ethanol (\(\mathrm{CH_3-CH_2-OH}\)) with \(\mathrm{TMS}\) would be expected to show four singlets (\(\mathrm{OH}\), \(\mathrm{CH_2}\), \(\mathrm{CH_3}\), and \(\mathrm{TMS}\)). In a high-resolution spectrum, however, magnetic <strong>spin–spin interaction</strong> (spin–spin coupling) between neighboring non-equivalent protons splits the signals into multiplets while preserving the \(1 : 2 : 3\) integrated intensity ratio:
+</p>
+
+<ul>
+  <li><strong>\(\mathrm{OH}\) signal (area \(1\)):</strong> Appears as a <strong>singlet</strong> (rapid intermolecular proton exchange decouples \(\mathrm{OH}\) from \(\mathrm{CH_2}\)).</li>
+  <li><strong>\(\mathrm{CH_2}\) signal (area \(2\)):</strong> Split into a <strong>quartet</strong> (\(4\) peaks) by spin–spin interaction with the \(3\) adjacent \(\mathrm{CH_3}\) protons.</li>
+  <li><strong>\(\mathrm{CH_3}\) signal (area \(3\)):</strong> Split into a <strong>triplet</strong> (\(3\) peaks) by spin–spin interaction with the \(2\) adjacent \(\mathrm{CH_2}\) protons.</li>
+  <li><strong>\(\mathrm{TMS}\) signal (\(\delta = 0\ \text{ppm}\)):</strong> Remains a sharp, intense <strong>singlet</strong>.</li>
+</ul>
+
+<svg id="svg-nmr-ethanol-expectation-vs-reality" viewBox="0 0 720 330" width="100%" role="img"
+     aria-label="Comparison of expected uncoupled 1H-NMR spectrum and actual spin-spin coupled 1H-NMR spectrum of ethanol with TMS"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-ethanol-expectation-vs-reality .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-ethanol-expectation-vs-reality .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-ethanol-expectation-vs-reality .axtxt { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-nmr-ethanol-expectation-vs-reality .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-nmr-ethanol-expectation-vs-reality .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-nmr-ethanol-expectation-vs-reality-head-txt); }
+    #svg-nmr-ethanol-expectation-vs-reality .spec  { stroke: var(--link); stroke-width: 2.1; fill: var(--link); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-nmr-ethanol-expectation-vs-reality .tms   { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-nmr-ethanol-expectation-vs-reality .darr  { stroke: var(--link); stroke-width: 1.5; fill: none; marker-end: url(#svg-nmr-ethanol-expectation-vs-reality-head-lnk); }
+    #svg-nmr-ethanol-expectation-vs-reality .tmark { stroke: var(--text); stroke-width: 1.4; }
+    #svg-nmr-ethanol-expectation-vs-reality .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-nmr-ethanol-expectation-vs-reality .head-txt { fill: var(--text); }
+    #svg-nmr-ethanol-expectation-vs-reality .head-lnk { fill: var(--link); }
+    #svg-nmr-ethanol-expectation-vs-reality .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                                     font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-ethanol-expectation-vs-reality .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-nmr-ethanol-expectation-vs-reality .lbl.acc { color: var(--accent); font-weight: 700; }
+    #svg-nmr-ethanol-expectation-vs-reality .lbl.sm  { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-nmr-ethanol-expectation-vs-reality-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-nmr-ethanol-expectation-vs-reality-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">¹H-NMR Spectrum of Ethanol (CH₃CH₂OH): Expectation vs. Reality</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="314"/>
+
+  <!-- Left Panel: Expectation -->
+  <text class="sub" x="180" y="56">Expectation (No Coupling)</text>
+
+  <line class="axis" x1="56" y1="224" x2="56" y2="78"/>
+  <line class="axis" x1="56" y1="224" x2="342" y2="224"/>
+  <text class="axtxt" x="34" y="92">Intensity</text>
+
+  <!-- Singlets: OH (x=96), CH2 (x=154), CH3 (x=218), TMS (x=294) -->
+  <path class="spec" d="
+    M 70 218
+    C 84 217, 90 212, 96 192
+    C 102 212, 108 217, 134 218
+    C 142 217, 148 208, 154 166
+    C 160 208, 166 217, 196 218
+    C 206 217, 212 204, 218 142
+    C 224 204, 230 217, 266 218 Z
+  "/>
+  <path class="tms" d="
+    M 268 218
+    C 280 217, 287 198, 294 96
+    C 301 198, 308 217, 326 218 Z
+  "/>
+
+  <foreignObject x="76" y="168" width="40" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{OH}\)</div>
+  </foreignObject>
+  <foreignObject x="132" y="142" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_2}\)</div>
+  </foreignObject>
+  <foreignObject x="196" y="118" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3}\)</div>
+  </foreignObject>
+  <foreignObject x="270" y="72" width="48" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{TMS}\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="294" y1="220" x2="294" y2="228"/>
+  <foreignObject x="284" y="230" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(0\)</div>
+  </foreignObject>
+
+  <line class="darr" x1="236" y1="262" x2="176" y2="262"/>
+  <foreignObject x="114" y="251" width="58" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\delta\ (\text{ppm})\)</div>
+  </foreignObject>
+
+  <text class="cap" x="180" y="298">Three unsplit singlets plus TMS at δ = 0</text>
+
+  <!-- Right Panel: Reality -->
+  <text class="sub" x="540" y="56">Reality (Spin–Spin Interaction)</text>
+
+  <line class="axis" x1="414" y1="224" x2="414" y2="78"/>
+  <line class="axis" x1="414" y1="224" x2="702" y2="224"/>
+  <text class="axtxt" x="392" y="92">Intensity</text>
+
+  <!-- OH Singlet (x=454) -->
+  <path class="spec" d="
+    M 432 218
+    C 444 217, 449 212, 454 192
+    C 459 212, 464 217, 480 218 Z
+  "/>
+
+  <!-- CH2 Quartet (centered x=520: 505, 515, 525, 535) -->
+  <path class="spec" d="
+    M 494 218
+    C 500 217, 502 208, 505 196
+    C 508 208, 510 212, 511 212
+    C 512 212, 513 185, 515 162
+    C 517 185, 519 212, 520 212
+    C 521 212, 523 185, 525 162
+    C 527 185, 528 212, 529 212
+    C 530 212, 532 208, 535 196
+    C 538 208, 540 217, 548 218 Z
+  "/>
+
+  <!-- CH3 Triplet (centered x=590: 579, 590, 601) -->
+  <path class="spec" d="
+    M 566 218
+    C 573 217, 576 205, 579 184
+    C 582 205, 584 212, 585 212
+    C 586 212, 588 175, 590 140
+    C 592 175, 594 212, 595 212
+    C 596 212, 598 205, 601 184
+    C 604 205, 607 217, 616 218 Z
+  "/>
+
+  <!-- TMS Singlet (x=658) -->
+  <path class="tms" d="
+    M 634 218
+    C 645 217, 651 198, 658 96
+    C 665 198, 671 217, 688 218 Z
+  "/>
+
+  <!-- Peak labels -->
+  <foreignObject x="434" y="168" width="40" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{OH}\)</div>
+  </foreignObject>
+  <foreignObject x="498" y="138" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_2}\)</div>
+  </foreignObject>
+  <foreignObject x="568" y="116" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3}\)</div>
+  </foreignObject>
+  <foreignObject x="634" y="72" width="48" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{TMS}\)</div>
+  </foreignObject>
+
+  <!-- Integral ratio labels 1 : 2 : 3 and 0 -->
+  <foreignObject x="444" y="230" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="510" y="230" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(2\)</div>
+  </foreignObject>
+  <foreignObject x="580" y="230" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(3\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="658" y1="220" x2="658" y2="228"/>
+  <foreignObject x="648" y="230" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(0\)</div>
+  </foreignObject>
+
+  <line class="darr" x1="596" y1="262" x2="536" y2="262"/>
+  <foreignObject x="474" y="251" width="58" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\delta\ (\text{ppm})\)</div>
+  </foreignObject>
+
+  <text class="cap" x="540" y="298">Singlet (1), quartet (2), and triplet (3) from coupling</text>
+</svg>
+
+<style>
+  .nmr-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 0.96rem;
+  }
+  .nmr-table th,
+  .nmr-table td {
+    border: 1px solid var(--rule);
+    padding: 0.45rem 0.65rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .nmr-table thead th,
+  .nmr-table tbody th,
+  .nmr-table tr:first-child th,
+  .nmr-table tr:first-child td,
+  .nmr-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<h3>\(^1\mathrm{H}\)-NMR Spectroscopy: Chemical Shift and Spin–Spin Splitting</h3>
+
+<p>
+In \(^1\mathrm{H}\)-NMR spectroscopy, a liquid sample is placed in a strong static magnetic field \(B_0\) (along \(z\)) and irradiated with radiofrequency (RF) radiation (along \(y\)), with signal detection along \(x\). The Larmor resonance frequency \(\nu\) of a proton is proportional to the magnetic field it experiences:
+</p>
+
+\[
+\nu = \frac{\gamma_N B_0}{2\pi}
+\]
+
+<p>
+To obtain field-independent peak positions, resonance frequencies are reported as <strong>chemical shifts (\(\delta\))</strong> in parts per million (\(\text{ppm}\)) relative to the internal standard <strong>Tetramethylsilane (\(\mathrm{TMS}\), \(\mathrm{Si(CH_3)_4}\))</strong>, whose resonance frequency \(\nu_0\) is set to \(\delta = 0\ \text{ppm}\):
+</p>
+
+\[
+\delta\ (\text{ppm}) = \frac{\nu - \nu_0}{\nu_0} \times 10^6
+\]
+
+<ul>
+  <li><strong>Why \(\mathrm{TMS}\) is the Reference Standard (\(\delta = 0\ \text{ppm}\)):</strong> Silicon (\(\mathrm{Si}\)) is more electropositive than carbon, so electron density around the \(12\) chemically equivalent protons of \(\mathrm{Si(CH_3)_4}\) remains high and uniform. Consequently, \(\mathrm{TMS}\) protons experience maximum diamagnetic shielding and resonate at the extreme right of the spectrum (\(\delta = 0\ \text{ppm}\)).</li>
+  <li><strong>Solvent Selection:</strong> Samples are dissolved in proton-free deuterated solvents such as <strong>deuterated chloroform (\(\mathrm{CDCl_3}\))</strong> so that solvent peaks do not interfere with the \(^1\mathrm{H}\)-NMR spectrum.</li>
+  <li><strong>Electronegativity and Deshielding:</strong> Electronegative atoms (such as \(\mathrm{O}\)) withdraw electron density from nearby protons. For example, in ethanol (\(\mathrm{CH_3-CH_2-OH}\)), the proton bonded to oxygen experiences a stronger effective magnetic field, resonates at a higher frequency, and appears at a higher \(\delta\ (\text{ppm})\) (further downfield).</li>
+</ul>
+
+<h4>Spin–Spin Splitting in Ethanol (\(\mathrm{CH_3-CH_2-OH}\))</h4>
+
+<p>
+In a high-resolution \(^1\mathrm{H}\)-NMR spectrum, neighboring non-equivalent protons interact magnetically through bonding electrons (<strong>spin–spin coupling</strong>). Because each neighboring spin-\(\frac{1}{2}\) proton can align either parallel (\(\uparrow\), with \(B_0\)) or antiparallel (\(\downarrow\), opposed to \(B_0\)), it slightly increases or decreases the local magnetic field experienced by the observed protons, splitting a single resonance into a <strong>multiplet</strong>:
+</p>
+
+<ul>
+  <li><strong>Splitting of the \(\mathrm{CH_3}\) Signal by Adjacent \(\mathrm{CH_2}\) (\(n = 2\) protons):</strong> The two protons of the \(\mathrm{CH_2}\) group have \(2^2 = 4\) possible spin combinations:
+    <ol>
+      <li>\(\uparrow\uparrow\) (\(1\) state): Both spins align with \(B_0\), producing slightly more magnetic field than \(B_0\) \(\implies\) peak shifts slightly downfield (higher \(\delta\)).</li>
+      <li>\(\uparrow\downarrow\) and \(\downarrow\uparrow\) (\(2\) degenerate states): Opposite spin orientations cancel each other's magnetic effect ("no impact of magnetic field by hydrogen") \(\implies\) central peak appears at the original unsplit \(\delta\).</li>
+      <li>\(\downarrow\downarrow\) (\(1\) state): Both spins oppose \(B_0\), producing slightly less magnetic field than \(B_0\) \(\implies\) peak shifts slightly upfield (lower \(\delta\)).</li>
+    </ol>
+    Hence, the \(\mathrm{CH_3}\) signal splits into a <strong>triplet</strong> with a relative intensity ratio of <strong>\(1 : 2 : 1\)</strong>.
+  </li>
+  <li><strong>Splitting of the \(\mathrm{CH_2}\) Signal by Adjacent \(\mathrm{CH_3}\) (\(n = 3\) protons):</strong> The three protons of the \(\mathrm{CH_3}\) group have \(2^3 = 8\) possible spin combinations:
+    <ol>
+      <li>\(\uparrow\uparrow\uparrow\) (\(1\) state): Highest local field \(\implies\) highest \(\delta\) line.</li>
+      <li>\(\uparrow\uparrow\downarrow,\ \uparrow\downarrow\uparrow,\ \downarrow\uparrow\uparrow\) (\(3\) degenerate states): Moderate field enhancement \(\implies\) inner downfield line.</li>
+      <li>\(\uparrow\downarrow\downarrow,\ \downarrow\uparrow\downarrow,\ \downarrow\downarrow\uparrow\) (\(3\) degenerate states): Moderate field reduction \(\implies\) inner upfield line.</li>
+      <li>\(\downarrow\downarrow\downarrow\) (\(1\) state): Lowest local field \(\implies\) lowest \(\delta\) line.</li>
+    </ol>
+    Hence, the \(\mathrm{CH_2}\) signal splits into a <strong>quartet</strong> with a relative intensity ratio of <strong>\(1 : 3 : 3 : 1\)</strong> centered symmetrically around the original unsplit \(\delta\).
+  </li>
+</ul>
+
+<svg id="svg-ethanol-spin-splitting" viewBox="0 0 720 355" width="100%" role="img"
+     aria-label="Spin-spin splitting of CH3 into a 1:2:1 triplet by CH2 and splitting of CH2 into a 1:3:3:1 quartet by CH3 in ethanol"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ethanol-spin-splitting .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ethanol-spin-splitting .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ethanol-spin-splitting .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ethanol-spin-splitting .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-ethanol-spin-splitting .orig  { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    #svg-ethanol-spin-splitting .pk-l  { stroke: var(--link); stroke-width: 2.2; fill: var(--link); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-ethanol-spin-splitting .pk-r  { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-ethanol-spin-splitting .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-ethanol-spin-splitting .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                         font: 15px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ethanol-spin-splitting .lbl.left { justify-content: flex-start; }
+    #svg-ethanol-spin-splitting .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-ethanol-spin-splitting .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-ethanol-spin-splitting .lbl.sm   { font-size: 14px; }
+  </style>
+
+  <text class="ttl" x="360" y="25">Origin of Spin–Spin Splitting in Ethanol (CH₃–CH₂–OH)</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="338"/>
+
+  <!-- Left Panel: CH3 Triplet (1:2:1) -->
+  <text class="sub" x="180" y="56">CH₃ Signal Split by CH₂ (n = 2)</text>
+
+  <!-- Vertical spectrum baseline on left of panel -->
+  <line class="axis" x1="94" y1="78" x2="94" y2="282"/>
+  <line class="orig" x1="22" y1="180" x2="112" y2="180"/>
+
+  <!-- Horizontal Triplet Profile (peaks pointing left at y=118, 180, 242) -->
+  <path class="pk-l" d="
+    M 94 94
+    C 93 108, 86 113, 66 118
+    C 86 123, 92 132, 92 148
+    C 92 164, 78 172, 34 180
+    C 78 188, 92 196, 92 212
+    C 92 228, 86 237, 66 242
+    C 86 247, 93 252, 94 266 Z
+  "/>
+
+  <!-- Spin arrow states for CH2 -->
+  <foreignObject x="116" y="106" width="160" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\uparrow\uparrow\quad (1)\ \text{higher } B\)</div>
+  </foreignObject>
+  <foreignObject x="116" y="168" width="176" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(\uparrow\downarrow,\ \downarrow\uparrow\quad (2)\ \text{original }\delta\)</div>
+  </foreignObject>
+  <foreignObject x="116" y="230" width="160" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\downarrow\downarrow\quad (1)\ \text{lower } B\)</div>
+  </foreignObject>
+
+  <foreignObject x="40" y="290" width="280" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\text{Triplet: intensity ratio } 1 : 2 : 1\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="330">2² = 4 spin states of neighboring CH₂</text>
+
+  <!-- Right Panel: CH2 Quartet (1:3:3:1) -->
+  <text class="sub" x="540" y="56">CH₂ Signal Split by CH₃ (n = 3)</text>
+
+  <line class="axis" x1="454" y1="78" x2="454" y2="282"/>
+  <line class="orig" x1="382" y1="180" x2="472" y2="180"/>
+
+  <!-- Horizontal Quartet Profile (peaks at y=104, 155, 205, 256) -->
+  <path class="pk-r" d="
+    M 454 84
+    C 453 96, 446 100, 432 104
+    C 446 108, 451 116, 451 128
+    C 451 140, 438 148, 396 155
+    C 438 162, 450 170, 450 180
+    C 450 190, 438 198, 396 205
+    C 438 212, 451 220, 451 232
+    C 451 244, 446 252, 432 256
+    C 446 260, 453 264, 454 276 Z
+  "/>
+
+  <!-- Spin arrow states for CH3 -->
+  <foreignObject x="474" y="92" width="160" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc sm">\(\uparrow\uparrow\uparrow\quad (1)\)</div>
+  </foreignObject>
+  <foreignObject x="474" y="143" width="210" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(\uparrow\uparrow\downarrow,\ \uparrow\downarrow\uparrow,\ \downarrow\uparrow\uparrow\quad (3)\)</div>
+  </foreignObject>
+  <foreignObject x="474" y="193" width="210" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(\uparrow\downarrow\downarrow,\ \downarrow\uparrow\downarrow,\ \downarrow\downarrow\uparrow\quad (3)\)</div>
+  </foreignObject>
+  <foreignObject x="474" y="244" width="160" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc sm">\(\downarrow\downarrow\downarrow\quad (1)\)</div>
+  </foreignObject>
+
+  <foreignObject x="400" y="290" width="280" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\text{Quartet: intensity ratio } 1 : 3 : 3 : 1\)</div>
+  </foreignObject>
+  <text class="cap" x="540" y="330">2³ = 8 spin states of neighboring CH₃</text>
+</svg>
+
+<h4>Behavior of Exchangeable Protons (\(\mathrm{-OH}\) and \(\mathrm{-NH}\))</h4>
+
+<ul>
+  <li><strong>Absence of Spin–Spin Splitting:</strong> Protons attached to heteroatoms such as oxygen (\(\mathrm{-OH}\)) or nitrogen (\(\mathrm{-NH}\)) are <strong>labile (exchangeable) protons</strong> that rapidly transfer between sample molecules and trace acid/water in the solvent. Because the lifetime of a proton on a given molecule is shorter than the NMR timescale, its spin orientations average to zero—so an \(\mathrm{-OH}\) proton <strong>neither splits neighboring \(\mathrm{CH_2}\) signals nor is split by them</strong>, appearing instead as a singlet.</li>
+  <li><strong>Wide Chemical Shift Range of \(\mathrm{-OH}\) Protons:</strong> Because \(\mathrm{-OH}\) protons undergo rapid exchange and form intermolecular hydrogen bonds whose extent varies strongly with concentration and solvent polarity, \(\delta_{\mathrm{OH}}\) is not fixed and can appear across a wide range of chemical shifts.</li>
+  <li><strong>Comparison of \(\mathrm{-NH}\) vs. \(\mathrm{-OH}\) Chemical Shifts:</strong> Nitrogen (\(\mathrm{N}\)) is less electronegative than oxygen (\(\mathrm{O}\)), resulting in higher electron density (greater shielding) around \(\mathrm{-NH}\) protons than around \(\mathrm{-OH}\) protons; hence \(\mathrm{-NH}\) resonances appear at <strong>lower \(\delta\)</strong>.</li>
+</ul>
+
+<h4>The \((n + 1)\) Rule and Pascal's Triangle</h4>
+
+<p>
+In general, a set of chemically equivalent protons coupled equally to \(n\) adjacent chemically equivalent spin-\(\frac{1}{2}\) protons is split into <strong>\(n + 1\) peaks</strong>, whose relative line intensities follow the binomial coefficients of <strong>Pascal's triangle</strong>:
+</p>
+
+<table class="nmr-table">
+  <thead>
+    <tr>
+      <th>Number of Neighboring Protons (\(n\))</th>
+      <th>Number of Peaks (\(n + 1\))</th>
+      <th>Multiplet Name</th>
+      <th>Relative Peak Intensity Ratio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(n = 0\)</td>
+      <td>\(1\)</td>
+      <td>Singlet</td>
+      <td>\(1\)</td>
+    </tr>
+    <tr>
+      <td>\(n = 1\)</td>
+      <td>\(2\)</td>
+      <td>Doublet</td>
+      <td>\(1 : 1\)</td>
+    </tr>
+    <tr>
+      <td>\(n = 2\)</td>
+      <td>\(3\)</td>
+      <td>Triplet</td>
+      <td>\(1 : 2 : 1\)</td>
+    </tr>
+    <tr>
+      <td>\(n = 3\)</td>
+      <td>\(4\)</td>
+      <td>Quartet</td>
+      <td>\(1 : 3 : 3 : 1\)</td>
+    </tr>
+    <tr>
+      <td>\(n = 4\)</td>
+      <td>\(5\)</td>
+      <td>Quintet</td>
+      <td>\(1 : 4 : 6 : 4 : 1\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<svg id="svg-pascals-triangle-splitting" viewBox="0 0 720 355" width="100%" role="img"
+     aria-label="Pascal's triangle splitting tree for n = 0 to n = 4 neighboring protons and corresponding multiplet peak patterns"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-pascals-triangle-splitting .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-pascals-triangle-splitting .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-pascals-triangle-splitting .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-pascals-triangle-splitting .tree  { stroke: var(--text); stroke-width: 1.7; fill: none; stroke-linecap: round; }
+    #svg-pascals-triangle-splitting .guide { stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    #svg-pascals-triangle-splitting .pk    { stroke: var(--link); stroke-width: 2.1; fill: var(--link); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-pascals-triangle-splitting .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-pascals-triangle-splitting .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                             font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-pascals-triangle-splitting .lbl.left { justify-content: flex-start; }
+    #svg-pascals-triangle-splitting .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-pascals-triangle-splitting .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-pascals-triangle-splitting .lbl.sm   { font-size: 14px; }
+  </style>
+
+  <text class="ttl" x="360" y="25">Pascal’s Triangle and the (n + 1) Splitting Rule</text>
+  <line class="div" x1="382" y1="44" x2="382" y2="335"/>
+
+  <!-- Left Panel: Splitting Tree -->
+  <text class="sub" x="190" y="56">Successive Coupling Tree</text>
+
+  <!-- n = 0 stem -->
+  <line class="tree" x1="170" y1="74" x2="170" y2="96"/>
+  <foreignObject x="158" y="96" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="314" y="88" width="56" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(n = 0\)</div>
+  </foreignObject>
+
+  <!-- n = 1 branches -->
+  <line class="tree" x1="170" y1="118" x2="138" y2="142"/>
+  <line class="tree" x1="170" y1="118" x2="202" y2="142"/>
+  <foreignObject x="126" y="142" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="190" y="142" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="314" y="138" width="56" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(n = 1\)</div>
+  </foreignObject>
+
+  <!-- n = 2 branches -->
+  <line class="tree" x1="138" y1="164" x2="106" y2="188"/>
+  <line class="tree" x1="138" y1="164" x2="170" y2="188"/>
+  <line class="tree" x1="202" y1="164" x2="170" y2="188"/>
+  <line class="tree" x1="202" y1="164" x2="234" y2="188"/>
+  <foreignObject x="94" y="188" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="158" y="188" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(2\)</div>
+  </foreignObject>
+  <foreignObject x="222" y="188" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="314" y="186" width="56" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(n = 2\)</div>
+  </foreignObject>
+
+  <!-- n = 3 branches -->
+  <line class="tree" x1="106" y1="210" x2="74" y2="234"/>
+  <line class="tree" x1="106" y1="210" x2="138" y2="234"/>
+  <line class="tree" x1="170" y1="210" x2="138" y2="234"/>
+  <line class="tree" x1="170" y1="210" x2="202" y2="234"/>
+  <line class="tree" x1="234" y1="210" x2="202" y2="234"/>
+  <line class="tree" x1="234" y1="210" x2="266" y2="234"/>
+  <foreignObject x="62" y="234" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="126" y="234" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(3\)</div>
+  </foreignObject>
+  <foreignObject x="190" y="234" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(3\)</div>
+  </foreignObject>
+  <foreignObject x="254" y="234" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="314" y="234" width="56" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(n = 3\)</div>
+  </foreignObject>
+
+  <!-- n = 4 branches -->
+  <line class="tree" x1="74" y1="256" x2="42" y2="280"/>
+  <line class="tree" x1="74" y1="256" x2="106" y2="280"/>
+  <line class="tree" x1="138" y1="256" x2="106" y2="280"/>
+  <line class="tree" x1="138" y1="256" x2="170" y2="280"/>
+  <line class="tree" x1="202" y1="256" x2="170" y2="280"/>
+  <line class="tree" x1="202" y1="256" x2="234" y2="280"/>
+  <line class="tree" x1="266" y1="256" x2="234" y2="280"/>
+  <line class="tree" x1="266" y1="256" x2="298" y2="280"/>
+  <foreignObject x="30" y="282" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="94" y="282" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(4\)</div>
+  </foreignObject>
+  <foreignObject x="158" y="282" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(6\)</div>
+  </foreignObject>
+  <foreignObject x="222" y="282" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(4\)</div>
+  </foreignObject>
+  <foreignObject x="286" y="282" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(1\)</div>
+  </foreignObject>
+  <foreignObject x="314" y="282" width="56" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(n = 4\)</div>
+  </foreignObject>
+
+  <text class="cap" x="190" y="330">Each coupling splits a line by J</text>
+
+  <!-- Right Panel: Multiplet Profiles -->
+  <text class="sub" x="552" y="56">Multiplet Shapes &amp; Ratios</text>
+  <line class="guide" x1="490" y1="68" x2="490" y2="308"/>
+
+  <!-- Row n = 0: Singlet -->
+  <path class="pk" d="M 464 106 C 478 105, 484 96, 490 74 C 496 96, 502 105, 516 106 Z"/>
+  <foreignObject x="582" y="84" width="128" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\text{Singlet}\ (1)\)</div>
+  </foreignObject>
+
+  <!-- Row n = 1: Doublet -->
+  <path class="pk" d="M 454 156 C 466 155, 472 146, 478 126 C 484 146, 487 151, 490 151 C 493 151, 496 146, 502 126 C 508 146, 514 155, 526 156 Z"/>
+  <foreignObject x="582" y="134" width="128" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\text{Doublet}\ (1:1)\)</div>
+  </foreignObject>
+
+  <!-- Row n = 2: Triplet -->
+  <path class="pk" d="M 444 206 C 455 205, 460 198, 466 186 C 472 198, 475 202, 478 202 C 481 202, 485 186, 490 168 C 495 186, 499 202, 502 202 C 505 202, 508 198, 514 186 C 520 198, 525 205, 536 206 Z"/>
+  <foreignObject x="582" y="184" width="128" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\text{Triplet}\ (1:2:1)\)</div>
+  </foreignObject>
+
+  <!-- Row n = 3: Quartet -->
+  <path class="pk" d="M 434 256 C 444 255, 449 250, 454 242 C 459 250, 462 253, 466 253 C 470 253, 474 236, 478 220 C 482 236, 486 253, 490 253 C 494 253, 498 236, 502 220 C 506 236, 510 253, 514 253 C 518 253, 521 250, 526 242 C 531 250, 536 255, 546 256 Z"/>
+  <foreignObject x="582" y="234" width="128" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\text{Quartet}\ (1:3:3:1)\)</div>
+  </foreignObject>
+
+  <!-- Row n = 4: Quintet -->
+  <path class="pk" d="M 424 306 C 433 305, 437 302, 442 296 C 447 302, 450 304, 454 304 C 458 304, 462 292, 466 282 C 470 292, 474 304, 478 304 C 482 304, 486 284, 490 268 C 494 284, 498 304, 502 304 C 506 304, 510 292, 514 282 C 518 292, 522 304, 526 304 C 530 304, 533 302, 538 296 C 543 302, 547 305, 556 306 Z"/>
+  <foreignObject x="582" y="284" width="128" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(\text{Quintet}\ (1:4:6:4:1)\)</div>
+  </foreignObject>
+
+  <text class="cap" x="552" y="330">Dashed line marks unsplit chemical shift</text>
+</svg>
+
+<h4>Distinguishing Constitutional Isomers: Ethyl Acetate vs. Methyl Propionate</h4>
+
+<p>
+Both <strong>ethyl acetate</strong> and <strong>methyl propionate</strong> have the molecular formula \(\mathrm{C_4H_8O_2}\) and contain <strong>\(3\) chemically inequivalent</strong> sets of protons, yet their \(^1\mathrm{H}\)-NMR spectra are immediately distinguishable from the chemical shift order and splitting patterns of their signals:
+</p>
+
+<ul>
+  <li><strong>Ethyl Acetate (\(\mathrm{CH_3^{(C)}-C(=O)-O-CH_2^{(B)}-CH_3^{(A)}}\)):</strong>
+    <ol>
+      <li>\(\mathrm{-O-CH_2^{(B)}-}\) (\(2\mathrm{H}\), downfield): Directly bonded to the electronegative ester oxygen \(\implies\) highest \(\delta\); coupled to \(3\) adjacent \(\mathrm{CH_3^{(A)}}\) protons \(\implies\) <strong>quartet</strong> (\(1 : 3 : 3 : 1\)).</li>
+      <li>\(\mathrm{CH_3^{(C)}-C(=O)-}\) (\(3\mathrm{H}\), middle): Attached to the carbonyl group with no adjacent protons (\(n = 0\)) \(\implies\) <strong>singlet</strong> (\(1\)).</li>
+      <li>\(\mathrm{-CH_2-CH_3^{(A)}}\) (\(3\mathrm{H}\), upfield): Furthest from electronegative oxygen \(\implies\) lowest \(\delta\); coupled to \(2\) adjacent \(\mathrm{CH_2^{(B)}}\) protons \(\implies\) <strong>triplet</strong> (\(1 : 2 : 1\)).</li>
+      <li><strong>Integrated intensity ratio (from downfield to upfield):</strong> \(2 : 3 : 3\).</li>
+    </ol>
+  </li>
+  <li><strong>Methyl Propionate (\(\mathrm{CH_3^{(C)}-O-C(=O)-CH_2^{(B)}-CH_3^{(A)}}\)):</strong>
+    <ol>
+      <li>\(\mathrm{CH_3^{(C)}-O-}\) (\(3\mathrm{H}\), downfield): Directly bonded to the ester oxygen \(\implies\) highest \(\delta\); has no adjacent protons (\(n = 0\)) \(\implies\) <strong>singlet</strong> (\(1\)).</li>
+      <li>\(\mathrm{-C(=O)-CH_2^{(B)}-}\) (\(2\mathrm{H}\), middle): Adjacent to the carbonyl carbon \(\implies\) intermediate \(\delta\); coupled to \(3\) adjacent \(\mathrm{CH_3^{(A)}}\) protons \(\implies\) <strong>quartet</strong> (\(1 : 3 : 3 : 1\)).</li>
+      <li>\(\mathrm{-CH_2-CH_3^{(A)}}\) (\(3\mathrm{H}\), upfield): Furthest from oxygen \(\implies\) lowest \(\delta\); coupled to \(2\) adjacent \(\mathrm{CH_2^{(B)}}\) protons \(\implies\) <strong>triplet</strong> (\(1 : 2 : 1\)).</li>
+      <li><strong>Integrated intensity ratio (from downfield to upfield):</strong> \(3 : 2 : 3\).</li>
+    </ol>
+  </li>
+</ul>
+
+<svg id="svg-ester-isomers-nmr" viewBox="0 0 720 355" width="100%" role="img"
+     aria-label="Comparison of 1H-NMR spectra of ethyl acetate and methyl propionate showing peak multiplicities and area ratios"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ester-isomers-nmr .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ester-isomers-nmr .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ester-isomers-nmr .axtxt { font: 14px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ester-isomers-nmr .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ester-isomers-nmr .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-ester-isomers-nmr-head-txt); }
+    #svg-ester-isomers-nmr .spec  { stroke: var(--link); stroke-width: 2; fill: var(--link); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-ester-isomers-nmr .tms   { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent); fill-opacity: 0.12; stroke-linejoin: round; }
+    #svg-ester-isomers-nmr .darr  { stroke: var(--link); stroke-width: 1.5; fill: none; marker-end: url(#svg-ester-isomers-nmr-head-lnk); }
+    #svg-ester-isomers-nmr .tmark { stroke: var(--text); stroke-width: 1.4; }
+    #svg-ester-isomers-nmr .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-ester-isomers-nmr .head-txt { fill: var(--text); }
+    #svg-ester-isomers-nmr .head-lnk { fill: var(--link); }
+    #svg-ester-isomers-nmr .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                    font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ester-isomers-nmr .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-ester-isomers-nmr .lbl.acc { color: var(--accent); font-weight: 700; }
+    #svg-ester-isomers-nmr .lbl.sm  { font-size: 13.5px; }
+  </style>
+  <defs>
+    <marker id="svg-ester-isomers-nmr-head-txt" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-txt" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ester-isomers-nmr-head-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Distinguishing Isomeric Esters via ¹H-NMR</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="338"/>
+
+  <!-- Left Panel: Ethyl Acetate -->
+  <text class="sub" x="180" y="56">A. Ethyl Acetate</text>
+  <foreignObject x="26" y="64" width="308" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{CH_3^{(C)}-C(=O)-O-CH_2^{(B)}-CH_3^{(A)}}\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="56" y1="242" x2="56" y2="102"/>
+  <line class="axis" x1="56" y1="242" x2="342" y2="242"/>
+  <text class="axtxt" x="34" y="114">Intensity</text>
+
+  <!-- Quartet (B, -OCH2-, x=98) -->
+  <path class="spec" d="
+    M 72 236
+    C 78 235, 80 226, 83 214
+    C 86 226, 88 230, 89 230
+    C 90 230, 91 206, 93 184
+    C 95 206, 97 230, 98 230
+    C 99 230, 101 206, 103 184
+    C 105 206, 106 230, 107 230
+    C 108 230, 110 226, 113 214
+    C 116 226, 118 235, 126 236 Z
+  "/>
+
+  <!-- Singlet (C, CH3-C=O, x=166) -->
+  <path class="spec" d="
+    M 146 236
+    C 156 235, 161 218, 166 154
+    C 171 218, 176 235, 186 236 Z
+  "/>
+
+  <!-- Triplet (A, -CH3, x=232) -->
+  <path class="spec" d="
+    M 208 236
+    C 215 235, 218 223, 221 202
+    C 224 223, 226 230, 227 230
+    C 228 230, 230 194, 232 162
+    C 234 194, 236 230, 237 230
+    C 238 230, 240 223, 243 202
+    C 246 223, 249 235, 258 236 Z
+  "/>
+
+  <!-- TMS (x=298) -->
+  <path class="tms" d="
+    M 276 236
+    C 286 235, 292 214, 298 118
+    C 304 214, 310 235, 324 236 Z
+  "/>
+
+  <!-- Peak labels -->
+  <foreignObject x="72" y="158" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_2^{(B)}}\)</div>
+  </foreignObject>
+  <foreignObject x="140" y="130" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3^{(C)}}\)</div>
+  </foreignObject>
+  <foreignObject x="206" y="138" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3^{(A)}}\)</div>
+  </foreignObject>
+  <foreignObject x="274" y="96" width="48" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{TMS}\)</div>
+  </foreignObject>
+
+  <!-- Area ratios 2 : 3 : 3 -->
+  <foreignObject x="86" y="246" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(2\)</div>
+  </foreignObject>
+  <foreignObject x="154" y="246" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(3\)</div>
+  </foreignObject>
+  <foreignObject x="220" y="246" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(3\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="298" y1="238" x2="298" y2="246"/>
+  <foreignObject x="288" y="246" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(0\)</div>
+  </foreignObject>
+
+  <line class="darr" x1="236" y1="278" x2="176" y2="278"/>
+  <foreignObject x="114" y="267" width="58" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\delta\ (\text{ppm})\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="316">Quartet (2) : Singlet (3) : Triplet (3)</text>
+
+  <!-- Right Panel: Methyl Propionate -->
+  <text class="sub" x="540" y="56">B. Methyl Propionate</text>
+  <foreignObject x="386" y="64" width="308" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{CH_3^{(C)}-O-C(=O)-CH_2^{(B)}-CH_3^{(A)}}\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="414" y1="242" x2="414" y2="102"/>
+  <line class="axis" x1="414" y1="242" x2="702" y2="242"/>
+  <text class="axtxt" x="392" y="114">Intensity</text>
+
+  <!-- Singlet (C, CH3-O-, x=456) -->
+  <path class="spec" d="
+    M 436 236
+    C 446 235, 451 216, 456 148
+    C 461 216, 466 235, 476 236 Z
+  "/>
+
+  <!-- Quartet (B, -C(=O)CH2-, x=524) -->
+  <path class="spec" d="
+    M 498 236
+    C 504 235, 506 226, 509 214
+    C 512 226, 514 230, 515 230
+    C 516 230, 517 206, 519 184
+    C 521 206, 523 230, 524 230
+    C 525 230, 527 206, 529 184
+    C 531 206, 532 230, 533 230
+    C 534 230, 536 226, 539 214
+    C 542 226, 544 235, 552 236 Z
+  "/>
+
+  <!-- Triplet (A, -CH3, x=592) -->
+  <path class="spec" d="
+    M 568 236
+    C 575 235, 578 223, 581 202
+    C 584 223, 586 230, 587 230
+    C 588 230, 590 194, 592 162
+    C 594 194, 596 230, 597 230
+    C 598 230, 600 223, 603 202
+    C 606 223, 609 235, 618 236 Z
+  "/>
+
+  <!-- TMS (x=658) -->
+  <path class="tms" d="
+    M 636 236
+    C 646 235, 652 214, 658 118
+    C 664 214, 670 235, 684 236 Z
+  "/>
+
+  <!-- Peak labels -->
+  <foreignObject x="430" y="124" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3^{(C)}}\)</div>
+  </foreignObject>
+  <foreignObject x="498" y="158" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_2^{(B)}}\)</div>
+  </foreignObject>
+  <foreignObject x="566" y="138" width="52" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\mathrm{CH_3^{(A)}}\)</div>
+  </foreignObject>
+  <foreignObject x="634" y="96" width="48" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{TMS}\)</div>
+  </foreignObject>
+
+  <!-- Area ratios 3 : 2 : 3 -->
+  <foreignObject x="444" y="246" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(3\)</div>
+  </foreignObject>
+  <foreignObject x="512" y="246" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(2\)</div>
+  </foreignObject>
+  <foreignObject x="580" y="246" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(3\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="658" y1="238" x2="658" y2="246"/>
+  <foreignObject x="648" y="246" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(0\)</div>
+  </foreignObject>
+
+  <line class="darr" x1="596" y1="278" x2="536" y2="278"/>
+  <foreignObject x="474" y="267" width="58" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(\delta\ (\text{ppm})\)</div>
+  </foreignObject>
+  <text class="cap" x="540" y="316">Singlet (3) : Quartet (2) : Triplet (3)</text>
+</svg>
+
+<h4>Chemical Shift Ranges and Magnetic Anisotropy</h4>
+
+<p>
+Across the standard \(^1\mathrm{H}\)-NMR chemical shift scale (\(0\text{--}15\ \text{ppm}\)), distinct structural groups appear in characteristic regions:
+</p>
+
+<ul>
+  <li><strong>Saturated Aliphatic Protons (\(\mathrm{-CH_3},\ \mathrm{-CH_2-}\)):</strong> Strongly shielded, appearing at low \(\delta\) close to \(\mathrm{TMS}\) (\(0\ \text{ppm}\)).</li>
+  <li><strong>Protons \(\alpha\) to a Carbonyl Group (\(\mathrm{O=C-CH_3},\ \mathrm{O=C-CH_2-}\)):</strong> Moderately deshielded by the electron-withdrawing carbonyl group, appearing further downfield than simple alkanes.</li>
+  <li><strong>Aromatic Protons (\(6\text{--}8\ \text{ppm}\)) and Magnetic Anisotropy:</strong> Protons attached to an aromatic ring (such as the \(6\) equivalent protons of benzene, \(\mathrm{C_6H_6}\)) resonate strongly downfield at <strong>\(6\text{--}8\ \text{ppm}\)</strong>. This large downfield shift arises from <strong>magnetic anisotropy</strong>: \(\pi\)-bonded electrons circulate in the external magnetic field \(B_0\) and generate their own anisotropic secondary magnetic field that can either <strong>enhance</strong> or <strong>diminish</strong> \(B_0\) depending on the spatial orientation of the protons relative to the \(\pi\)-electron system. Outside the aromatic ring where the peripheral \(\mathrm{C-H}\) protons sit, the induced ring-current field reinforces \(B_0\), increasing the local magnetic field and shifting the resonance to \(6\text{--}8\ \text{ppm}\).</li>
+</ul>
+
+<svg id="svg-chemical-shift-anisotropy" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="1H-NMR chemical shift regions from 0 to 15 ppm and magnetic anisotropy ring current in benzene"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-chemical-shift-anisotropy .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-chemical-shift-anisotropy .sub    { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-chemical-shift-anisotropy .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-chemical-shift-anisotropy .axis   { stroke: var(--text); stroke-width: 1.6; fill: none; }
+    #svg-chemical-shift-anisotropy .bond   { stroke: var(--text); stroke-width: 2; stroke-linecap: round; fill: none; }
+    #svg-chemical-shift-anisotropy .ring   { stroke: var(--link); stroke-width: 1.8; fill: var(--link); fill-opacity: 0.1; }
+    #svg-chemical-shift-anisotropy .bvec   { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-end: url(#svg-chemical-shift-anisotropy-head-acc); }
+    #svg-chemical-shift-anisotropy .stk-l  { stroke: var(--link); stroke-width: 2.3; fill: none; }
+    #svg-chemical-shift-anisotropy .stk-a  { stroke: var(--accent); stroke-width: 2.3; fill: none; }
+    #svg-chemical-shift-anisotropy .band   { fill: var(--link); fill-opacity: 0.1; stroke: var(--link); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    #svg-chemical-shift-anisotropy .tmark  { stroke: var(--text); stroke-width: 1.4; }
+    #svg-chemical-shift-anisotropy .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-chemical-shift-anisotropy .head-acc { fill: var(--accent); }
+    #svg-chemical-shift-anisotropy .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                             font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-chemical-shift-anisotropy .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-chemical-shift-anisotropy .lbl.acc { color: var(--accent); font-weight: 700; }
+    #svg-chemical-shift-anisotropy .lbl.sm  { font-size: 13.5px; }
+  </style>
+  <defs>
+    <marker id="svg-chemical-shift-anisotropy-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="25">Characteristic Chemical Shift Scale and Aromatic Magnetic Anisotropy</text>
+  <line class="div" x1="255" y1="42" x2="255" y2="298"/>
+
+  <!-- Left Panel: Benzene Ring & Induced Field -->
+  <text class="sub" x="128" y="56">Aromatic Ring Current</text>
+
+  <!-- Benzene Hexagon centered at (128, 162), radius 34 -->
+  <polygon class="bond" points="128,128 157,145 157,179 128,196 99,179 99,145"/>
+  <circle class="ring" cx="128" cy="162" r="19"/>
+
+  <!-- C-H bonds and H labels -->
+  <line class="bond" x1="128" y1="128" x2="128" y2="110"/>
+  <line class="bond" x1="157" y1="145" x2="173" y2="136"/>
+  <line class="bond" x1="157" y1="179" x2="173" y2="188"/>
+  <line class="bond" x1="128" y1="196" x2="128" y2="214"/>
+  <line class="bond" x1="99" y1="179" x2="83" y2="188"/>
+  <line class="bond" x1="99" y1="145" x2="83" y2="136"/>
+
+  <foreignObject x="118" y="88" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="174" y="124" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="174" y="180" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="118" y="216" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="62" y="180" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="62" y="124" width="20" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{H}\)</div></foreignObject>
+
+  <!-- Induced field arrows reinforcing B0 outside ring -->
+  <line class="bvec" x1="42" y1="184" x2="42" y2="140"/>
+  <line class="bvec" x1="214" y1="184" x2="214" y2="140"/>
+  <foreignObject x="16" y="150" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(B_0\)</div></foreignObject>
+  <foreignObject x="216" y="150" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(B_{\text{ind}}\)</div></foreignObject>
+
+  <text class="cap" x="128" y="264">π-electron circulation reinforces</text>
+  <text class="cap" x="128" y="282">B₀ at peripheral protons</text>
+
+  <!-- Right Panel: 0-15 ppm Scale -->
+  <text class="sub" x="488" y="56">¹H-NMR Chemical Shift Scale (0–15 ppm)</text>
+
+  <!-- Baseline from x=290 (15 ppm) to x=670 (0 ppm) -->
+  <line class="axis" x1="286" y1="224" x2="682" y2="224"/>
+
+  <!-- Aromatic region box (6 to 8 ppm -> x = 467 to 518) -->
+  <rect class="band" x="467" y="138" width="51" height="86"/>
+  <line class="stk-l" x1="482" y1="224" x2="482" y2="152"/>
+  <line class="stk-l" x1="493" y1="224" x2="493" y2="148"/>
+  <line class="stk-l" x1="504" y1="224" x2="504" y2="154"/>
+
+  <!-- Alpha-carbonyl sticks (~2.1-2.5 ppm -> x = 606 to 617) -->
+  <line class="stk-l" x1="608" y1="224" x2="608" y2="168"/>
+  <line class="stk-l" x1="616" y1="224" x2="616" y2="172"/>
+
+  <!-- Aliphatic sticks (~0.9-1.4 ppm -> x = 635 to 647) -->
+  <line class="stk-l" x1="636" y1="224" x2="636" y2="178"/>
+  <line class="stk-l" x1="646" y1="224" x2="646" y2="174"/>
+
+  <!-- TMS stick at 0 ppm (x = 670) -->
+  <line class="stk-a" x1="670" y1="224" x2="670" y2="112"/>
+
+  <!-- Labels for regions -->
+  <foreignObject x="438" y="92" width="110" height="40" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm" style="flex-direction:column;">
+      <span>\(\text{Aromatic }\mathrm{H}\)</span>
+      <span>\(6\text{--}8\ \text{ppm}\)</span>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="518" y="132" width="136" height="36" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm" style="flex-direction:column;">
+      <span>\(\mathrm{O=C-CH_2},\ \mathrm{O=C-CH_3}\)</span>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="564" y="182" width="90" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(-\mathrm{CH_3},\ -\mathrm{CH_2}-\)</div>
+  </foreignObject>
+
+  <foreignObject x="646" y="88" width="48" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(\mathrm{TMS}\)</div>
+  </foreignObject>
+
+  <!-- Ticks -->
+  <line class="tmark" x1="290" y1="220" x2="290" y2="228"/>
+  <foreignObject x="262" y="232" width="56" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(15\ \text{ppm}\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="467" y1="220" x2="467" y2="228"/>
+  <foreignObject x="457" y="232" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="518" y1="220" x2="518" y2="228"/>
+  <foreignObject x="508" y="232" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6\)</div>
+  </foreignObject>
+
+  <line class="tmark" x1="670" y1="220" x2="670" y2="228"/>
+  <foreignObject x="660" y="232" width="20" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(0\)</div>
+  </foreignObject>
+
+  <text class="cap" x="488" y="282">Downfield (deshielded) ← δ (ppm) → Upfield (shielded)</text>
+</svg>
+
+
+        <hr>
+    </div>
+</body>

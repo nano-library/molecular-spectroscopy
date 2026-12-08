@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Vibrational Spectroscopy and Normal Modes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="5.html" rel="prev">\(\leftarrow\) Electronic Spectroscope</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="7.html" rel="next">Infrared Spectroscopy \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Vibrational Spectroscopy and Normal Modes</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+<h3>Vibrational Spectroscopy: Fundamentals and Oscillator Models</h3>
+
+<p>
+Vibrational spectroscopy probes the quantized vibrational motions of chemical bonds using infrared and optical radiation. It comprises two complementary techniques that measure the same vibrational energy-level spacings \(\Delta E\) via different light–matter interaction mechanisms:
+</p>
+
+<ul>
+  <li><strong>Infrared (IR) Spectroscopy:</strong> Direct <em>absorption</em> of an infrared photon whose energy \(h\nu\) matches the energy gap \(\Delta E\) between vibrational states.</li>
+  <li><strong>Raman Spectroscopy:</strong> Inelastic <em>scattering</em> of monochromatic light in which the energy shift between incident and scattered photons equals the vibrational transition energy \(\Delta E\).</li>
+</ul>
+
+<h4>Mechanical Model of a Chemical Bond (Simple Harmonic Oscillator)</h4>
+
+<p>
+A covalent bond between two atoms \(\mathrm{A}\) (mass \(m_1\)) and \(\mathrm{B}\) (mass \(m_2\)) behaves mechanically like two masses connected by an elastic spring. In the <strong>Simple Harmonic Oscillator (SHO)</strong> approximation, the bond is defined by two fundamental physical parameters:
+</p>
+
+<ul>
+  <li><strong>Force / Spring Constant (\(k\)):</strong> Quantifies the stiffness and strength of the chemical bond (units: \(\text{N m}^{-1}\)).</li>
+  <li><strong>Reduced Mass (\(\mu\)):</strong> Combines the two atomic masses into an effective single-body inertial mass:
+    \[
+    \frac{1}{\mu} = \frac{1}{m_1} + \frac{1}{m_2} \implies \mu = \frac{m_1 m_2}{m_1 + m_2}
+    \]
+  </li>
+</ul>
+
+<p>
+According to Hooke's law, the classical vibrational frequency \(\nu\) (in \(\text{Hz}\)) and angular frequency \(\omega = 2\pi\nu\) of the diatomic oscillator are governed directly by \(k\) and \(\mu\):
+</p>
+
+\[
+\nu = \frac{1}{2\pi}\sqrt{\frac{k}{\mu}}, \qquad \omega = \sqrt{\frac{k}{\mu}}
+\]
+
+<p>
+Solving the quantum-mechanical Schrödinger equation for a parabolic harmonic potential \(V(x) = \frac{1}{2}kx^2\) (where \(x = R - R_{\mathrm{AB}}\) is the displacement from the equilibrium bond length \(R_{\mathrm{AB}}\)) yields discrete, equally spaced quantized vibrational energy levels:
+</p>
+
+\[
+E_v = \left(v + \frac{1}{2}\right)\hbar\omega = \left(v + \frac{1}{2}\right)h\nu, \qquad v = 0, 1, 2, 3, \dots
+\]
+
+<p>
+Key features of the quantized vibrational states include:
+</p>
+
+<ul>
+  <li><strong>Zero-Point Energy (ZPE):</strong> At \(v = 0\), the molecule still possesses a minimum irreducible vibrational energy \(E_0 = \frac{1}{2}\hbar\omega = \frac{1}{2}h\nu > 0\), meaning the atoms oscillate continuously over a small displacement about their equilibrium bond length \(R_{\mathrm{AB}}\) even at \(0\ \text{K}\).</li>
+  <li><strong>Increasing Amplitude with \(v\):</strong> Promoting the oscillator to higher vibrational quantum numbers (\(v = 0 \to v = 1 \to v = 2 \to \dots\)) increases the amplitude of bond stretching and compression around \(R_{\mathrm{AB}}\).</li>
+  <li><strong>Fundamental Transition:</strong> Absorbing a photon of energy \(h\nu = \Delta E\) excites the molecule from \(v = 0\) to \(v = 1\) (\(\Delta v = +1\)).</li>
+</ul>
+
+<h4>Anharmonic Oscillator and Bond Dissociation</h4>
+
+<p>
+While the ideal SHO model predicts equal energy spacing \(\Delta E = \hbar\omega\) between all adjacent vibrational levels and allows infinite stretching without bond cleavage, real chemical bonds deviate from a symmetric parabola. At very short internuclear distances (\(R < R_{\mathrm{AB}}\)), strong electrostatic nuclear repulsion causes the potential energy to rise much more steeply than a parabola; at large extensions (\(R > R_{\mathrm{AB}}\)), the restoring force weakens until the potential curve flattens into the <strong>bond dissociation state</strong>.
+</p>
+
+<p>
+To account for this realistic asymmetry (modeled by a Morse potential), the vibrational energy expression is modified by subtracting an anharmonic correction term containing the dimensionless <strong>anharmonicity constant (\(x_e\))</strong>:
+</p>
+
+\[
+E_v = \left(v + \frac{1}{2}\right)\hbar\omega - \left(v + \frac{1}{2}\right)^2 x_e \hbar\omega
+\]
+
+<p>
+As a direct consequence of the \(-(v + \frac{1}{2})^2 x_e \hbar\omega\) term, the spacing between consecutive vibrational levels <strong>progressively decreases</strong> as \(v\) increases, converging toward the <strong>Bond Dissociation Energy (BDE / \(\Delta\))</strong> where the chemical bond breaks.
+</p>
+
+<svg id="svg-vibrational-morse-sho" viewBox="0 0 720 350" width="100%" role="img"
+     aria-label="Comparison of simple harmonic and anharmonic Morse potential energy curves with quantized vibrational states, zero-point energy, and bond dissociation"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-vibrational-morse-sho .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-vibrational-morse-sho .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-vibrational-morse-sho .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-vibrational-morse-sho .ax    { stroke: var(--text); stroke-width: 1.6; fill: none; marker-end: url(#svg-vibrational-morse-sho-thead); }
+    #svg-vibrational-morse-sho .morse { stroke: var(--text); stroke-width: 2.3; fill: none; }
+    #svg-vibrational-morse-sho .sho   { stroke: var(--link); stroke-width: 1.9; stroke-dasharray: 6 4; fill: none; }
+    #svg-vibrational-morse-sho .lvl   { stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+    #svg-vibrational-morse-sho .guide { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+    #svg-vibrational-morse-sho .zpe   { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-start: url(#svg-vibrational-morse-sho-astart); marker-end: url(#svg-vibrational-morse-sho-ahead); }
+    #svg-vibrational-morse-sho .hv    { stroke: var(--accent); stroke-width: 1.9; fill: none; marker-end: url(#svg-vibrational-morse-sho-ahead); }
+    #svg-vibrational-morse-sho .atom  { stroke: var(--text); stroke-width: 1.8; fill: var(--code-bg); }
+    #svg-vibrational-morse-sho .spr   { stroke: var(--link); stroke-width: 1.8; fill: none; }
+    #svg-vibrational-morse-sho .brk   { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 3 3; fill: none; }
+    #svg-vibrational-morse-sho .thead { fill: var(--text); }
+    #svg-vibrational-morse-sho .ahead { fill: var(--accent); }
+    #svg-vibrational-morse-sho .astart{ fill: var(--accent); }
+    #svg-vibrational-morse-sho .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-vibrational-morse-sho .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                        font: 14px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-vibrational-morse-sho .lbl.ac { color: var(--accent); font-weight: 700; }
+    #svg-vibrational-morse-sho .lbl.lk { color: var(--link); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-vibrational-morse-sho-thead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="thead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-vibrational-morse-sho-ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ahead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-vibrational-morse-sho-astart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="astart" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Anharmonic (Morse) vs. Simple Harmonic Oscillator Potential</text>
+  <line class="div" x1="432" y1="42" x2="432" y2="334"/>
+
+  <!-- Left Panel: Potential Energy Well -->
+  <text class="sub" x="216" y="54">Quantized Vibrational Energy Levels</text>
+  <line class="ax" x1="48" y1="296" x2="48" y2="70"/>
+  <line class="ax" x1="48" y1="296" x2="412" y2="296"/>
+
+  <foreignObject x="20" y="70" width="24" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(E\)</div>
+  </foreignObject>
+  <foreignObject x="378" y="302" width="44" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(R_{\mathrm{AB}}\)</div>
+  </foreignObject>
+
+  <!-- SHO Dashed Parabola centered at x=165, bottom y=274 -->
+  <path class="sho" d="M 104 82 Q 165 466, 226 82"/>
+  <foreignObject x="214" y="66" width="84" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">SHO (\(x_e=0\))</div>
+  </foreignObject>
+
+  <!-- Morse Anharmonic Curve: steep left wall, bottom (165, 274), asymptote y=106 -->
+  <path class="morse" d="M 96 80 C 112 200, 134 274, 165 274 C 198 274, 232 108, 396 106"/>
+
+  <!-- Dissociation asymptote & BDE marker -->
+  <line class="guide" x1="165" y1="274" x2="352" y2="274"/>
+  <line class="zpe" x1="342" y1="252" x2="342" y2="108"/>
+  <foreignObject x="348" y="164" width="76" height="36" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac" style="flex-direction:column;">
+      <span>\(\mathrm{BDE}\)</span>
+      <span>(\(\Delta\))</span>
+    </div>
+  </foreignObject>
+  <text class="cap" x="334" y="96">Bond dissociation</text>
+
+  <!-- Vibrational levels (converging upward) -->
+  <!-- v=0: y=252 -->
+  <line class="lvl" x1="138" y1="252" x2="196" y2="252"/>
+  <!-- v=1: y=214 -->
+  <line class="lvl" x1="124" y1="214" x2="216" y2="214"/>
+  <!-- v=2: y=182 -->
+  <line class="lvl" x1="115" y1="182" x2="236" y2="182"/>
+  <!-- v=3: y=156 -->
+  <line class="lvl" x1="108" y1="156" x2="256" y2="156"/>
+  <!-- v=4: y=135 -->
+  <line class="lvl" x1="103" y1="135" x2="278" y2="135"/>
+
+  <!-- Level labels -->
+  <foreignObject x="62" y="242" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=0\)</div>
+  </foreignObject>
+  <foreignObject x="62" y="204" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=1\)</div>
+  </foreignObject>
+  <foreignObject x="62" y="172" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=2\)</div>
+  </foreignObject>
+  <foreignObject x="62" y="146" width="44" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=3\)</div>
+  </foreignObject>
+
+  <!-- Fundamental transition arrow v=0 -> v=1 -->
+  <line class="hv" x1="165" y1="250" x2="165" y2="216"/>
+  <foreignObject x="172" y="222" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(h\nu\)</div>
+  </foreignObject>
+
+  <!-- ZPE indicator between well bottom (274) and v=0 (252) -->
+  <line class="zpe" x1="206" y1="274" x2="206" y2="252"/>
+  <foreignObject x="214" y="248" width="114" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(\mathrm{ZPE} = \tfrac{1}{2}\hbar\omega\)</div>
+  </foreignObject>
+
+  <!-- Right Panel: Mass-Spring Amplitude Progression -->
+  <text class="sub" x="576" y="54">Bond-Spring Stretching vs. \(v\)</text>
+  <style>#svg-vibrational-morse-sho .sub:last-of-type { display: none; }</style>
+  <text x="576" y="54" style="font:700 16px 'Times New Roman',Times,serif;fill:var(--text);text-anchor:middle;">Spring-Mass Amplitude vs. State</text>
+
+  <!-- v=0 spring -->
+  <foreignObject x="444" y="96" width="48" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=0\)</div>
+  </foreignObject>
+  <circle class="atom" cx="514" cy="108" r="14"/>
+  <path class="spr" d="M 528 108 L 535 101 L 543 115 L 551 101 L 559 115 L 567 101 L 574 108"/>
+  <circle class="atom" cx="588" cy="108" r="14"/>
+  <foreignObject x="502" y="96" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{A}\)</div></foreignObject>
+  <foreignObject x="576" y="96" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{B}\)</div></foreignObject>
+  <foreignObject x="542" y="80" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(k\)</div></foreignObject>
+
+  <!-- v=1 spring (wider) -->
+  <foreignObject x="444" y="164" width="48" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=1\)</div>
+  </foreignObject>
+  <circle class="atom" cx="514" cy="176" r="14"/>
+  <path class="spr" d="M 528 176 L 538 169 L 549 183 L 560 169 L 571 183 L 582 169 L 593 183 L 602 176"/>
+  <circle class="atom" cx="616" cy="176" r="14"/>
+  <foreignObject x="502" y="164" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{A}\)</div></foreignObject>
+  <foreignObject x="604" y="164" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{B}\)</div></foreignObject>
+
+  <!-- v=2 spring (even wider) -->
+  <foreignObject x="444" y="232" width="48" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=2\)</div>
+  </foreignObject>
+  <circle class="atom" cx="514" cy="244" r="14"/>
+  <path class="spr" d="M 528 244 L 541 237 L 555 251 L 569 237 L 583 251 L 597 237 L 611 251 L 625 237 L 636 244"/>
+  <circle class="atom" cx="650" cy="244" r="14"/>
+  <foreignObject x="502" y="232" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{A}\)</div></foreignObject>
+  <foreignObject x="638" y="232" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{B}\)</div></foreignObject>
+
+  <!-- Bond breakage at high v -->
+  <circle class="atom" cx="514" cy="306" r="14"/>
+  <line class="brk" x1="534" y1="306" x2="652" y2="306"/>
+  <circle class="atom" cx="672" cy="306" r="14"/>
+  <foreignObject x="502" y="294" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{A}\)</div></foreignObject>
+  <foreignObject x="660" y="294" width="24" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{B}\)</div></foreignObject>
+  <foreignObject x="546" y="278" width="96" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">Bond Breakage</div>
+  </foreignObject>
+</svg>
+
+<h4>How Bond Strength (\(k\)) and Atomic Mass (\(\mu\)) Determine Vibrational Frequency</h4>
+
+<p>
+Because \(\nu = \frac{1}{2\pi}\sqrt{k/\mu}\), every chemical bond possesses a characteristic combination of force constant \(k\) and reduced mass \(\mu\), giving rise to a unique vibrational frequency:
+</p>
+
+<ol>
+  <li><strong>Effect of Bond Strength (\(k\)) at Constant Mass (\(\mu\)):</strong> A stronger chemical bond has a larger force constant \(k\), a deeper potential well with a larger bond dissociation energy \(\Delta\), and a <strong>larger vibrational energy gap \(\Delta E\)</strong> (higher absorption frequency).</li>
+  <li><strong>Effect of Atomic Mass (\(\mu\)) at Constant Bond Strength (\(k\)):</strong> Replacing light atoms with heavier atoms increases the reduced mass \(\mu\) while leaving \(k\) unchanged, which produces a <strong>smaller vibrational energy gap \(\Delta E\)</strong> (lower absorption frequency).</li>
+</ol>
+
+<svg id="svg-bond-strength-mass-comparison" viewBox="0 0 720 300" width="100%" role="img"
+     aria-label="Comparison of potential energy curves for a strong bond versus a weak bond showing bond dissociation energy and vibrational energy level spacing"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-bond-strength-mass-comparison .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-bond-strength-mass-comparison .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-bond-strength-mass-comparison .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-bond-strength-mass-comparison .ax    { stroke: var(--text); stroke-width: 1.6; fill: none; marker-end: url(#svg-bond-strength-mass-comparison-thead); }
+    #svg-bond-strength-mass-comparison .curve { stroke: var(--text); stroke-width: 2.3; fill: none; }
+    #svg-bond-strength-mass-comparison .lvl   { stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+    #svg-bond-strength-mass-comparison .guide { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+    #svg-bond-strength-mass-comparison .bde   { stroke: var(--link); stroke-width: 1.8; fill: none; marker-start: url(#svg-bond-strength-mass-comparison-lstart); marker-end: url(#svg-bond-strength-mass-comparison-lhead); }
+    #svg-bond-strength-mass-comparison .gap   { stroke: var(--accent); stroke-width: 2; fill: none; marker-start: url(#svg-bond-strength-mass-comparison-astart); marker-end: url(#svg-bond-strength-mass-comparison-ahead); }
+    #svg-bond-strength-mass-comparison .thead { fill: var(--text); }
+    #svg-bond-strength-mass-comparison .lhead { fill: var(--link); }
+    #svg-bond-strength-mass-comparison .lstart{ fill: var(--link); }
+    #svg-bond-strength-mass-comparison .ahead { fill: var(--accent); }
+    #svg-bond-strength-mass-comparison .astart{ fill: var(--accent); }
+    #svg-bond-strength-mass-comparison .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-bond-strength-mass-comparison .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                                font: 14px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-bond-strength-mass-comparison .lbl.ac { color: var(--accent); font-weight: 700; }
+    #svg-bond-strength-mass-comparison .lbl.lk { color: var(--link); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-bond-strength-mass-comparison-thead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="thead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-bond-strength-mass-comparison-lhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="lhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-bond-strength-mass-comparison-lstart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="lstart" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+    <marker id="svg-bond-strength-mass-comparison-ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ahead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-bond-strength-mass-comparison-astart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="astart" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Effect of Bond Strength on Potential Well Depth and Spacing</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="286"/>
+
+  <!-- Left Panel: Strong Bond A-B -->
+  <text class="sub" x="180" y="54">Strong Bond (A–B): Large k</text>
+  <line class="ax" x1="46" y1="254" x2="46" y2="74"/>
+  <line class="ax" x1="46" y1="254" x2="326" y2="254"/>
+  <foreignObject x="22" y="72" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(E\)</div></foreignObject>
+  <foreignObject x="292" y="258" width="42" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(R_{\mathrm{AB}}\)</div></foreignObject>
+
+  <!-- Deep narrow Morse curve -->
+  <path class="curve" d="M 78 80 C 90 185, 108 238, 134 238 C 162 238, 186 96, 304 94"/>
+  <line class="guide" x1="134" y1="238" x2="282" y2="238"/>
+  <line class="bde" x1="274" y1="236" x2="274" y2="96"/>
+  <foreignObject x="280" y="148" width="66" height="34" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk" style="flex-direction:column;">
+      <span>Large \(\Delta\)</span>
+      <span>(\(\mathrm{BDE}\))</span>
+    </div>
+  </foreignObject>
+
+  <!-- Widely spaced vibrational levels -->
+  <line class="lvl" x1="112" y1="214" x2="158" y2="214"/>
+  <line class="lvl" x1="100" y1="168" x2="178" y2="168"/>
+  <line class="lvl" x1="92" y1="130" x2="202" y2="130"/>
+  <line class="gap" x1="135" y1="212" x2="135" y2="170"/>
+  <foreignObject x="142" y="180" width="76" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">Large \(\Delta E\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="282">Higher vibrational frequency</text>
+
+  <!-- Right Panel: Weak Bond C-D -->
+  <text class="sub" x="540" y="54">Weak Bond (C–D): Small k</text>
+  <line class="ax" x1="406" y1="254" x2="406" y2="74"/>
+  <line class="ax" x1="406" y1="254" x2="686" y2="254"/>
+  <foreignObject x="382" y="72" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(E\)</div></foreignObject>
+  <foreignObject x="652" y="258" width="42" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(R_{\mathrm{CD}}\)</div></foreignObject>
+
+  <!-- Shallow wide Morse curve -->
+  <path class="curve" d="M 434 100 C 448 196, 472 238, 508 238 C 546 238, 574 166, 666 164"/>
+  <line class="guide" x1="508" y1="238" x2="642" y2="238"/>
+  <line class="bde" x1="634" y1="236" x2="634" y2="166"/>
+  <foreignObject x="640" y="184" width="66" height="34" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk" style="flex-direction:column;">
+      <span>Small \(\Delta\)</span>
+      <span>(\(\mathrm{BDE}\))</span>
+    </div>
+  </foreignObject>
+
+  <!-- Closely spaced vibrational levels -->
+  <line class="lvl" x1="476" y1="224" x2="542" y2="224"/>
+  <line class="lvl" x1="464" y1="202" x2="562" y2="202"/>
+  <line class="lvl" x1="454" y1="184" x2="584" y2="184"/>
+  <line class="gap" x1="508" y1="222" x2="508" y2="204"/>
+  <foreignObject x="518" y="202" width="76" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">Small \(\Delta E\)</div>
+  </foreignObject>
+  <text class="cap" x="540" y="282">Lower vibrational frequency</text>
+</svg>
+
+<h4>Representative Bond Comparisons</h4>
+
+<style>
+  .vib-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    text-align: left;
+  }
+  .vib-table th, .vib-table td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.75rem;
+  }
+  .vib-table th, .vib-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<table class="vib-table">
+  <thead>
+    <tr>
+      <th>Bond Pair</th>
+      <th>Force Constant (\(k\))</th>
+      <th>Reduced Mass (\(\mu\))</th>
+      <th>Spectroscopic Consequence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\mathrm{C-O}\) vs. \(\mathrm{C=O}\)</td>
+      <td>\(k\) changes (\(k_{\mathrm{C=O}} &gt; k_{\mathrm{C-O}}\))</td>
+      <td>\(\mu\) is constant (same atoms)</td>
+      <td>Stronger \(\mathrm{C=O}\) double bond vibrates at a substantially higher frequency than \(\mathrm{C-O}\).</td>
+    </tr>
+    <tr>
+      <td>\(\mathrm{C-H}\) vs. \(\mathrm{C-D}\)</td>
+      <td>\(k\) is constant (identical electronic bond)</td>
+      <td>\(\mu\) changes (\(\mu_{\mathrm{C-D}} &gt; \mu_{\mathrm{C-H}}\))</td>
+      <td>Heavier deuterium isotope lowers the \(\mathrm{C-D}\) vibrational frequency relative to \(\mathrm{C-H}\).</td>
+    </tr>
+    <tr>
+      <td>\(\mathrm{O-H}\) vs. \(\mathrm{C-H}\)</td>
+      <td>\(k\) changes (\(k_{\mathrm{O-H}} &gt; k_{\mathrm{C-H}}\))</td>
+      <td>\(\mu\) changes (\(\mu_{\mathrm{O-H}} \neq \mu_{\mathrm{C-H}}\))</td>
+      <td>Both bond stiffness and reduced mass differ, giving distinct characteristic frequencies.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>IR Absorption vs. Raman Scattering</h4>
+
+<p>
+Although IR and Raman spectroscopies operate under different selection rules and optical setups, both measure the exact same vibrational energy gap \(\Delta E = E_1 - E_0\):
+</p>
+
+<svg id="svg-ir-vs-raman-mechanism" viewBox="0 0 720 265" width="100%" role="img"
+     aria-label="Energy level comparison of infrared absorption and Raman scattering probing the same vibrational energy gap"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ir-vs-raman-mechanism .ttl    { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ir-vs-raman-mechanism .sub    { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ir-vs-raman-mechanism .cap    { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ir-vs-raman-mechanism .lvl    { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+    #svg-ir-vs-raman-mechanism .virt   { stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+    #svg-ir-vs-raman-mechanism .irarr  { stroke: var(--accent); stroke-width: 2.1; fill: none; marker-end: url(#svg-ir-vs-raman-mechanism-ahead); }
+    #svg-ir-vs-raman-mechanism .inc    { stroke: var(--link); stroke-width: 2.1; fill: none; marker-end: url(#svg-ir-vs-raman-mechanism-lhead); }
+    #svg-ir-vs-raman-mechanism .scat   { stroke: var(--accent); stroke-width: 2.1; fill: none; marker-end: url(#svg-ir-vs-raman-mechanism-ahead); }
+    #svg-ir-vs-raman-mechanism .ahead  { fill: var(--accent); }
+    #svg-ir-vs-raman-mechanism .lhead  { fill: var(--link); }
+    #svg-ir-vs-raman-mechanism .div    { stroke: var(--rule); stroke-width: 1; }
+    #svg-ir-vs-raman-mechanism .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                         font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ir-vs-raman-mechanism .lbl.ac { color: var(--accent); font-weight: 700; }
+    #svg-ir-vs-raman-mechanism .lbl.lk { color: var(--link); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-ir-vs-raman-mechanism-ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ahead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ir-vs-raman-mechanism-lhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="lhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">IR Absorption vs. Raman Scattering</text>
+  <line class="div" x1="360" y1="42" x2="360" y2="252"/>
+
+  <!-- Left Panel: IR Spectroscopy -->
+  <text class="sub" x="180" y="54">IR Spectroscopy (Absorption)</text>
+  <line class="lvl" x1="112" y1="146" x2="258" y2="146"/>
+  <line class="lvl" x1="112" y1="208" x2="258" y2="208"/>
+  <foreignObject x="62" y="134" width="44" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=1\)</div></foreignObject>
+  <foreignObject x="62" y="196" width="44" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=0\)</div></foreignObject>
+
+  <line class="irarr" x1="185" y1="206" x2="185" y2="148"/>
+  <foreignObject x="196" y="164" width="110" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(h\nu_{\mathrm{IR}} = \Delta E\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="240">Direct photon absorption</text>
+
+  <!-- Right Panel: Raman Spectroscopy -->
+  <text class="sub" x="540" y="54">Raman Spectroscopy (Scattering)</text>
+  <line class="virt" x1="472" y1="84" x2="628" y2="84"/>
+  <line class="lvl" x1="472" y1="146" x2="628" y2="146"/>
+  <line class="lvl" x1="472" y1="208" x2="628" y2="208"/>
+
+  <foreignObject x="632" y="72" width="76" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:13px;">Virtual state</div>
+  </foreignObject>
+  <foreignObject x="422" y="134" width="44" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=1\)</div></foreignObject>
+  <foreignObject x="422" y="196" width="44" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v=0\)</div></foreignObject>
+
+  <line class="inc" x1="518" y1="206" x2="518" y2="86"/>
+  <line class="scat" x1="582" y1="86" x2="582" y2="144"/>
+
+  <foreignObject x="454" y="102" width="58" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(h\nu_0\)</div>
+  </foreignObject>
+  <foreignObject x="588" y="102" width="114" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(h\nu_0 - \Delta E\)</div>
+  </foreignObject>
+  <text class="cap" x="540" y="240">Inelastic scattering probes same \(\Delta E\)</text>
+  <style>#svg-ir-vs-raman-mechanism .cap:last-of-type { display: none; }</style>
+  <text x="540" y="240" style="font:14px 'Times New Roman',Times,serif;fill:var(--muted);text-anchor:middle;">Inelastic scattering probes same energy gap</text>
+</svg>
+
+<h3>Vibrational Spectroscopy of Polyatomic Molecules and IR/Raman Selection Rules</h3>
+
+<h4>Electronic vs. Vibrational Spectroscopy and Anharmonicity</h4>
+
+<p>
+While both electronic (UV-Vis) and vibrational (IR/Raman) spectroscopies probe quantized molecular energy levels, they provide distinct structural information:
+</p>
+
+<ul>
+  <li><strong>Electronic Spectroscopy (ES):</strong> Probes the overall electronic structure and bonding/antibonding character of the molecule via valence electronic transitions.</li>
+  <li><strong>Vibrational Spectroscopy (VS):</strong> Probes the quantized vibrational energy levels of individual chemical bonds and functional groups. Because each bond has a characteristic force constant \(k\) and reduced mass \(\mu\) (\(\nu = \frac{1}{2\pi}\sqrt{k/\mu}\)), vibrational spectroscopy is far more sensitive to the identity and strength of specific chemical bonds than electronic spectroscopy.</li>
+</ul>
+
+<p>
+In the ideal Simple Harmonic Oscillator (SHO) approximation, the vibrational energy levels \(E_v = \left(v + \frac{1}{2}\right)\hbar\omega\) (\(v = 0, 1, 2, \dots\)) are equally spaced. In real molecules, anharmonicity causes the energy gap between adjacent vibrational levels to decrease as \(v\) increases:
+</p>
+
+\[
+E_v = \left(v + \frac{1}{2}\right)\hbar\omega - \left(v + \frac{1}{2}\right)^2 x_e \hbar\omega
+\]
+
+<p>
+where \(x_e\) is the dimensionless <strong>anharmonicity constant</strong> that accounts for deviation from ideal SHO behavior. For the fundamental transition from the ground vibrational state to the first excited state (\(v = 0 \to v = 1\)), the anharmonic correction is small and is typically neglected in basic frequency estimates.
+</p>
+
+<h4>Vibrational Degrees of Freedom (Normal Modes)</h4>
+
+<p>
+A polyatomic molecule containing \(N\) atoms has \(3N\) total degrees of freedom corresponding to the three Cartesian coordinates \((x, y, z)\) of each nucleus. Subtracting the translational and rotational motions of the molecule as a whole yields the number of <strong>vibrational degrees of freedom (VDF)</strong>, also called <strong>normal modes</strong> of vibration:
+</p>
+
+<ul>
+  <li><strong>Non-Linear Molecules (\(3N - 6\) Normal Modes):</strong> A non-linear molecule has \(3\) translational degrees of freedom and \(3\) rotational degrees of freedom about three mutually perpendicular axes, leaving:
+    \[
+    \text{Normal Modes} = 3N - (3 + 3) = 3N - 6
+    \]
+  </li>
+  <li><strong>Linear Molecules (\(3N - 5\) Normal Modes):</strong> A linear molecule has \(3\) translational degrees of freedom and only \(2\) rotational degrees of freedom (rotation about the internuclear molecular axis does not displace the nuclei), leaving:
+    \[
+    \text{Normal Modes} = 3N - (3 + 2) = 3N - 5
+    \]
+  </li>
+</ul>
+
+<style>
+  .modes-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    text-align: left;
+  }
+  .modes-table th, .modes-table td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.75rem;
+  }
+  .modes-table th, .modes-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<table class="modes-table">
+  <thead>
+    <tr>
+      <th>Molecule</th>
+      <th>Geometry &amp; Atom Count (\(N\))</th>
+      <th>Formula</th>
+      <th>Normal Modes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Water (\(\mathrm{H_2O}\))</td>
+      <td>Non-linear (bent), \(N = 3\)</td>
+      <td>\(3(3) - 6\)</td>
+      <td>\(3\) normal modes</td>
+    </tr>
+    <tr>
+      <td>Carbon dioxide (\(\mathrm{CO_2}\))</td>
+      <td>Linear, \(N = 3\)</td>
+      <td>\(3(3) - 5\)</td>
+      <td>\(4\) normal modes</td>
+    </tr>
+    <tr>
+      <td>Formaldehyde (\(\mathrm{H_2C=O}\))</td>
+      <td>Non-linear (trigonal planar), \(N = 4\)</td>
+      <td>\(3(4) - 6\)</td>
+      <td>\(6\) normal modes</td>
+    </tr>
+    <tr>
+      <td>Acetylene (\(\mathrm{H-C\equiv C-H}\))</td>
+      <td>Linear, \(N = 4\)</td>
+      <td>\(3(4) - 5\)</td>
+      <td>\(7\) normal modes</td>
+    </tr>
+    <tr>
+      <td>Benzene (\(\mathrm{C_6H_6}\))</td>
+      <td>Non-linear (planar ring), \(N = 12\)</td>
+      <td>\(3(12) - 6\)</td>
+      <td>\(30\) normal modes</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Gross Selection Rules for IR and Raman Activity</h4>
+
+<p>
+Not every normal mode of vibration produces an observable peak in both IR and Raman spectra. Each technique is governed by a distinct gross selection rule:
+</p>
+
+<ul>
+  <li><strong>Infrared (IR) Selection Rule:</strong> A vibrational mode is <strong>IR active</strong> only if the molecular vibration produces a <strong>net change in the dipole moment</strong> (\(\Delta\mu \neq 0\)). If the dipole moment remains unchanged throughout the vibration (\(\Delta\mu = 0\)), the mode is <strong>IR inactive</strong>.</li>
+  <li><strong>Raman Selection Rule:</strong> A vibrational mode is <strong>Raman active</strong> only if the molecular vibration produces a <strong>change in the molecular polarizability \(\alpha\)</strong> (\(\Delta\alpha \neq 0\)), i.e., a distortion in the size, shape, or orientation of the electron cloud during vibration.</li>
+</ul>
+
+<h4>Normal Modes of Water (\(\mathrm{H_2O}\)) and Carbon Dioxide (\(\mathrm{CO_2}\))</h4>
+
+<ul>
+  <li><strong>Water (\(\mathrm{H_2O}\), \(3N - 6 = 3\) modes):</strong> All three modes—symmetric stretching, asymmetric stretching, and in-plane bending—alter the net molecular dipole moment (\(\Delta\mu \neq 0\)), so all three are <strong>IR active</strong>.</li>
+  <li><strong>Carbon Dioxide (\(\mathrm{CO_2}\), \(3N - 5 = 4\) modes):</strong>
+    <ul>
+      <li><em>Symmetric stretching</em> (\(\leftarrow\mathrm{O=C=O}\rightarrow\)): Both \(\mathrm{C=O}\) bonds stretch and compress equally in opposite directions; the dipole moments cancel at every instant (\(\Delta\mu = 0\)), making this mode <strong>IR inactive</strong> (though Raman active).</li>
+      <li><em>Asymmetric stretching</em> (\(\rightarrow\mathrm{O}\leftarrow\mathrm{C=O}\rightarrow\)): One \(\mathrm{C=O}\) bond shortens while the other lengthens, generating an oscillating dipole moment (\(\Delta\mu \neq 0\), <strong>IR active</strong>).</li>
+      <li><em>Two degenerate bending modes</em>: One bends in the plane of the page and the second bends perpendicular to the page (\(\oplus/\ominus\)). Both have identical vibrational frequency, alter the dipole moment (\(\Delta\mu \neq 0\), <strong>IR active</strong>), and appear as a single degenerate band in the IR spectrum.</li>
+    </ul>
+  </li>
+</ul>
+
+<svg id="svg-normal-modes-h2o-co2" viewBox="0 0 720 355" width="100%" role="img"
+     aria-label="Normal vibrational modes and IR activity of bent H2O and linear CO2"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-normal-modes-h2o-co2 { --c-green: #1f7a4d; --c-orange: #b45309; }
+    @media (prefers-color-scheme: dark) {
+      #svg-normal-modes-h2o-co2 { --c-green: #5fd09a; --c-orange: #f0a35e; }
+    }
+    #svg-normal-modes-h2o-co2 .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-normal-modes-h2o-co2 .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-normal-modes-h2o-co2 .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-normal-modes-h2o-co2 .bond  { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+    #svg-normal-modes-h2o-co2 .vec   { stroke: var(--accent); stroke-width: 1.9; fill: none; marker-end: url(#svg-normal-modes-h2o-co2-ahead); }
+    #svg-normal-modes-h2o-co2 .bend  { stroke: var(--link); stroke-width: 1.9; fill: none; marker-end: url(#svg-normal-modes-h2o-co2-lhead); }
+    #svg-normal-modes-h2o-co2 .oop   { stroke: var(--link); stroke-width: 1.8; fill: none; }
+    #svg-normal-modes-h2o-co2 .ahead { fill: var(--accent); }
+    #svg-normal-modes-h2o-co2 .lhead { fill: var(--link); }
+    #svg-normal-modes-h2o-co2 .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-normal-modes-h2o-co2 .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                       font: 14px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-normal-modes-h2o-co2 .lbl.ok { color: var(--c-green); font-weight: 700; }
+    #svg-normal-modes-h2o-co2 .lbl.no { color: var(--c-orange); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-normal-modes-h2o-co2-ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ahead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-normal-modes-h2o-co2-lhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="lhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Normal Modes and IR Activity of Water and Carbon Dioxide</text>
+  <line class="div" x1="348" y1="42" x2="348" y2="342"/>
+
+  <!-- Left Panel: H2O (3N - 6 = 3 modes) -->
+  <text class="sub" x="174" y="54">Water (3N − 6 = 3 Modes)</text>
+
+  <!-- Mode 1: H2O Symmetric Stretch -->
+  <line class="bond" x1="94" y1="92" x2="68" y2="122"/>
+  <line class="bond" x1="108" y1="92" x2="134" y2="122"/>
+  <line class="vec" x1="60" y1="114" x2="44" y2="132"/>
+  <line class="vec" x1="142" y1="114" x2="158" y2="132"/>
+  <foreignObject x="89" y="70" width="24" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="52" y="122" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="128" y="122" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="101" y="160">Symmetric stretch</text>
+  <foreignObject x="36" y="166" width="130" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(\Delta\mu \neq 0\) (IR active)</div>
+  </foreignObject>
+
+  <!-- Mode 2: H2O Asymmetric Stretch -->
+  <line class="bond" x1="252" y1="92" x2="226" y2="122"/>
+  <line class="bond" x1="266" y1="92" x2="292" y2="122"/>
+  <line class="vec" x1="218" y1="114" x2="202" y2="132"/>
+  <line class="vec" x1="306" y1="128" x2="290" y2="110"/>
+  <foreignObject x="247" y="70" width="24" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="210" y="122" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="286" y="122" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="259" y="160">Asymmetric stretch</text>
+  <foreignObject x="194" y="166" width="130" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(\Delta\mu \neq 0\) (IR active)</div>
+  </foreignObject>
+
+  <!-- Mode 3: H2O Bending -->
+  <line class="bond" x1="173" y1="224" x2="147" y2="254"/>
+  <line class="bond" x1="187" y1="224" x2="213" y2="254"/>
+  <path class="bend" d="M 142 276 Q 158 286, 170 274"/>
+  <path class="bend" d="M 218 276 Q 202 286, 190 274"/>
+  <foreignObject x="168" y="202" width="24" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="131" y="254" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="207" y="254" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="180" y="304">Bending (scissoring)</text>
+  <foreignObject x="115" y="310" width="130" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(\Delta\mu \neq 0\) (IR active)</div>
+  </foreignObject>
+
+  <!-- Right Panel: CO2 (3N - 5 = 4 modes) -->
+  <text class="sub" x="534" y="54">Carbon Dioxide (3N − 5 = 4 Modes)</text>
+
+  <!-- Mode 1: CO2 Symmetric Stretch -->
+  <line class="bond" x1="406" y1="98" x2="438" y2="98"/>
+  <line class="bond" x1="406" y1="103" x2="438" y2="103"/>
+  <line class="bond" x1="462" y1="98" x2="494" y2="98"/>
+  <line class="bond" x1="462" y1="103" x2="494" y2="103"/>
+  <line class="vec" x1="392" y1="122" x2="372" y2="122"/>
+  <line class="vec" x1="508" y1="122" x2="528" y2="122"/>
+  <foreignObject x="382" y="88" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="439" y="88" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="496" y="88" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <text class="cap" x="450" y="148">Symmetric stretch</text>
+  <foreignObject x="382" y="154" width="136" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl no">\(\Delta\mu = 0\) (IR inactive)</div>
+  </foreignObject>
+
+  <!-- Mode 2: CO2 Asymmetric Stretch -->
+  <line class="bond" x1="582" y1="98" x2="614" y2="98"/>
+  <line class="bond" x1="582" y1="103" x2="614" y2="103"/>
+  <line class="bond" x1="638" y1="98" x2="670" y2="98"/>
+  <line class="bond" x1="638" y1="103" x2="670" y2="103"/>
+  <line class="vec" x1="564" y1="122" x2="584" y2="122"/>
+  <line class="vec" x1="634" y1="122" x2="614" y2="122"/>
+  <line class="vec" x1="674" y1="122" x2="694" y2="122"/>
+  <foreignObject x="558" y="88" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="615" y="88" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="672" y="88" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <text class="cap" x="626" y="148">Asymmetric stretch</text>
+  <foreignObject x="560" y="154" width="132" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(\Delta\mu \neq 0\) (IR active)</div>
+  </foreignObject>
+
+  <!-- Mode 3 & 4: Degenerate Bending Modes -->
+  <!-- In-plane bend -->
+  <line class="bond" x1="406" y1="226" x2="438" y2="226"/>
+  <line class="bond" x1="406" y1="231" x2="438" y2="231"/>
+  <line class="bond" x1="462" y1="226" x2="494" y2="226"/>
+  <line class="bond" x1="462" y1="231" x2="494" y2="231"/>
+  <line class="bend" x1="393" y1="214" x2="393" y2="194"/>
+  <line class="bend" x1="450" y1="244" x2="450" y2="264"/>
+  <line class="bend" x1="507" y1="214" x2="507" y2="194"/>
+  <foreignObject x="382" y="216" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="439" y="216" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="496" y="216" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+
+  <!-- Out-of-plane bend -->
+  <line class="bond" x1="582" y1="226" x2="614" y2="226"/>
+  <line class="bond" x1="582" y1="231" x2="614" y2="231"/>
+  <line class="bond" x1="638" y1="226" x2="670" y2="226"/>
+  <line class="bond" x1="638" y1="231" x2="670" y2="231"/>
+  <foreignObject x="558" y="216" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="615" y="216" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="672" y="216" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="558" y="242" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--link);">\(\oplus\)</div></foreignObject>
+  <foreignObject x="615" y="242" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--accent);">\(\ominus\)</div></foreignObject>
+  <foreignObject x="672" y="242" width="22" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--link);">\(\oplus\)</div></foreignObject>
+
+  <text class="cap" x="538" y="294">Two degenerate bending modes (in-plane &amp; out-of-plane)</text>
+  <foreignObject x="468" y="302" width="140" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(\Delta\mu \neq 0\) (IR active)</div>
+  </foreignObject>
+</svg>
+
+<h4>Normal Modes of Formaldehyde (\(\mathrm{H_2C=O}\))</h4>
+
+<p>
+Formaldehyde (\(\mathrm{H_2C=O}\), \(N = 4\), non-linear) possesses \(3(4) - 6 = 6\) normal modes of vibration. While local group intuition describes these motions in terms of localized bond stretches and \(\mathrm{CH_2}\) bends, in the <strong>actual normal modes (\(\nu_1\text{–}\nu_6\))</strong> every atom oscillates synchronously with the same frequency so that the molecular center of mass remains stationary (the heavy \(\mathrm{C}\) and \(\mathrm{O}\) atoms recoil slightly to balance the displacement of the lighter \(\mathrm{H}\) atoms):
+</p>
+
+<ol>
+  <li><strong>\(\nu_1\) — Symmetric \(\mathrm{C-H}\) stretching:</strong> Both \(\mathrm{C-H}\) bonds stretch and compress in phase.</li>
+  <li><strong>\(\nu_2\) — \(\mathrm{C=O}\) carbonyl stretching:</strong> Strong stretching along the \(\mathrm{C=O}\) double bond axis.</li>
+  <li><strong>\(\nu_3\) — \(\mathrm{CH_2}\) scissoring (in-plane bending):</strong> Both \(\mathrm{H}\) atoms move toward and away from each other in the molecular plane, changing the \(\mathrm{H-C-H}\) bond angle.</li>
+  <li><strong>\(\nu_4\) — \(\mathrm{CH_2}\) wagging (out-of-plane bending):</strong> Both \(\mathrm{H}\) atoms move simultaneously above (\(+\)) and below (\(-\)) the molecular plane while \(\mathrm{C}\) and \(\mathrm{O}\) move in the opposite perpendicular direction.</li>
+  <li><strong>\(\nu_5\) — Asymmetric \(\mathrm{C-H}\) stretching:</strong> One \(\mathrm{C-H}\) bond stretches while the other compresses.</li>
+  <li><strong>\(\nu_6\) — \(\mathrm{CH_2}\) rocking (in-plane bending):</strong> Both \(\mathrm{H}\) atoms swing together in the same clockwise or counterclockwise direction within the molecular plane.</li>
+</ol>
+
+<svg id="svg-formaldehyde-normal-modes" viewBox="0 0 720 340" width="100%" role="img"
+     aria-label="Six normal modes of vibration of formaldehyde H2CO showing stretching, scissoring, wagging, and rocking"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-formaldehyde-normal-modes .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-formaldehyde-normal-modes .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-formaldehyde-normal-modes .bond  { stroke: var(--text); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    #svg-formaldehyde-normal-modes .vec   { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-end: url(#svg-formaldehyde-normal-modes-ahead); }
+    #svg-formaldehyde-normal-modes .bend  { stroke: var(--link); stroke-width: 1.8; fill: none; marker-end: url(#svg-formaldehyde-normal-modes-lhead); }
+    #svg-formaldehyde-normal-modes .ahead { fill: var(--accent); }
+    #svg-formaldehyde-normal-modes .lhead { fill: var(--link); }
+    #svg-formaldehyde-normal-modes .grid  { stroke: var(--rule); stroke-width: 1; }
+    #svg-formaldehyde-normal-modes .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                            font: 14px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-formaldehyde-normal-modes .lbl.ac { color: var(--accent); font-weight: 700; }
+    #svg-formaldehyde-normal-modes .lbl.lk { color: var(--link); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-formaldehyde-normal-modes-ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ahead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-formaldehyde-normal-modes-lhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="lhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Six Normal Vibrational Modes of Formaldehyde (3N − 6 = 6)</text>
+  <line class="grid" x1="240" y1="42" x2="240" y2="328"/>
+  <line class="grid" x1="480" y1="42" x2="480" y2="328"/>
+  <line class="grid" x1="20" y1="186" x2="700" y2="186"/>
+
+  <!-- Cell 1: v1 Symmetric C-H stretch (center x=120, y=104) -->
+  <foreignObject x="28" y="48" width="32" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(\nu_1\)</div></foreignObject>
+  <line class="bond" x1="117" y1="68" x2="117" y2="94"/>
+  <line class="bond" x1="123" y1="68" x2="123" y2="94"/>
+  <line class="bond" x1="112" y1="112" x2="90" y2="134"/>
+  <line class="bond" x1="128" y1="112" x2="150" y2="134"/>
+  <line class="vec" x1="82" y1="126" x2="68" y2="140"/>
+  <line class="vec" x1="158" y1="126" x2="172" y2="140"/>
+  <line class="vec" x1="134" y1="108" x2="134" y2="94"/>
+  <foreignObject x="108" y="48" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="108" y="94" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="74" y="134" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="144" y="134" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="120" y="172">Symmetric C–H stretch</text>
+
+  <!-- Cell 2: v2 C=O stretch (center x=360, y=104) -->
+  <foreignObject x="268" y="48" width="32" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(\nu_2\)</div></foreignObject>
+  <line class="bond" x1="357" y1="68" x2="357" y2="94"/>
+  <line class="bond" x1="363" y1="68" x2="363" y2="94"/>
+  <line class="bond" x1="352" y1="112" x2="330" y2="134"/>
+  <line class="bond" x1="368" y1="112" x2="390" y2="134"/>
+  <line class="vec" x1="376" y1="68" x2="376" y2="48"/>
+  <line class="vec" x1="376" y1="96" x2="376" y2="112"/>
+  <foreignObject x="348" y="48" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="348" y="94" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="314" y="134" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="384" y="134" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="360" y="172">C=O carbonyl stretch</text>
+
+  <!-- Cell 3: v3 Scissoring (center x=600, y=104) -->
+  <foreignObject x="508" y="48" width="32" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(\nu_3\)</div></foreignObject>
+  <line class="bond" x1="597" y1="68" x2="597" y2="94"/>
+  <line class="bond" x1="603" y1="68" x2="603" y2="94"/>
+  <line class="bond" x1="592" y1="112" x2="570" y2="134"/>
+  <line class="bond" x1="608" y1="112" x2="630" y2="134"/>
+  <path class="bend" d="M 566 150 Q 582 158, 594 146"/>
+  <path class="bend" d="M 634 150 Q 618 158, 606 146"/>
+  <foreignObject x="588" y="48" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="588" y="94" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="554" y="134" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="624" y="134" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="600" y="172">CH₂ scissoring (in-plane)</text>
+
+  <!-- Cell 4: v4 Wagging (center x=120, y=248) -->
+  <foreignObject x="28" y="196" width="32" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(\nu_4\)</div></foreignObject>
+  <line class="bond" x1="117" y1="214" x2="117" y2="240"/>
+  <line class="bond" x1="123" y1="214" x2="123" y2="240"/>
+  <line class="bond" x1="112" y1="258" x2="90" y2="280"/>
+  <line class="bond" x1="128" y1="258" x2="150" y2="280"/>
+  <foreignObject x="108" y="194" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="108" y="240" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="74" y="280" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="144" y="280" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="134" y="194" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(\oplus\)</div></foreignObject>
+  <foreignObject x="134" y="240" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(\ominus\)</div></foreignObject>
+  <foreignObject x="74" y="298" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(\oplus\)</div></foreignObject>
+  <foreignObject x="144" y="298" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(\oplus\)</div></foreignObject>
+  <text class="cap" x="120" y="324">CH₂ wagging (out-of-plane)</text>
+
+  <!-- Cell 5: v5 Asymmetric C-H stretch (center x=360, y=248) -->
+  <foreignObject x="268" y="196" width="32" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac">\(\nu_5\)</div></foreignObject>
+  <line class="bond" x1="357" y1="214" x2="357" y2="240"/>
+  <line class="bond" x1="363" y1="214" x2="363" y2="240"/>
+  <line class="bond" x1="352" y1="258" x2="330" y2="280"/>
+  <line class="bond" x1="368" y1="258" x2="390" y2="280"/>
+  <line class="vec" x1="322" y1="272" x2="308" y2="286"/>
+  <line class="vec" x1="406" y1="286" x2="392" y2="272"/>
+  <line class="vec" x1="376" y1="204" x2="392" y2="204"/>
+  <foreignObject x="348" y="194" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="348" y="240" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="314" y="280" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="384" y="280" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="360" y="324">Asymmetric C–H stretch</text>
+
+  <!-- Cell 6: v6 Rocking (center x=600, y=248) -->
+  <foreignObject x="508" y="196" width="32" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk">\(\nu_6\)</div></foreignObject>
+  <line class="bond" x1="597" y1="214" x2="597" y2="240"/>
+  <line class="bond" x1="603" y1="214" x2="603" y2="240"/>
+  <line class="bond" x1="592" y1="258" x2="570" y2="280"/>
+  <line class="bond" x1="608" y1="258" x2="630" y2="280"/>
+  <path class="bend" d="M 564 294 Q 554 282, 562 268"/>
+  <path class="bend" d="M 638 294 Q 648 282, 640 268"/>
+  <line class="vec" x1="584" y1="204" x2="568" y2="204"/>
+  <foreignObject x="588" y="194" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div></foreignObject>
+  <foreignObject x="588" y="240" width="24" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="554" y="280" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="624" y="280" width="22" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="600" y="324">CH₂ rocking (in-plane)</text>
+</svg>
+
+<h4>Normal Modes of Acetylene (\(\mathrm{H-C\equiv C-H}\)), Group Frequencies, and IR Band Intensity</h4>
+
+<p>
+Linear acetylene (\(\mathrm{H-C\equiv C-H}\), \(N = 4\)) has \(3(4) - 5 = 7\) normal modes:
+</p>
+
+<ul>
+  <li><strong>Three stretching modes:</strong>
+    <ol>
+      <li>Symmetric \(\mathrm{C-H}\) stretching (\(\leftarrow\mathrm{H-C\equiv C-H}\rightarrow\)): \(\Delta\mu = 0\) \(\implies\) <strong>IR inactive</strong> (Raman active).</li>
+      <li>Asymmetric \(\mathrm{C-H}\) stretching (\(\leftarrow\mathrm{H-C\equiv C-H}\leftarrow\)): \(\Delta\mu \neq 0\) \(\implies\) <strong>IR active</strong>.</li>
+      <li>\(\mathrm{C\equiv C}\) triple-bond stretching (\(\mathrm{H}-\leftarrow\mathrm{C\equiv C}\rightarrow-\mathrm{H}\)): \(\Delta\mu = 0\) \(\implies\) <strong>IR inactive</strong> (Raman active).</li>
+    </ol>
+  </li>
+  <li><strong>Four bending modes (two degenerate pairs):</strong>
+    <ol>
+      <li>Two degenerate symmetric (<em>trans</em>-like) \(\mathrm{C\equiv C-H}\) bending modes (in-plane and out-of-plane).</li>
+      <li>Two degenerate antisymmetric (<em>cis</em>-like) \(\mathrm{C\equiv C-H}\) bending modes (in-plane and out-of-plane, \(\Delta\mu \neq 0\), <strong>IR active</strong>).</li>
+    </ol>
+  </li>
+</ul>
+
+<p>
+<strong>Group Frequencies and IR Spectral Presentation:</strong> In complex polyatomic molecules (such as benzene with \(30\) normal modes, or ethyl acetate \(\mathrm{CH_3-C(=O)-O-CH_2-CH_3}\) containing \(\mathrm{C-H}\), \(\mathrm{C=O}\), \(\mathrm{C-O}\), and \(\mathrm{C-C}\) bonds), individual functional groups vibrate at characteristic <strong>group frequencies</strong> that remain nearly invariant across different compounds:
+</p>
+
+<ul>
+  <li><strong>Wavenumber Axis (\(\bar{\nu}\)):</strong> IR spectra are plotted against wavenumber \(\bar{\nu} = 1/\lambda\) in \(\text{cm}^{-1}\), which is directly proportional to photon energy (\(E = hc\bar{\nu}\)). The standard mid-IR range spans \(4000\text{–}400\ \text{cm}^{-1}\), with the <strong>functional group region</strong> occupying \(4000\text{–}1500\ \text{cm}^{-1}\) and the fingerprint region occupying \(1500\text{–}400\ \text{cm}^{-1}\).</li>
+  <li><strong>Percent Transmittance (\(\%T\)):</strong> In standard \(\%T\) vs. \(\bar{\nu}\) spectra, absorption bands appear as downward minima (troughs).</li>
+  <li><strong>Factors Governing Peak Intensity:</strong> While \(\Delta\mu \neq 0\) determines whether a vibration is IR active, the <strong>magnitude of the change in dipole moment</strong> during the vibration controls the intensity of the absorption band (\(\text{Intensity} \propto (\Delta\mu)^2\)):
+    <ul>
+      <li><strong>Polar bonds (\(\mathrm{C=O},\ \mathrm{C-O}\)):</strong> Large electronegativity difference between \(\mathrm{C}\) and \(\mathrm{O}\) produces a large \(\Delta\mu\) during stretching \(\implies\) <strong>strong (intense) IR peak</strong>.</li>
+      <li><strong>Weakly polar bonds (\(\mathrm{C-H}\)):</strong> Small electronegativity difference between \(\mathrm{C}\) and \(\mathrm{H}\) produces a small \(\Delta\mu\) during stretching \(\implies\) <strong>weak IR peak</strong>.</li>
+    </ul>
+  </li>
+</ul>
+
+<svg id="svg-acetylene-and-ir-spectrum" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="Normal modes of linear acetylene and schematic IR transmittance spectrum showing strong C=O and weak C-H peaks"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-acetylene-and-ir-spectrum .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-acetylene-and-ir-spectrum .sub   { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-acetylene-and-ir-spectrum .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-acetylene-and-ir-spectrum .bond  { stroke: var(--text); stroke-width: 2; stroke-linecap: round; fill: none; }
+    #svg-acetylene-and-ir-spectrum .vec   { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-end: url(#svg-acetylene-and-ir-spectrum-ahead); }
+    #svg-acetylene-and-ir-spectrum .bend  { stroke: var(--link); stroke-width: 1.8; fill: none; marker-end: url(#svg-acetylene-and-ir-spectrum-lhead); }
+    #svg-acetylene-and-ir-spectrum .ax    { stroke: var(--text); stroke-width: 1.6; fill: none; marker-end: url(#svg-acetylene-and-ir-spectrum-thead); }
+    #svg-acetylene-and-ir-spectrum .spec  { stroke: var(--accent); stroke-width: 2.3; fill: none; }
+    #svg-acetylene-and-ir-spectrum .guide { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+    #svg-acetylene-and-ir-spectrum .ahead { fill: var(--accent); }
+    #svg-acetylene-and-ir-spectrum .lhead { fill: var(--link); }
+    #svg-acetylene-and-ir-spectrum .thead { fill: var(--text); }
+    #svg-acetylene-and-ir-spectrum .div   { stroke: var(--rule); stroke-width: 1; }
+    #svg-acetylene-and-ir-spectrum .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                            font: 14px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-acetylene-and-ir-spectrum .lbl.ac { color: var(--accent); font-weight: 700; }
+    #svg-acetylene-and-ir-spectrum .lbl.lk { color: var(--link); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-acetylene-and-ir-spectrum-ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ahead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-acetylene-and-ir-spectrum-lhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="lhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-acetylene-and-ir-spectrum-thead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="thead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Normal Modes of Acetylene and IR Spectrum Intensity</text>
+  <line class="div" x1="348" y1="42" x2="348" y2="302"/>
+
+  <!-- Left Panel: Acetylene (3N - 5 = 7 modes) -->
+  <text class="sub" x="174" y="54">Acetylene (3N − 5 = 7 Modes)</text>
+
+  <!-- 1. Symmetric C-H stretch -->
+  <line class="bond" x1="78" y1="88" x2="102" y2="88"/>
+  <line class="bond" x1="124" y1="84" x2="152" y2="84"/>
+  <line class="bond" x1="124" y1="88" x2="152" y2="88"/>
+  <line class="bond" x1="124" y1="92" x2="152" y2="92"/>
+  <line class="bond" x1="174" y1="88" x2="198" y2="88"/>
+  <line class="vec" x1="56" y1="88" x2="38" y2="88"/>
+  <line class="vec" x1="220" y1="88" x2="238" y2="88"/>
+  <foreignObject x="56" y="77" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="103" y="77" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="153" y="77" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="200" y="77" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="292" y="92">Sym. C–H</text>
+
+  <!-- 2. Asymmetric C-H stretch -->
+  <line class="bond" x1="78" y1="138" x2="102" y2="138"/>
+  <line class="bond" x1="124" y1="134" x2="152" y2="134"/>
+  <line class="bond" x1="124" y1="138" x2="152" y2="138"/>
+  <line class="bond" x1="124" y1="142" x2="152" y2="142"/>
+  <line class="bond" x1="174" y1="138" x2="198" y2="138"/>
+  <line class="vec" x1="56" y1="138" x2="38" y2="138"/>
+  <line class="vec" x1="238" y1="138" x2="220" y2="138"/>
+  <foreignObject x="56" y="127" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="103" y="127" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="153" y="127" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="200" y="127" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="292" y="142">Asym. C–H</text>
+
+  <!-- 3. C≡C stretch -->
+  <line class="bond" x1="78" y1="188" x2="102" y2="188"/>
+  <line class="bond" x1="124" y1="184" x2="152" y2="184"/>
+  <line class="bond" x1="124" y1="188" x2="152" y2="188"/>
+  <line class="bond" x1="124" y1="192" x2="152" y2="192"/>
+  <line class="bond" x1="174" y1="188" x2="198" y2="188"/>
+  <line class="vec" x1="122" y1="206" x2="104" y2="206"/>
+  <line class="vec" x1="154" y1="206" x2="172" y2="206"/>
+  <foreignObject x="56" y="177" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="103" y="177" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="153" y="177" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="200" y="177" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="292" y="192">C≡C stretch</text>
+
+  <!-- 4 & 5. Degenerate C-H bending (2 pairs = 4 modes) -->
+  <line class="bond" x1="78" y1="248" x2="102" y2="248"/>
+  <line class="bond" x1="124" y1="244" x2="152" y2="244"/>
+  <line class="bond" x1="124" y1="248" x2="152" y2="248"/>
+  <line class="bond" x1="124" y1="252" x2="152" y2="252"/>
+  <line class="bond" x1="174" y1="248" x2="198" y2="248"/>
+  <line class="bend" x1="66" y1="262" x2="66" y2="280"/>
+  <line class="bend" x1="113" y1="234" x2="113" y2="216"/>
+  <line class="bend" x1="163" y1="262" x2="163" y2="280"/>
+  <line class="bend" x1="210" y1="234" x2="210" y2="216"/>
+  <foreignObject x="56" y="237" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <foreignObject x="103" y="237" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="153" y="237" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div></foreignObject>
+  <foreignObject x="200" y="237" width="20" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div></foreignObject>
+  <text class="cap" x="288" y="246">2×2 degenerate</text>
+  <text class="cap" x="288" y="264">bends (4 modes)</text>
+
+  <!-- Right Panel: IR Spectrum (%T vs Wavenumber) -->
+  <text class="sub" x="534" y="54">IR Spectrum (%T vs. Wavenumber)</text>
+  <line class="ax" x1="406" y1="246" x2="406" y2="74"/>
+  <line class="ax" x1="406" y1="246" x2="692" y2="246"/>
+
+  <!-- Functional group vs fingerprint divider -->
+  <line class="guide" x1="576" y1="82" x2="576" y2="246"/>
+  <text class="cap" x="492" y="88">Functional group</text>
+  <text class="cap" x="634" y="88">Fingerprint</text>
+
+  <!-- Spectrum curve: weak C-H dip (~2950 cm-1), strong C=O dip (~1730 cm-1), fingerprint dips -->
+  <path class="spec" d="M 416 106 L 456 106 Q 466 106, 472 136 Q 478 106, 488 106 L 534 106 Q 544 106, 552 222 Q 560 106, 570 106 L 592 106 Q 600 106, 606 168 Q 612 114, 620 114 Q 628 184, 636 112 Q 644 150, 652 108 L 676 108"/>
+
+  <foreignObject x="366" y="72" width="36" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\%T\)</div></foreignObject>
+  <foreignObject x="430" y="142" width="84" height="36" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lk" style="font-size:13px;flex-direction:column;">
+      <span>\(\mathrm{C-H}\) (weak)</span>
+      <span>small \(\Delta\mu\)</span>
+    </div>
+  </foreignObject>
+  <foreignObject x="492" y="210" width="90" height="34" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ac" style="font-size:13px;flex-direction:column;">
+      <span>\(\mathrm{C=O}\) (strong)</span>
+      <span>large \(\Delta\mu\)</span>
+    </div>
+  </foreignObject>
+
+  <!-- Wavenumber scale labels -->
+  <foreignObject x="394" y="252" width="44" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px;">\(4000\)</div></foreignObject>
+  <foreignObject x="554" y="252" width="44" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px;">\(1500\)</div></foreignObject>
+  <foreignObject x="654" y="252" width="44" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px;">\(400\)</div></foreignObject>
+  <foreignObject x="454" y="276" width="190" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\bar{\nu}\ (\text{cm}^{-1})\ \longleftarrow\ E\)</div>
+  </foreignObject>
+</svg>
+
+<h3>Vibrational Spectroscopy: Normal Modes and Symmetry</h3>
+
+<h4>Normal Modes of Water (\(\mathrm{H_2O}\))</h4>
+
+<p>
+A non-linear polyatomic molecule containing \(N\) atoms possesses \(3N - 6\) vibrational degrees of freedom, known as <strong>normal modes</strong>. For water (\(\mathrm{H_2O}\), \(N = 3\)), there are \(3(3) - 6 = 3\) normal modes of vibration:
+</p>
+
+<ul>
+  <li><strong>Symmetric stretching (\(\nu_1\), \(A_1\)):</strong> Both \(\mathrm{O-H}\) bonds stretch and compress in phase. Because the net dipole moment changes (\(\Delta\mu \neq 0\)) and the molecular polarizability changes (\(\Delta\alpha \neq 0\)), this mode is both <strong>IR active</strong> and <strong>Raman active</strong>.</li>
+  <li><strong>Asymmetric stretching (\(\nu_3\), \(B_2\)):</strong> One \(\mathrm{O-H}\) bond stretches while the other compresses out of phase. Both dipole moment and polarizability change (\(\Delta\mu \neq 0\), \(\Delta\alpha \neq 0\)), making it both <strong>IR active</strong> and <strong>Raman active</strong>.</li>
+  <li><strong>Bending / scissoring (\(\nu_2\), \(A_1\)):</strong> The \(\mathrm{H-O-H}\) bond angle opens and closes symmetrically. Both dipole moment and polarizability change (\(\Delta\mu \neq 0\), \(\Delta\alpha \neq 0\)), so this mode is also both <strong>IR active</strong> and <strong>Raman active</strong>.</li>
+</ul>
+
+<svg id="svg-h2o-normal-modes" viewBox="0 0 720 276" width="100%" role="img"
+     aria-label="The three vibrational normal modes of water: symmetric stretching, asymmetric stretching, and bending"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-h2o-normal-modes .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-h2o-normal-modes .sub  { font: 700 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-h2o-normal-modes .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-h2o-normal-modes .bond { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+    #svg-h2o-normal-modes .div  { stroke: var(--rule); stroke-width: 1; }
+    #svg-h2o-normal-modes .node { fill: var(--bg); stroke: none; }
+    #svg-h2o-normal-modes .vec  { stroke: var(--link); stroke-width: 2.2; stroke-linecap: round; fill: none; marker-end: url(#svg-h2o-normal-modes-head); }
+    #svg-h2o-normal-modes .head { fill: var(--link); }
+    #svg-h2o-normal-modes .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                  font: 16px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-h2o-normal-modes .lbl.sym  { color: var(--accent); font-weight: 700; }
+    #svg-h2o-normal-modes .lbl.cond { font-size: 15px; }
+  </style>
+  <defs>
+    <marker id="svg-h2o-normal-modes-head" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Normal Modes of Water</text>
+
+  <line class="div" x1="240" y1="44" x2="240" y2="262"/>
+  <line class="div" x1="480" y1="44" x2="480" y2="262"/>
+
+  <!-- Panel 1: Symmetric stretching -->
+  <text class="sub" x="120" y="58">Symmetric stretching</text>
+  <foreignObject x="90" y="64" width="60" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sym">\(A_1\)</div>
+  </foreignObject>
+  <line class="bond" x1="120" y1="114" x2="80" y2="146"/>
+  <line class="bond" x1="120" y1="114" x2="160" y2="146"/>
+  <circle class="node" cx="120" cy="114" r="12"/>
+  <circle class="node" cx="80" cy="146" r="11"/>
+  <circle class="node" cx="160" cy="146" r="11"/>
+  <foreignObject x="104" y="101" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div>
+  </foreignObject>
+  <foreignObject x="64" y="133" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="144" y="133" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <line class="vec" x1="68" y1="156" x2="48" y2="172"/>
+  <line class="vec" x1="172" y1="156" x2="192" y2="172"/>
+  <foreignObject x="30" y="198" width="180" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl cond">\(\Delta\mu \neq 0,\ \Delta\alpha \neq 0\)</div>
+  </foreignObject>
+  <text class="cap" x="120" y="246">IR &amp; Raman active</text>
+
+  <!-- Panel 2: Asymmetric stretching -->
+  <text class="sub" x="360" y="58">Asymmetric stretching</text>
+  <foreignObject x="330" y="64" width="60" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sym">\(B_2\)</div>
+  </foreignObject>
+  <line class="bond" x1="360" y1="114" x2="320" y2="146"/>
+  <line class="bond" x1="360" y1="114" x2="400" y2="146"/>
+  <circle class="node" cx="360" cy="114" r="12"/>
+  <circle class="node" cx="320" cy="146" r="11"/>
+  <circle class="node" cx="400" cy="146" r="11"/>
+  <foreignObject x="344" y="101" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div>
+  </foreignObject>
+  <foreignObject x="304" y="133" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="384" y="133" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <line class="vec" x1="308" y1="156" x2="288" y2="172"/>
+  <line class="vec" x1="398" y1="133" x2="379" y2="118"/>
+  <foreignObject x="270" y="198" width="180" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl cond">\(\Delta\mu \neq 0,\ \Delta\alpha \neq 0\)</div>
+  </foreignObject>
+  <text class="cap" x="360" y="246">IR &amp; Raman active</text>
+
+  <!-- Panel 3: Bending -->
+  <text class="sub" x="600" y="58">Bending</text>
+  <foreignObject x="570" y="64" width="60" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sym">\(A_1\)</div>
+  </foreignObject>
+  <line class="bond" x1="600" y1="114" x2="560" y2="146"/>
+  <line class="bond" x1="600" y1="114" x2="640" y2="146"/>
+  <circle class="node" cx="600" cy="114" r="12"/>
+  <circle class="node" cx="560" cy="146" r="11"/>
+  <circle class="node" cx="640" cy="146" r="11"/>
+  <foreignObject x="584" y="101" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div>
+  </foreignObject>
+  <foreignObject x="544" y="133" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="624" y="133" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <path class="vec" d="M 552 158 Q 562 178 584 180"/>
+  <path class="vec" d="M 648 158 Q 638 178 616 180"/>
+  <foreignObject x="510" y="198" width="180" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl cond">\(\Delta\mu \neq 0,\ \Delta\alpha \neq 0\)</div>
+  </foreignObject>
+  <text class="cap" x="600" y="246">IR &amp; Raman active</text>
+</svg>
+
+<h4>Symmetry Operations and Total Representation in \(C_{2v}\)</h4>
+
+<p>
+To determine the symmetries and spectroscopic activities of normal modes systematically, we assign the molecule to its point group and construct the <strong>total reducible representation</strong> (\(\Gamma_{\text{tot}}\)) using \(3N\) Cartesian displacement vectors (three per atom).
+</p>
+
+<p>
+For \(\mathrm{H_2O}\), the point group is \(C_{2v}\) with order \(h = 4\), consisting of the operations \(E\), \(C_2(z)\), \(\sigma_v(xz)\), and \(\sigma_v'(yz)\). Using the standard axis convention where \(z\) is the principal \(C_2\) axis and the molecule lies in the \(yz\)-plane (\(x\) perpendicular to the molecular plane):
+</p>
+
+<svg id="svg-h2o-c2v-symmetry" viewBox="0 0 720 295" width="100%" role="img"
+     aria-label="Coordinate axes and symmetry planes of H2O in the C2v point group"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-h2o-c2v-symmetry .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-h2o-c2v-symmetry .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: start; }
+    #svg-h2o-c2v-symmetry .bond  { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+    #svg-h2o-c2v-symmetry .axis  { stroke: var(--text); stroke-width: 1.5; fill: none; marker-end: url(#svg-h2o-c2v-symmetry-head); }
+    #svg-h2o-c2v-symmetry .c2ax  { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#svg-h2o-c2v-symmetry-ahead); }
+    #svg-h2o-c2v-symmetry .yzpl  { fill: var(--accent); fill-opacity: 0.08; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 4; }
+    #svg-h2o-c2v-symmetry .xzpl  { fill: var(--link); fill-opacity: 0.10; stroke: var(--link); stroke-width: 1.4; stroke-dasharray: 5 4; }
+    #svg-h2o-c2v-symmetry .lead  { stroke: var(--link); stroke-width: 1.2; fill: none; }
+    #svg-h2o-c2v-symmetry .node  { fill: var(--bg); stroke: none; }
+    #svg-h2o-c2v-symmetry .head  { fill: var(--text); }
+    #svg-h2o-c2v-symmetry .ahead { fill: var(--accent); }
+    #svg-h2o-c2v-symmetry .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                   font: 16px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-h2o-c2v-symmetry .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-h2o-c2v-symmetry .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-h2o-c2v-symmetry .lbl.left { justify-content: flex-start; font-size: 15px; }
+  </style>
+  <defs>
+    <marker id="svg-h2o-c2v-symmetry-head" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+    <marker id="svg-h2o-c2v-symmetry-ahead" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path class="ahead" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Coordinate Axes and Symmetry Elements of Water (C₂ᵥ)</text>
+
+  <!-- Molecular plane sigma_v'(yz) -->
+  <rect class="yzpl" x="155" y="76" width="190" height="148"/>
+  <foreignObject x="348" y="66" width="76" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\sigma_v'(yz)\)</div>
+  </foreignObject>
+
+  <!-- Perpendicular plane sigma_v(xz) -->
+  <polygon class="xzpl" points="214,96 286,66 286,206 214,236"/>
+  <line class="lead" x1="158" y1="84" x2="214" y2="96"/>
+  <foreignObject x="82" y="70" width="76" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\sigma_v(xz)\)</div>
+  </foreignObject>
+
+  <!-- Axes -->
+  <line class="c2ax" x1="250" y1="246" x2="250" y2="52"/>
+  <foreignObject x="256" y="42" width="68" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(z\ (C_2)\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="126" y1="142" x2="388" y2="142"/>
+  <foreignObject x="392" y="129" width="26" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(y\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="250" y1="142" x2="174" y2="212"/>
+  <foreignObject x="148" y="206" width="26" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x\)</div>
+  </foreignObject>
+
+  <!-- H2O molecule in yz plane -->
+  <line class="bond" x1="250" y1="142" x2="202" y2="192"/>
+  <line class="bond" x1="250" y1="142" x2="298" y2="192"/>
+  <circle class="node" cx="250" cy="142" r="12"/>
+  <circle class="node" cx="202" cy="192" r="11"/>
+  <circle class="node" cx="298" cy="192" r="11"/>
+  <foreignObject x="234" y="129" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\mathrm{O}\)</div>
+  </foreignObject>
+  <foreignObject x="186" y="179" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="282" y="179" width="32" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+
+  <!-- Right-side convention key -->
+  <line class="c2ax" x1="444" y1="108" x2="478" y2="108"/>
+  <foreignObject x="486" y="95" width="220" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left">\(C_2(z)\): 1 unshifted atom (\(\mathrm{O}\))</div>
+  </foreignObject>
+
+  <rect class="xzpl" x="446" y="140" width="30" height="18"/>
+  <foreignObject x="486" y="136" width="220" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left">\(\sigma_v(xz)\): 1 unshifted atom (\(\mathrm{O}\))</div>
+  </foreignObject>
+
+  <rect class="yzpl" x="446" y="180" width="30" height="18"/>
+  <foreignObject x="486" y="176" width="224" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left">\(\sigma_v'(yz)\): all 3 atoms unshifted</div>
+  </foreignObject>
+
+  <text class="cap" x="446" y="232">Molecule lies in the yz-plane;</text>
+  <text class="cap" x="446" y="252">x-axis is perpendicular to plane.</text>
+</svg>
+
+<p>
+Under each symmetry operation \(R\), a Cartesian displacement vector \((x, y, z)\) transforms according to a \(3 \times 3\) transformation matrix whose <strong>trace</strong> (sum of diagonal elements) gives the character per unshifted atom:
+</p>
+
+\[
+E = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \ (\text{trace} = 3), \qquad
+C_2(z) = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \ (\text{trace} = -1)
+\]
+
+\[
+\sigma_v(xz) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \ (\text{trace} = 1), \qquad
+\sigma_v'(yz) = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \ (\text{trace} = 1)
+\]
+
+<p>
+For any operation \(R\), the character of the total representation \(\Gamma_{\text{tot}}\) is:
+</p>
+
+\[
+\chi_{\text{tot}}(R) = (\text{Trace of transformation matrix for } R) \times (\text{Number of atoms remaining in their original positions})
+\]
+
+<h4>Character Table of the \(C_{2v}\) Point Group and Selection Rules</h4>
+
+<style>
+  .c2v-char-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    text-align: center;
+  }
+  .c2v-char-table th,
+  .c2v-char-table td {
+    border: 1px solid var(--rule);
+    padding: 0.5rem 0.65rem;
+  }
+  .c2v-char-table th,
+  .c2v-char-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<table class="c2v-char-table">
+  <thead>
+    <tr>
+      <th>\(C_{2v}\)</th>
+      <th>\(E\)</th>
+      <th>\(C_2(z)\)</th>
+      <th>\(\sigma_v(xz)\)</th>
+      <th>\(\sigma_v'(yz)\)</th>
+      <th>Linear &amp; Rotational Bases</th>
+      <th>Quadratic Bases</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(A_1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(z\)</td>
+      <td>\(x^2,\ y^2,\ z^2\)</td>
+    </tr>
+    <tr>
+      <td>\(A_2\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(R_z\)</td>
+      <td>\(xy\)</td>
+    </tr>
+    <tr>
+      <td>\(B_1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(x,\ R_y\)</td>
+      <td>\(xz\)</td>
+    </tr>
+    <tr>
+      <td>\(B_2\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(y,\ R_x\)</td>
+      <td>\(yz\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>IR Activity Rule:</strong> A vibrational normal mode is <strong>IR active</strong> if its irreducible representation transforms as one or more of the Cartesian coordinates \(x, y, z\) (corresponding to a non-zero change in dipole moment, \(\Delta\mu \neq 0\)).</li>
+  <li><strong>Raman Activity Rule:</strong> A vibrational normal mode is <strong>Raman active</strong> if its irreducible representation transforms as one or more of the quadratic functions \(x^2, y^2, z^2, xy, xz, yz\) (corresponding to a non-zero change in polarizability tensor components, \(\Delta\alpha \neq 0\)).</li>
+  <li><strong>Reduction Formula:</strong> The number of times \(n_i\) that the \(i\)-th irreducible representation appears in a reducible representation \(\Gamma\) is given by:
+    \[
+    n_i = \frac{1}{h} \sum_{R} \chi_{\text{tot}}(R)\,\chi_i(R)
+    \]
+    where \(h\) is the order of the point group.
+  </li>
+</ul>
+
+<h4>Worked Examples</h4>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 1</p>
+
+<p>
+Determine the symmetries of the normal modes of \(\mathrm{H_2O}\) (\(C_{2v}\) point group, \(h = 4\)) and identify how many modes are IR active and Raman active.
+</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Construct the total representation \(\Gamma_{\text{tot}}\) from the transformation matrix traces and unshifted atom counts, reduce \(\Gamma_{\text{tot}}\) into irreducible representations of \(C_{2v}\), subtract the translational and rotational modes to isolate \(\Gamma_{\text{vib}}\), and check the \(C_{2v}\) character table for IR and Raman activity.</p>
+
+<p><strong>1. Construct \(\Gamma_{\text{tot}}\):</strong></p>
+
+<ul>
+  <li>\(E\): \(\text{trace} = 3\), unshifted atoms \(= 3\) (\(\mathrm{O}\) and both \(\mathrm{H}\)) \(\implies \chi(E) = 3 \times 3 = 9\)</li>
+  <li>\(C_2(z)\): \(\text{trace} = -1\), unshifted atoms \(= 1\) (\(\mathrm{O}\) only) \(\implies \chi(C_2) = (-1) \times 1 = -1\)</li>
+  <li>\(\sigma_v(xz)\): \(\text{trace} = 1\), unshifted atoms \(= 1\) (\(\mathrm{O}\) only) \(\implies \chi(\sigma_v(xz)) = 1 \times 1 = 1\)</li>
+  <li>\(\sigma_v'(yz)\): \(\text{trace} = 1\), unshifted atoms \(= 3\) (all atoms lie in the \(yz\)-plane) \(\implies \chi(\sigma_v'(yz)) = 1 \times 3 = 3\)</li>
+</ul>
+
+\[
+\Gamma_{\text{tot}} = (9,\ -1,\ 1,\ 3)
+\]
+
+<p><strong>2. Reduce \(\Gamma_{\text{tot}}\) using \(h = 4\):</strong></p>
+
+\[
+n(A_1) = \frac{1}{4}\big[(9)(1) + (-1)(1) + (1)(1) + (3)(1)\big] = \frac{9 - 1 + 1 + 3}{4} = \frac{12}{4} = 3 \implies 3A_1
+\]
+
+\[
+n(A_2) = \frac{1}{4}\big[(9)(1) + (-1)(1) + (1)(-1) + (3)(-1)\big] = \frac{9 - 1 - 1 - 3}{4} = \frac{4}{4} = 1 \implies 1A_2
+\]
+
+\[
+n(B_1) = \frac{1}{4}\big[(9)(1) + (-1)(-1) + (1)(1) + (3)(-1)\big] = \frac{9 + 1 + 1 - 3}{4} = \frac{8}{4} = 2 \implies 2B_1
+\]
+
+\[
+n(B_2) = \frac{1}{4}\big[(9)(1) + (-1)(-1) + (1)(-1) + (3)(1)\big] = \frac{9 + 1 - 1 + 3}{4} = \frac{12}{4} = 3 \implies 3B_2
+\]
+
+\[
+\Gamma_{\text{tot}} = 3A_1 + A_2 + 2B_1 + 3B_2
+\]
+
+<p><strong>3. Subtract translational and rotational modes:</strong></p>
+
+<p>From the \(C_{2v}\) character table, translations along \((x, y, z)\) transform as \(\Gamma_{\text{trans}} = B_1 + B_2 + A_1\), and rotations \((R_x, R_y, R_z)\) transform as \(\Gamma_{\text{rot}} = B_2 + B_1 + A_2\):</p>
+
+\[
+\Gamma_{\text{vib}} = \Gamma_{\text{tot}} - \Gamma_{\text{trans}} - \Gamma_{\text{rot}}
+\]
+
+\[
+\Gamma_{\text{vib}} = (3A_1 + A_2 + 2B_1 + 3B_2) - (B_1 + B_2 + A_1) - (B_2 + B_1 + A_2) = 2A_1 + B_2
+\]
+
+<p>This gives \(2 + 1 = 3\) normal modes, agreeing with \(3N - 6 = 3(3) - 6 = 3\).</p>
+
+<p><strong>4. Spectroscopic activity:</strong></p>
+
+<ul>
+  <li><strong>IR active:</strong> \(2A_1 + B_2\) (<strong>3 modes</strong>; \(A_1\) transforms as \(z\), and \(B_2\) transforms as \(y\)).</li>
+  <li><strong>Raman active:</strong> \(2A_1 + B_2\) (<strong>3 modes</strong>; \(A_1\) transforms as \(x^2, y^2, z^2\), and \(B_2\) transforms as \(yz\)).</li>
+</ul>
+
+<p class="answer">
+<strong>Answer:</strong> \(\mathrm{H_2O}\) has \(3\) normal modes with symmetries \(2A_1 + B_2\); all \(3\) modes are both IR active and Raman active.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 2</p>
+
+<p>
+Determine the irreducible representations of the \(30\) normal modes of dichlorobenzene (\(\mathrm{C_6H_4Cl_2}\), \(C_{2v}\) point group, \(h = 4\)) and find the number of IR-active and Raman-active modes for (a) <em>meta</em>-dichlorobenzene (\(1,3\text{-}\mathrm{C_6H_4Cl_2}\)) and (b) <em>ortho</em>-dichlorobenzene (\(1,2\text{-}\mathrm{C_6H_4Cl_2}\)).
+</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<svg id="svg-c6h4cl2-isomers" viewBox="0 0 720 306" width="100%" role="img"
+     aria-label="Comparison of C2(z) principal axis and unshifted atoms in meta- and ortho-dichlorobenzene"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-c6h4cl2-isomers .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-c6h4cl2-isomers .sub  { font: 700 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-c6h4cl2-isomers .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-c6h4cl2-isomers .bond { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+    #svg-c6h4cl2-isomers .ring { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    #svg-c6h4cl2-isomers .div  { stroke: var(--rule); stroke-width: 1; }
+    #svg-c6h4cl2-isomers .c2ax { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#svg-c6h4cl2-isomers-ahead); }
+    #svg-c6h4cl2-isomers .yax  { stroke: var(--text); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; marker-end: url(#svg-c6h4cl2-isomers-head); }
+    #svg-c6h4cl2-isomers .node { fill: var(--bg); stroke: none; }
+    #svg-c6h4cl2-isomers .head { fill: var(--text); }
+    #svg-c6h4cl2-isomers .ahead{ fill: var(--accent); }
+    #svg-c6h4cl2-isomers .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                 font: 15px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-c6h4cl2-isomers .lbl.acc { color: var(--accent); font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="svg-c6h4cl2-isomers-head" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+    <marker id="svg-c6h4cl2-isomers-ahead" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path class="ahead" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Symmetry Axes and Unshifted Atoms in C₆H₄Cl₂ Isomers (C₂ᵥ)</text>
+  <line class="div" x1="360" y1="44" x2="360" y2="292"/>
+
+  <!-- Left Panel: meta-dichlorobenzene (1,3-C6H4Cl2) -->
+  <text class="sub" x="180" y="58">meta-Dichlorobenzene (1,3)</text>
+
+  <!-- Ring and substituents -->
+  <polygon class="bond" points="180,124 216,145 216,187 180,208 144,187 144,145"/>
+  <circle class="ring" cx="180" cy="166" r="22"/>
+  <line class="bond" x1="180" y1="124" x2="180" y2="94"/>
+  <line class="bond" x1="216" y1="145" x2="242" y2="130"/>
+  <line class="bond" x1="216" y1="187" x2="242" y2="202"/>
+  <line class="bond" x1="180" y1="208" x2="180" y2="238"/>
+  <line class="bond" x1="144" y1="187" x2="118" y2="202"/>
+  <line class="bond" x1="144" y1="145" x2="118" y2="130"/>
+
+  <!-- C2(z) and y axes -->
+  <line class="c2ax" x1="180" y1="262" x2="180" y2="72"/>
+  <foreignObject x="186" y="64" width="60" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(C_2(z)\)</div>
+  </foreignObject>
+  <line class="yax" x1="180" y1="166" x2="278" y2="166"/>
+  <foreignObject x="280" y="154" width="24" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(y\)</div>
+  </foreignObject>
+
+  <!-- Substituent labels -->
+  <circle class="node" cx="180" cy="92" r="10"/>
+  <foreignObject x="166" y="80" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <circle class="node" cx="180" cy="240" r="10"/>
+  <foreignObject x="166" y="228" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="238" y="114" width="32" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="90" y="114" width="32" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="240" y="194" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="92" y="194" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+
+  <text class="cap" x="180" y="284">4 atoms lie on C₂(z) and σᵥ(xz)</text>
+
+  <!-- Right Panel: ortho-dichlorobenzene (1,2-C6H4Cl2) -->
+  <text class="sub" x="540" y="58">ortho-Dichlorobenzene (1,2)</text>
+
+  <!-- Ring and substituents -->
+  <polygon class="bond" points="519,130 561,130 582,166 561,202 519,202 498,166"/>
+  <circle class="ring" cx="540" cy="166" r="22"/>
+  <line class="bond" x1="519" y1="130" x2="504" y2="104"/>
+  <line class="bond" x1="561" y1="130" x2="576" y2="104"/>
+  <line class="bond" x1="582" y1="166" x2="612" y2="166"/>
+  <line class="bond" x1="561" y1="202" x2="576" y2="228"/>
+  <line class="bond" x1="519" y1="202" x2="504" y2="228"/>
+  <line class="bond" x1="498" y1="166" x2="468" y2="166"/>
+
+  <!-- C2(z) and y axes -->
+  <line class="c2ax" x1="540" y1="262" x2="540" y2="72"/>
+  <foreignObject x="546" y="64" width="60" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(C_2(z)\)</div>
+  </foreignObject>
+  <line class="yax" x1="540" y1="166" x2="646" y2="166"/>
+  <foreignObject x="648" y="154" width="24" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(y\)</div>
+  </foreignObject>
+
+  <!-- Substituent labels -->
+  <foreignObject x="484" y="84" width="32" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="564" y="84" width="32" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <circle class="node" cx="614" cy="166" r="10"/>
+  <foreignObject x="600" y="154" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="566" y="226" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="486" y="226" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="444" y="154" width="28" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+
+  <text class="cap" x="540" y="284">0 atoms lie on C₂(z) and σᵥ(xz)</text>
+</svg>
+
+<p><strong>Idea:</strong> For \(N = 12\) atoms (\(6\,\mathrm{C} + 4\,\mathrm{H} + 2\,\mathrm{Cl}\)), there are \(3N - 6 = 30\) vibrational normal modes. Both isomers lie in the \(yz\)-plane and belong to \(C_{2v}\) (\(h = 4\)), but they differ in how many atoms lie on the \(C_2(z)\) axis and \(\sigma_v(xz)\) plane.</p>
+
+<p><strong>Part (a): <em>meta</em>-Dichlorobenzene (\(1,3\text{-}\mathrm{C_6H_4Cl_2}\))</strong></p>
+
+<p>Here \(C_2(z)\) and \(\sigma_v(xz)\) pass through \(4\) atoms (two para \(\mathrm{C}\) atoms and their attached \(\mathrm{H}\) atoms), while \(\sigma_v'(yz)\) is the molecular plane containing all \(12\) atoms:</p>
+
+<ul>
+  <li>\(E\): \(3 \times 12 = 36\)</li>
+  <li>\(C_2(z)\): \((-1) \times 4 = -4\)</li>
+  <li>\(\sigma_v(xz)\): \(1 \times 4 = 4\)</li>
+  <li>\(\sigma_v'(yz)\): \(1 \times 12 = 12\)</li>
+</ul>
+
+<p>Reducing \(\Gamma_{\text{tot}} = (36,\ -4,\ 4,\ 12)\) with \(h = 4\):</p>
+
+\[
+n(A_1) = \frac{1}{4}(36 - 4 + 4 + 12) = 12 \implies 12A_1
+\]
+
+\[
+n(A_2) = \frac{1}{4}(36 - 4 - 4 - 12) = 4 \implies 4A_2
+\]
+
+\[
+n(B_1) = \frac{1}{4}(36 + 4 + 4 - 12) = 8 \implies 8B_1
+\]
+
+\[
+n(B_2) = \frac{1}{4}(36 + 4 - 4 + 12) = 12 \implies 12B_2
+\]
+
+<p>Subtracting \(\Gamma_{\text{trans}} = B_1 + B_2 + A_1\) and \(\Gamma_{\text{rot}} = B_2 + B_1 + A_2\):</p>
+
+\[
+\Gamma_{\text{vib}} = (12A_1 + 4A_2 + 8B_1 + 12B_2) - (B_1 + B_2 + A_1) - (B_2 + B_1 + A_2) = 11A_1 + 3A_2 + 6B_1 + 10B_2
+\]
+
+<ul>
+  <li><strong>IR active:</strong> \(11A_1 + 6B_1 + 10B_2\) (<strong>27 modes</strong>; the \(3A_2\) modes are IR inactive).</li>
+  <li><strong>Raman active:</strong> \(11A_1 + 3A_2 + 6B_1 + 10B_2\) (<strong>30 modes</strong>; all four symmetry species have quadratic bases).</li>
+</ul>
+
+<p><strong>Part (b): <em>ortho</em>-Dichlorobenzene (\(1,2\text{-}\mathrm{C_6H_4Cl_2}\))</strong></p>
+
+<p>Here \(C_2(z)\) and \(\sigma_v(xz)\) bisect two \(\mathrm{C-C}\) bonds and pass through \(0\) atoms, while \(\sigma_v'(yz)\) contains all \(12\) atoms, giving \(\Gamma_{\text{tot}} = (36,\ 0,\ 0,\ 12)\):</p>
+
+\[
+\Gamma_{\text{tot}} = 12A_1 + 6A_2 + 6B_1 + 12B_2
+\]
+
+<p>Subtracting \(\Gamma_{\text{trans}}\) and \(\Gamma_{\text{rot}}\):</p>
+
+\[
+\Gamma_{\text{vib}} = 11A_1 + 5A_2 + 4B_1 + 10B_2
+\]
+
+<ul>
+  <li><strong>IR active:</strong> \(11A_1 + 4B_1 + 10B_2\) (<strong>25 modes</strong>; the \(5A_2\) modes are IR inactive).</li>
+  <li><strong>Raman active:</strong> \(11A_1 + 5A_2 + 4B_1 + 10B_2\) (<strong>30 modes</strong>).</li>
+</ul>
+
+<p class="answer">
+<strong>Answer:</strong> (a) <em>meta</em>-\(\mathrm{C_6H_4Cl_2}\) has \(\Gamma_{\text{vib}} = 11A_1 + 3A_2 + 6B_1 + 10B_2\) with \(27\) IR-active and \(30\) Raman-active modes. (b) <em>ortho</em>-\(\mathrm{C_6H_4Cl_2}\) has \(\Gamma_{\text{vib}} = 11A_1 + 5A_2 + 4B_1 + 10B_2\) with \(25\) IR-active and \(30\) Raman-active modes.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+<style>
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 0.96rem;
+  }
+  .spec-table th,
+  .spec-table td {
+    border: 1px solid var(--rule);
+    padding: 0.45rem 0.6rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .spec-table thead th,
+  .spec-table tbody th,
+  .spec-table tr:first-child th,
+  .spec-table tr:first-child td,
+  .spec-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+  .spec-table td.basis-col,
+  .spec-table th.basis-col {
+    text-align: left;
+    padding-left: 0.75rem;
+  }
+</style>
+
+<h3>Symmetry of Normal Modes</h3>
+
+<p>
+A non-linear molecule containing \(N\) atoms possesses \(3N\) total degrees of freedom: \(3\) translational degrees of freedom, \(3\) rotational degrees of freedom, and \(3N - 6\) vibrational normal modes. Each normal mode belongs to a specific irreducible representation of the molecular point group, which governs its spectroscopic activity:
+</p>
+
+<ul>
+  <li><strong>IR Activity:</strong> A vibrational mode is infrared-active if it causes a change in the molecular dipole moment, which requires the normal mode to transform as one of the Cartesian coordinates \(x\), \(y\), or \(z\).</li>
+  <li><strong>Raman Activity:</strong> A vibrational mode is Raman-active if it causes a change in the molecular polarizability tensor, which requires the normal mode to transform as one of the quadratic functions \(x^2\), \(y^2\), \(z^2\), \(xy\), \(xz\), or \(yz\).</li>
+</ul>
+
+<p>
+To determine the symmetries of all \(3N\) degrees of freedom, we construct the reducible representation \(\Gamma_{3N}\). For any symmetry operation \(R\), its character \(\chi_{3N}(R)\) is the product of the number of unshifted atoms \(N_{\text{unshifted}}(R)\) and the trace \(\chi_{\text{cart}}(R)\) of the \(3 \times 3\) Cartesian coordinate transformation matrix:
+</p>
+
+\[
+\chi_{3N}(R) = N_{\text{unshifted}}(R) \times \chi_{\text{cart}}(R)
+\]
+
+<svg id="svg-dichloroethylene-axes" viewBox="0 0 720 345" width="100%" role="img"
+     aria-label="Coordinate axes and symmetry elements of cis-dichloroethylene (C2v) and trans-dichloroethylene (C2h)"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-dichloroethylene-axes .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-dichloroethylene-axes .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-dichloroethylene-axes .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-dichloroethylene-axes .bond { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+    #svg-dichloroethylene-axes .axis { stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; marker-end: url(#svg-dichloroethylene-axes-arr-link); }
+    #svg-dichloroethylene-axes .c2   { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 3; fill: none; marker-end: url(#svg-dichloroethylene-axes-arr-acc); }
+    #svg-dichloroethylene-axes .div  { stroke: var(--rule); stroke-width: 1; }
+    #svg-dichloroethylene-axes .inv  { fill: var(--accent); }
+    #svg-dichloroethylene-axes .head-link { fill: var(--link); }
+    #svg-dichloroethylene-axes .head-acc  { fill: var(--accent); }
+    #svg-dichloroethylene-axes .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                       font: 16px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-dichloroethylene-axes .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-dichloroethylene-axes .lbl.lnk  { color: var(--link); }
+    #svg-dichloroethylene-axes .lbl.sm   { font-size: 14px; }
+  </style>
+  <defs>
+    <marker id="svg-dichloroethylene-axes-arr-link" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-link" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-dichloroethylene-axes-arr-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Coordinate Axes and Symmetry Elements of Dichloroethylene Isomers</text>
+  <line class="div" x1="360" y1="44" x2="360" y2="332"/>
+
+  <!-- Left Panel: cis-Dichloroethylene (C2v) -->
+  <text class="sub" x="180" y="56">cis-Dichloroethylene</text>
+  <foreignObject x="110" y="64" width="140" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(C_{2v},\ h = 4\)</div>
+  </foreignObject>
+
+  <!-- C=C double bond -->
+  <line class="bond" x1="162" y1="172" x2="198" y2="172"/>
+  <line class="bond" x1="162" y1="178" x2="198" y2="178"/>
+  <foreignObject x="136" y="162" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+  <foreignObject x="200" y="162" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+
+  <!-- C-H and C-Cl bonds -->
+  <line class="bond" x1="141" y1="164" x2="117" y2="132"/>
+  <line class="bond" x1="219" y1="164" x2="243" y2="132"/>
+  <line class="bond" x1="140" y1="184" x2="112" y2="212"/>
+  <line class="bond" x1="220" y1="184" x2="246" y2="212"/>
+
+  <foreignObject x="92" y="106" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="240" y="106" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="78" y="210" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="242" y="210" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+
+  <!-- Axes for C2v: z (C2) vertical, y along C=C, x out-of-plane -->
+  <line class="c2" x1="180" y1="175" x2="180" y2="106"/>
+  <foreignObject x="140" y="82" width="80" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(z\ (C_2)\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="226" y1="175" x2="282" y2="175"/>
+  <foreignObject x="284" y="162" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(y\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="180" y1="175" x2="164" y2="232"/>
+  <foreignObject x="148" y="234" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(x\)</div>
+  </foreignObject>
+
+  <foreignObject x="18" y="268" width="324" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\sigma_v(xz) \perp \mathrm{C=C},\ \ \sigma_v'(yz)\ \text{(molecular plane)}\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="316">All 6 atoms lie in the yz-plane</text>
+
+  <!-- Right Panel: trans-Dichloroethylene (C2h) -->
+  <text class="sub" x="540" y="56">trans-Dichloroethylene</text>
+  <foreignObject x="470" y="64" width="140" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(C_{2h},\ h = 4\)</div>
+  </foreignObject>
+
+  <!-- C=C double bond -->
+  <line class="bond" x1="522" y1="172" x2="558" y2="172"/>
+  <line class="bond" x1="522" y1="178" x2="558" y2="178"/>
+  <foreignObject x="496" y="162" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+  <foreignObject x="560" y="162" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+
+  <!-- C-Cl and C-H bonds -->
+  <line class="bond" x1="501" y1="164" x2="477" y2="132"/>
+  <line class="bond" x1="579" y1="164" x2="603" y2="132"/>
+  <line class="bond" x1="500" y1="184" x2="474" y2="212"/>
+  <line class="bond" x1="580" y1="184" x2="606" y2="212"/>
+
+  <foreignObject x="444" y="106" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="600" y="106" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="446" y="210" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="602" y="210" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+
+  <!-- Inversion center i -->
+  <circle class="inv" cx="540" cy="175" r="3.5"/>
+  <foreignObject x="543" y="150" width="18" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(i\)</div>
+  </foreignObject>
+
+  <!-- Axes for C2h: y in-plane vertical, x along C=C, z (C2) out-of-plane -->
+  <line class="axis" x1="540" y1="175" x2="540" y2="106"/>
+  <foreignObject x="528" y="82" width="24" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(y\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="586" y1="175" x2="642" y2="175"/>
+  <foreignObject x="644" y="162" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(x\)</div>
+  </foreignObject>
+
+  <line class="c2" x1="540" y1="175" x2="524" y2="232"/>
+  <foreignObject x="484" y="234" width="80" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(z\ (C_2)\)</div>
+  </foreignObject>
+
+  <foreignObject x="378" y="268" width="324" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(i\ \text{at}\ \mathrm{C=C}\ \text{midpoint},\ \ \sigma_h(xy)\ \text{(molecular plane)}\)</div>
+  </foreignObject>
+  <text class="cap" x="540" y="316">All 6 atoms lie in the xy-plane</text>
+</svg>
+
+<h4>Cartesian Transformation Matrices and Characters</h4>
+
+<p>
+For a single unshifted atom with displacement coordinates \((x, y, z)\), each symmetry operation transforms the basis vector into \((x', y', z')\) via a \(3 \times 3\) matrix whose trace gives \(\chi_{\text{cart}}(R)\):
+</p>
+
+\[
+E = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \implies \chi = 3,
+\qquad
+C_2(z) = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \implies \chi = -1
+\]
+
+\[
+\sigma_v(xz) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \implies \chi = 1,
+\qquad
+\sigma_v'(yz) = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \implies \chi = 1
+\]
+
+\[
+i = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix} \implies \chi = -3,
+\qquad
+\sigma_h(xy) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} \implies \chi = 1
+\]
+
+<h4>1. <em>cis</em>-Dichloroethylene (\(\mathrm{cis\text{-}C_2H_2Cl_2}\), Point Group \(C_{2v}\))</h4>
+
+<ul>
+  <li><strong>Symmetry elements and order:</strong> \(E,\ C_2(z),\ \sigma_v(xz),\ \sigma_v'(yz)\); order \(h = 4\).</li>
+  <li><strong>Number of normal modes:</strong> \(N = 6 \implies 3N - 6 = 3(6) - 6 = 12\) normal modes.</li>
+</ul>
+
+<table class="spec-table">
+  <thead>
+    <tr>
+      <th>\(C_{2v}\)</th>
+      <th>\(E\)</th>
+      <th>\(C_2(z)\)</th>
+      <th>\(\sigma_v(xz)\)</th>
+      <th>\(\sigma_v'(yz)\)</th>
+      <th class="basis-col">Linear, Rotations</th>
+      <th class="basis-col">Quadratic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>\(A_1\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(z\)</td>
+      <td class="basis-col">\(x^2, y^2, z^2\)</td>
+    </tr>
+    <tr>
+      <th>\(A_2\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(R_z\)</td>
+      <td class="basis-col">\(xy\)</td>
+    </tr>
+    <tr>
+      <th>\(B_1\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(x, R_y\)</td>
+      <td class="basis-col">\(xz\)</td>
+    </tr>
+    <tr>
+      <th>\(B_2\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(y, R_x\)</td>
+      <td class="basis-col">\(yz\)</td>
+    </tr>
+    <tr>
+      <th>\(N_{\text{unshifted}}\)</th>
+      <td>\(6\)</td>
+      <td>\(0\)</td>
+      <td>\(0\)</td>
+      <td>\(6\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(\chi_{\text{cart}}\)</th>
+      <td>\(3\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(\Gamma_{3N}\)</th>
+      <td>\(18\)</td>
+      <td>\(0\)</td>
+      <td>\(0\)</td>
+      <td>\(6\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+Using the standard reduction formula \(n_i = \frac{1}{h} \sum_R \chi_{3N}(R)\,\chi_i(R)\) with \(h = 4\):
+</p>
+
+\[
+\begin{aligned}
+n(A_1) &= \frac{1}{4}\bigl(18(1) + 0(1) + 0(1) + 6(1)\bigr) = \frac{1}{4}(18 + 0 + 0 + 6) = 6 \implies 6A_1 \\
+n(A_2) &= \frac{1}{4}\bigl(18(1) + 0(1) + 0(-1) + 6(-1)\bigr) = \frac{1}{4}(18 + 0 - 0 - 6) = 3 \implies 3A_2 \\
+n(B_1) &= \frac{1}{4}\bigl(18(1) + 0(-1) + 0(1) + 6(-1)\bigr) = \frac{1}{4}(18 - 0 + 0 - 6) = 3 \implies 3B_1 \\
+n(B_2) &= \frac{1}{4}\bigl(18(1) + 0(-1) + 0(-1) + 6(1)\bigr) = \frac{1}{4}(18 - 0 - 0 + 6) = 6 \implies 6B_2
+\end{aligned}
+\]
+
+<p>
+Thus, the total representation is \(\Gamma_{3N} = 6A_1 + 3A_2 + 3B_1 + 6B_2\). Subtracting the translational modes \(\Gamma_{\text{trans}} = A_1(z) + B_1(x) + B_2(y)\) and rotational modes \(\Gamma_{\text{rot}} = A_2(R_z) + B_1(R_y) + B_2(R_x)\):
+</p>
+
+\[
+\begin{aligned}
+\Gamma_{\text{vib}} &= (6A_1 + 3A_2 + 3B_1 + 6B_2) - (B_1 + B_2 + A_1) - (B_2 + B_1 + A_2) \\
+&= 5A_1 + 2A_2 + B_1 + 4B_2 \quad (12\ \text{normal modes})
+\end{aligned}
+\]
+
+<ul>
+  <li><strong>IR-active modes</strong> (transform as \(x, y, z\)): \(5A_1 + B_1 + 4B_2\) (<strong>10 modes</strong>; \(A_2\) is IR-inactive).</li>
+  <li><strong>Raman-active modes</strong> (transform as quadratic terms): \(5A_1 + 2A_2 + B_1 + 4B_2\) (<strong>12 modes</strong>; all 12 normal modes are Raman-active).</li>
+</ul>
+
+<h4>2. <em>trans</em>-Dichloroethylene (\(\mathrm{trans\text{-}C_2H_2Cl_2}\), Point Group \(C_{2h}\))</h4>
+
+<ul>
+  <li><strong>Symmetry elements and order:</strong> \(E,\ C_2(z),\ i,\ \sigma_h(xy)\); order \(h = 4\).</li>
+  <li><strong>Number of normal modes:</strong> \(N = 6 \implies 3N - 6 = 12\) normal modes.</li>
+</ul>
+
+<table class="spec-table">
+  <thead>
+    <tr>
+      <th>\(C_{2h}\)</th>
+      <th>\(E\)</th>
+      <th>\(C_2(z)\)</th>
+      <th>\(i\)</th>
+      <th>\(\sigma_h(xy)\)</th>
+      <th class="basis-col">Linear, Rotations</th>
+      <th class="basis-col">Quadratic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>\(A_g\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(R_z\)</td>
+      <td class="basis-col">\(x^2, y^2, z^2, xy\)</td>
+    </tr>
+    <tr>
+      <th>\(B_g\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(R_x, R_y\)</td>
+      <td class="basis-col">\(xz, yz\)</td>
+    </tr>
+    <tr>
+      <th>\(A_u\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(z\)</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(B_u\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(x, y\)</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(N_{\text{unshifted}}\)</th>
+      <td>\(6\)</td>
+      <td>\(0\)</td>
+      <td>\(0\)</td>
+      <td>\(6\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(\chi_{\text{cart}}\)</th>
+      <td>\(3\)</td>
+      <td>\(-1\)</td>
+      <td>\(-3\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(\Gamma_{3N}\)</th>
+      <td>\(18\)</td>
+      <td>\(0\)</td>
+      <td>\(0\)</td>
+      <td>\(6\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+Reducing \(\Gamma_{3N} = (18, 0, 0, 6)\) with \(h = 4\):
+</p>
+
+\[
+\begin{aligned}
+n(A_g) &= \frac{1}{4}\bigl(18(1) + 0(1) + 0(1) + 6(1)\bigr) = \frac{1}{4}(18 + 0 + 0 + 6) = 6 \implies 6A_g \\
+n(B_g) &= \frac{1}{4}\bigl(18(1) + 0(-1) + 0(1) + 6(-1)\bigr) = \frac{1}{4}(18 - 0 + 0 - 6) = 3 \implies 3B_g \\
+n(A_u) &= \frac{1}{4}\bigl(18(1) + 0(1) + 0(-1) + 6(-1)\bigr) = \frac{1}{4}(18 + 0 - 0 - 6) = 3 \implies 3A_u \\
+n(B_u) &= \frac{1}{4}\bigl(18(1) + 0(-1) + 0(-1) + 6(1)\bigr) = \frac{1}{4}(18 - 0 - 0 + 6) = 6 \implies 6B_u
+\end{aligned}
+\]
+
+<p>
+Subtracting \(\Gamma_{\text{trans}} = A_u(z) + 2B_u(x, y)\) and \(\Gamma_{\text{rot}} = A_g(R_z) + 2B_g(R_x, R_y)\) from \(\Gamma_{3N} = 6A_g + 3B_g + 3A_u + 6B_u\):
+</p>
+
+\[
+\begin{aligned}
+\Gamma_{\text{vib}} &= (6A_g + 3B_g + 3A_u + 6B_u) - (A_u + 2B_u) - (A_g + 2B_g) \\
+&= 5A_g + B_g + 2A_u + 4B_u \quad (12\ \text{normal modes})
+\end{aligned}
+\]
+
+<ul>
+  <li><strong>IR-active modes</strong> (transform as \(x, y, z\)): \(2A_u + 4B_u\) (<strong>6 modes</strong>).</li>
+  <li><strong>Raman-active modes</strong> (transform as quadratic terms): \(5A_g + B_g\) (<strong>6 modes</strong>).</li>
+  <li><strong>Rule of Mutual Exclusion:</strong> Because <em>trans</em>-dichloroethylene is centrosymmetric (possesses a centre of inversion \(i\)), any vibrational mode that is IR-active (<em>ungerade</em>, \(u\)) is Raman-inactive, and any mode that is Raman-active (<em>gerade</em>, \(g\)) is IR-inactive.</li>
+</ul>
+
+<h4>Comparison of the Symmetric \(\mathrm{C-H}\) Stretching Mode</h4>
+
+<p>
+Examining how the in-phase symmetric \(\mathrm{C-H}\) stretching vibration transforms under the point-group operations illustrates why the two isomers exhibit different IR activity:
+</p>
+
+<svg id="svg-ch-stretch-modes" viewBox="0 0 720 325" width="100%" role="img"
+     aria-label="Comparison of symmetric C-H stretching modes in cis-dichloroethylene (A1) and trans-dichloroethylene (Ag)"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ch-stretch-modes .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ch-stretch-modes .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ch-stretch-modes .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+    #svg-ch-stretch-modes .bond { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+    #svg-ch-stretch-modes .div  { stroke: var(--rule); stroke-width: 1; }
+    #svg-ch-stretch-modes .vib-cis { stroke: var(--link); stroke-width: 2; fill: none;
+                                     marker-start: url(#svg-ch-stretch-modes-start-lnk);
+                                     marker-end: url(#svg-ch-stretch-modes-end-lnk); }
+    #svg-ch-stretch-modes .vib-tr  { stroke: var(--accent); stroke-width: 2; fill: none;
+                                     marker-start: url(#svg-ch-stretch-modes-start-acc);
+                                     marker-end: url(#svg-ch-stretch-modes-end-acc); }
+    #svg-ch-stretch-modes .head-lnk { fill: var(--link); }
+    #svg-ch-stretch-modes .head-acc { fill: var(--accent); }
+    #svg-ch-stretch-modes .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                  font: 16px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ch-stretch-modes .lbl.lnk { color: var(--link); font-weight: 700; }
+    #svg-ch-stretch-modes .lbl.acc { color: var(--accent); font-weight: 700; }
+    #svg-ch-stretch-modes .lbl.sm  { font-size: 15px; }
+  </style>
+  <defs>
+    <marker id="svg-ch-stretch-modes-end-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ch-stretch-modes-start-lnk" viewBox="0 0 10 10" refX="1" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+    <marker id="svg-ch-stretch-modes-end-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="svg-ch-stretch-modes-start-acc" viewBox="0 0 10 10" refX="1" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-acc" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Symmetric C–H Stretching Normal Modes</text>
+  <line class="div" x1="360" y1="44" x2="360" y2="312"/>
+
+  <!-- Left Panel: cis-Dichloroethylene (A1) -->
+  <text class="sub" x="180" y="56">cis-Dichloroethylene</text>
+
+  <line class="bond" x1="162" y1="131" x2="198" y2="131"/>
+  <line class="bond" x1="162" y1="137" x2="198" y2="137"/>
+  <foreignObject x="136" y="121" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+  <foreignObject x="200" y="121" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+
+  <!-- Top Cl atoms -->
+  <line class="bond" x1="141" y1="123" x2="117" y2="95"/>
+  <line class="bond" x1="219" y1="123" x2="243" y2="95"/>
+  <foreignObject x="86" y="72" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="236" y="72" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+
+  <!-- Bottom H atoms -->
+  <line class="bond" x1="141" y1="145" x2="117" y2="173"/>
+  <line class="bond" x1="219" y1="145" x2="243" y2="173"/>
+  <foreignObject x="92" y="172" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="240" y="172" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+
+  <!-- Vibrational displacement arrows -->
+  <line class="vib-cis" x1="126" y1="141" x2="106" y2="164"/>
+  <line class="vib-cis" x1="234" y1="141" x2="254" y2="164"/>
+
+  <foreignObject x="20" y="204" width="320" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk">\(\text{Symmetry: } A_1\quad (+1, +1, +1, +1)\)</div>
+  </foreignObject>
+  <foreignObject x="20" y="232" width="320" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\text{IR active}\ (z) \quad\text{and}\quad \text{Raman active}\ (x^2, y^2, z^2)\)</div>
+  </foreignObject>
+  <text class="cap" x="180" y="292">In-phase stretch produces a net dipole change along z</text>
+
+  <!-- Right Panel: trans-Dichloroethylene (Ag) -->
+  <text class="sub" x="540" y="56">trans-Dichloroethylene</text>
+
+  <line class="bond" x1="522" y1="131" x2="558" y2="131"/>
+  <line class="bond" x1="522" y1="137" x2="558" y2="137"/>
+  <foreignObject x="496" y="121" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+  <foreignObject x="560" y="121" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+
+  <!-- Top-left H and Top-right Cl -->
+  <line class="bond" x1="501" y1="123" x2="477" y2="95"/>
+  <line class="bond" x1="579" y1="123" x2="603" y2="95"/>
+  <foreignObject x="452" y="72" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="596" y="72" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+
+  <!-- Bottom-left Cl and Bottom-right H -->
+  <line class="bond" x1="501" y1="145" x2="477" y2="173"/>
+  <line class="bond" x1="579" y1="145" x2="603" y2="173"/>
+  <foreignObject x="446" y="172" width="38" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+  <foreignObject x="600" y="172" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+
+  <!-- Vibrational displacement arrows -->
+  <line class="vib-tr" x1="514" y1="118" x2="494" y2="94"/>
+  <line class="vib-tr" x1="566" y1="150" x2="586" y2="174"/>
+
+  <foreignObject x="380" y="204" width="320" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc">\(\text{Symmetry: } A_g\quad (+1, +1, +1, +1)\)</div>
+  </foreignObject>
+  <foreignObject x="380" y="232" width="320" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\text{IR inactive} \quad\text{and}\quad \text{Raman active}\ (x^2, y^2, z^2)\)</div>
+  </foreignObject>
+  <text class="cap" x="540" y="292">Inversion center is preserved so net dipole change is zero</text>
+</svg>
+
+<h4>3. Ethylene (\(\mathrm{C_2H_4}\), Point Group \(D_{2h}\))</h4>
+
+<ul>
+  <li><strong>Symmetry elements and order:</strong> \(E,\ C_2(z),\ C_2(y),\ C_2(x),\ i,\ \sigma(xy),\ \sigma(xz),\ \sigma(yz)\); order \(h = 8\).</li>
+  <li><strong>Number of normal modes:</strong> \(N = 6 \implies 3N - 6 = 12\) normal modes.</li>
+</ul>
+
+<svg id="svg-ethylene-d2h" viewBox="0 0 720 265" width="100%" role="img"
+     aria-label="Coordinate axes and symmetry elements of ethylene in point group D2h"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-ethylene-d2h .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+    #svg-ethylene-d2h .bond { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+    #svg-ethylene-d2h .axis { stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; marker-end: url(#svg-ethylene-d2h-arr-lnk); }
+    #svg-ethylene-d2h .div  { stroke: var(--rule); stroke-width: 1; }
+    #svg-ethylene-d2h .inv  { fill: var(--accent); }
+    #svg-ethylene-d2h .head-lnk { fill: var(--link); }
+    #svg-ethylene-d2h .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                              font: 16px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-ethylene-d2h .lbl.left { justify-content: flex-start; }
+    #svg-ethylene-d2h .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-ethylene-d2h .lbl.lnk  { color: var(--link); }
+    #svg-ethylene-d2h .lbl.sm   { font-size: 15px; }
+  </style>
+  <defs>
+    <marker id="svg-ethylene-d2h-arr-lnk" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-lnk" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <text class="ttl" x="360" y="26">Ethylene Coordinate System and Symmetry Elements</text>
+  <line class="div" x1="435" y1="46" x2="435" y2="248"/>
+
+  <!-- Left: Ethylene structure in xy-plane -->
+  <line class="bond" x1="196" y1="142" x2="244" y2="142"/>
+  <line class="bond" x1="196" y1="148" x2="244" y2="148"/>
+  <foreignObject x="170" y="132" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+  <foreignObject x="246" y="132" width="24" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+  </foreignObject>
+
+  <!-- Four C-H bonds -->
+  <line class="bond" x1="173" y1="134" x2="147" y2="104"/>
+  <line class="bond" x1="173" y1="156" x2="147" y2="186"/>
+  <line class="bond" x1="267" y1="134" x2="293" y2="104"/>
+  <line class="bond" x1="267" y1="156" x2="293" y2="186"/>
+
+  <foreignObject x="122" y="82" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="122" y="184" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="290" y="82" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+  <foreignObject x="290" y="184" width="28" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+  </foreignObject>
+
+  <!-- Inversion center i -->
+  <circle class="inv" cx="220" cy="145" r="3.5"/>
+  <foreignObject x="224" y="121" width="18" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc sm">\(i\)</div>
+  </foreignObject>
+
+  <!-- Axes: x along C=C, y in-plane vertical, z out-of-plane -->
+  <line class="axis" x1="272" y1="145" x2="344" y2="145"/>
+  <foreignObject x="346" y="132" width="76" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left lnk sm">\(x,\ C_2(x)\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="220" y1="145" x2="220" y2="74"/>
+  <foreignObject x="182" y="48" width="76" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(y,\ C_2(y)\)</div>
+  </foreignObject>
+
+  <line class="axis" x1="220" y1="145" x2="198" y2="206"/>
+  <foreignObject x="156" y="208" width="76" height="24" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk sm">\(z,\ C_2(z)\)</div>
+  </foreignObject>
+
+  <!-- Right: Unshifted atoms summary -->
+  <foreignObject x="452" y="56" width="256" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left acc">\(\text{Point group: } D_{2h}\quad (h = 8)\)</div>
+  </foreignObject>
+  <foreignObject x="452" y="96" width="256" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(\sigma(xy)\ \text{(molecular plane): } 6\ \text{atoms}\)</div>
+  </foreignObject>
+  <foreignObject x="452" y="134" width="256" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(C_2(x),\ \sigma(xz)\ \text{(along }\mathrm{C=C}\text{): } 2\ \mathrm{C}\ \text{atoms}\)</div>
+  </foreignObject>
+  <foreignObject x="452" y="172" width="256" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(C_2(z),\ C_2(y),\ i,\ \sigma(yz)\text{: } 0\ \text{atoms}\)</div>
+  </foreignObject>
+  <foreignObject x="452" y="210" width="256" height="26" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(N = 6 \implies 3N - 6 = 12\ \text{modes}\)</div>
+  </foreignObject>
+</svg>
+
+<table class="spec-table">
+  <thead>
+    <tr>
+      <th>\(D_{2h}\)</th>
+      <th>\(E\)</th>
+      <th>\(C_2(z)\)</th>
+      <th>\(C_2(y)\)</th>
+      <th>\(C_2(x)\)</th>
+      <th>\(i\)</th>
+      <th>\(\sigma(xy)\)</th>
+      <th>\(\sigma(xz)\)</th>
+      <th>\(\sigma(yz)\)</th>
+      <th class="basis-col">Linear, Rotations</th>
+      <th class="basis-col">Quadratic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>\(A_g\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">\(x^2, y^2, z^2\)</td>
+    </tr>
+    <tr>
+      <th>\(B_{1g}\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(R_z\)</td>
+      <td class="basis-col">\(xy\)</td>
+    </tr>
+    <tr>
+      <th>\(B_{2g}\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(R_y\)</td>
+      <td class="basis-col">\(xz\)</td>
+    </tr>
+    <tr>
+      <th>\(B_{3g}\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(R_x\)</td>
+      <td class="basis-col">\(yz\)</td>
+    </tr>
+    <tr>
+      <th>\(A_u\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(B_{1u}\)</th>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(z\)</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(B_{2u}\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">\(y\)</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(B_{3u}\)</th>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(-1\)</td>
+      <td class="basis-col">\(x\)</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(N_{\text{unshifted}}\)</th>
+      <td>\(6\)</td>
+      <td>\(0\)</td>
+      <td>\(0\)</td>
+      <td>\(2\)</td>
+      <td>\(0\)</td>
+      <td>\(6\)</td>
+      <td>\(2\)</td>
+      <td>\(0\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(\chi_{\text{cart}}\)</th>
+      <td>\(3\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(-3\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td>\(1\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+    <tr>
+      <th>\(\Gamma_{3N}\)</th>
+      <td>\(18\)</td>
+      <td>\(0\)</td>
+      <td>\(0\)</td>
+      <td>\(-2\)</td>
+      <td>\(0\)</td>
+      <td>\(6\)</td>
+      <td>\(2\)</td>
+      <td>\(0\)</td>
+      <td class="basis-col">—</td>
+      <td class="basis-col">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+Reducing \(\Gamma_{3N} = (18, 0, 0, -2, 0, 6, 2, 0)\) with \(h = 8\) gives:
+</p>
+
+\[
+\Gamma_{3N} = 3A_g + 3B_{1g} + 2B_{2g} + B_{3g} + A_u + 2B_{1u} + 3B_{2u} + 3B_{3u}
+\]
+
+<p>
+Subtracting \(\Gamma_{\text{trans}} = B_{1u}(z) + B_{2u}(y) + B_{3u}(x)\) and \(\Gamma_{\text{rot}} = B_{1g}(R_z) + B_{2g}(R_y) + B_{3g}(R_x)\):
+</p>
+
+\[
+\Gamma_{\text{vib}} = 3A_g + 2B_{1g} + B_{2g} + A_u + B_{1u} + 2B_{2u} + 2B_{3u} \quad (12\ \text{normal modes})
+\]
+
+<ul>
+  <li><strong>Raman-active modes</strong> (<em>gerade</em> modes with quadratic basis functions): \(3A_g + 2B_{1g} + B_{2g}\) (<strong>6 modes</strong>).</li>
+  <li><strong>IR-active modes</strong> (<em>ungerade</em> modes transforming as \(x, y, z\)): \(B_{1u} + 2B_{2u} + 2B_{3u}\) (<strong>5 modes</strong>; the remaining <em>ungerade</em> \(A_u\) torsional mode has no linear or quadratic basis function and is inactive in both IR and Raman).</li>
+</ul>
+
+<h3>Interpretation of IR and Raman Spectroscopy</h3>
+
+<h4>Advantages of Raman Spectroscopy over IR Spectroscopy</h4>
+
+<ol>
+  <li><strong>Detection of the low-frequency region:</strong> Low-wavenumber vibrational modes (below \(400\ \text{cm}^{-1}\), such as metal–ligand and lattice vibrations) can be detected easily in Raman spectroscopy because they are measured as small frequency shifts from an intense visible or near-IR laser line rather than by direct far-IR absorption.</li>
+  <li><strong>Measurement of aqueous solutions:</strong> Aqueous solutions can be studied easily in Raman spectroscopy because water is a very weak Raman scatterer, whereas water absorbs strongly over broad regions of the infrared spectrum and obscures solute bands.</li>
+  <li><strong>No requirement for optically IR-transparent materials:</strong> IR spectroscopy measures transmittance and therefore requires sample holders and windows made of IR-transparent materials (such as \(\mathrm{NaCl}\) or \(\mathrm{KBr}\)). Raman spectroscopy measures scattered light and does not require IR-transparent materials, allowing standard glass or quartz containers to be used.</li>
+</ol>
+
+<h4>Fundamental Mid-Infrared Frequency Range</h4>
+
+<p>
+The standard fundamental vibrational frequency range examined in mid-IR spectroscopy is:
+</p>
+
+\[
+4000\text{--}400\ \text{cm}^{-1}
+\]
+
+        <hr>
+    </div>
+</body>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title><sup>13</sup>C NMR, Decoupling and Spin Relaxation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="9.html" rel="prev">\(\leftarrow\) Nuclear Magnetic Resonance</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="11.html" rel="next">Mass Spectrometry \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2><sup>13</sup>C NMR, Decoupling and Spin Relaxation</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+<style>
+  .nmr-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 0.96rem;
+  }
+  .nmr-table th,
+  .nmr-table td {
+    border: 1px solid var(--rule);
+    padding: 0.45rem 0.65rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .nmr-table thead th,
+  .nmr-table tbody th,
+  .nmr-table tr:first-child th,
+  .nmr-table tr:first-child td,
+  .nmr-table td:first-child {
+    background: var(--code-bg);
+    font-weight: 700;
+  }
+</style>
+
+<h3>\(^{13}\mathrm{C}\)-NMR Spectroscopy and Proton Decoupling</h3>
+
+<p>
+While \(^1\mathrm{H}\)-NMR probes the chemical environments of hydrogen nuclei, <strong>\(^{13}\mathrm{C}\)-NMR spectroscopy</strong> directly maps the carbon skeleton of organic molecules using the NMR-active \(^{13}\mathrm{C}\) isotope (\(I = \frac{1}{2}\), natural abundance \(\approx 1.1\%\)). Both techniques follow the same fundamental Larmor resonance and chemical shift equations:
+</p>
+
+\[
+\nu = \frac{\gamma_N B_0}{2\pi}, \qquad \delta\ (\text{ppm}) = \frac{\nu - \nu_0}{\nu_0} \times 10^6
+\]
+
+<p>
+Because different nuclear isotopes have distinct magnetogyric ratios (\(\gamma_N\)) and electronic shielding spans, \(^1\mathrm{H}\)-NMR and \(^{13}\mathrm{C}\)-NMR differ in three key respects:
+</p>
+
+<ul>
+  <li><strong>Chemical Shift Ranges:</strong> \(^1\mathrm{H}\)-NMR resonances typically span <strong>\(0\text{--}15\ \text{ppm}\)</strong>, whereas \(^{13}\mathrm{C}\)-NMR resonances span a much wider range of <strong>\(0\text{--}250\ \text{ppm}\)</strong> relative to \(\mathrm{TMS}\) (\(\delta = 0\ \text{ppm}\)), providing high spectral dispersion with minimal signal overlap.</li>
+  <li><strong>Number of Signals (Example: Ethanol, \(\mathrm{CH_3-CH_2-OH}\)):</strong> Ethanol has \(3\) chemically inequivalent sets of protons (\(\mathrm{CH_3}\), \(\mathrm{CH_2}\), and \(\mathrm{OH}\)), giving <strong>\(3\) signals</strong> in \(^1\mathrm{H}\)-NMR, but only \(2\) chemically inequivalent carbon atoms (\(\mathrm{CH_3}\) and \(\mathrm{CH_2}\)), giving <strong>\(2\) signals</strong> in \(^{13}\mathrm{C}\)-NMR.</li>
+  <li><strong>Signal Intensities:</strong> Unlike \(^1\mathrm{H}\)-NMR, peak intensities in routine \(^{13}\mathrm{C}\)-NMR <strong>do not</strong> correspond directly to the number of carbon atoms of each type present, because different carbons exhibit widely varying spin-lattice relaxation times (\(T_1\)) and Nuclear Overhauser Enhancements (NOE).</li>
+</ul>
+
+<h4>Experimental Acquisition and Proton-Decoupled \(^{13}\mathrm{C}\)-NMR</h4>
+
+<ol>
+  <li><strong>FT-NMR Pulse Acquisition:</strong> With the static external field \(B_0\) aligned along the \(z\)-axis, a \(90^\circ\) radiofrequency (RF) pulse applied along the \(y\)-axis tips the net nuclear magnetization into the transverse \(xy\)-plane. Once the RF pulse is switched off, the detector coil along the \(x\)-axis records the decaying precession signal as a <strong>Free Induction Decay (FID)</strong>, which is converted by a <strong>Fourier Transform (FT)</strong> into a frequency-domain NMR spectrum.</li>
+  <li><strong>Broadband Proton Decoupling:</strong> If \(^{13}\mathrm{C}\) nuclei remain coupled to attached protons, \(^{13}\mathrm{C}\text{–}^1\mathrm{H}\) spin–spin splitting splits each carbon resonance into complex multiplets and reduces sensitivity. To prevent this, a continuous characteristic RF irradiation is applied across the \(^1\mathrm{H}\) resonance frequency range, rapidly flipping proton spins by \(180^\circ\) (spin saturation) so they average out and do not interfere with \(^{13}\mathrm{C}\) transitions. Each chemically inequivalent carbon therefore appears as a single sharp line (singlet).</li>
+</ol>
+
+<h3>Aromatic Protons and Substituent Effects on \(^1\mathrm{H}\)-NMR Chemical Shifts</h3>
+
+<p>
+In unsubstituted <strong>benzene (\(\mathrm{C_6H_6}\))</strong>, all \(6\) aromatic protons are chemically equivalent by symmetry and resonate as a single sharp peak at <strong>\(\delta \approx 7.27\ \text{ppm}\)</strong> (in \(\mathrm{CDCl_3}\)), which serves as the dashed vertical reference line across the spectra below.
+</p>
+
+<p>
+Replacing one hydrogen atom of benzene with a substituent group (\(\mathrm{C_6H_5X}\)) breaks the six-fold symmetry and produces <strong>\(5\) chemically inequivalent aromatic protons</strong> divided into three distinct sets:
+</p>
+
+<ul>
+  <li><strong>\(2\) <em>ortho</em> protons (\(\mathrm{H}_o\)):</strong> Adjacent to the substituent; each has \(1\) neighboring <em>meta</em> proton (\(n = 1\)), giving a first-order <strong>doublet</strong> (\(2\mathrm{H}\)).</li>
+  <li><strong>\(2\) <em>meta</em> protons (\(\mathrm{H}_m\)):</strong> Two carbons away from the substituent; each has \(2\) neighboring protons (<em>ortho</em> and <em>para</em>, \(n = 2\)), giving a first-order <strong>triplet</strong> (\(2\mathrm{H}\)).</li>
+  <li><strong>\(1\) <em>para</em> proton (\(\mathrm{H}_p\)):</strong> Opposite the substituent; has \(2\) neighboring <em>meta</em> protons (\(n = 2\)), giving a first-order <strong>triplet</strong> (\(1\mathrm{H}\)).</li>
+</ul>
+
+<h4>Electronic Effects of Electron-Donating vs. Electron-Withdrawing Substituents</h4>
+
+<ul>
+  <li><strong>Electron-Donating Groups (EDGs, e.g., \(-\mathrm{NH_2}\), \(-\mathrm{OMe}\)):</strong> Resonance donation of lone-pair electron density from the heteroatom into the \(\pi\)-system places partial negative charge at the <strong><em>ortho</em> and <em>para</em></strong> positions (as shown by the resonance contributors of aniline). Increased electron density raises the diamagnetic shielding constant \(\sigma\), lowers the effective local magnetic field \(B = (1 - \sigma)B_0\), makes the Zeeman <strong>energy gap \(\Delta E\) smaller</strong>, and shifts the aromatic resonances <strong>upfield (to lower \(\delta\), right of \(7.27\ \text{ppm}\))</strong>—most strongly for the <em>ortho</em> and <em>para</em> protons.</li>
+  <li><strong>Weakly Inductive / Resonance-Balanced Substituents (e.g., \(-\mathrm{Cl}\)):</strong> In chlorobenzene, the inductive electron withdrawal of chlorine nearly cancels its weak \(\pi\)-resonance donation, keeping all \(5\) aromatic protons clustered tightly around \(\delta \approx 7.20\text{--}7.33\ \text{ppm}\) across the \(7.27\ \text{ppm}\) benzene reference line.</li>
+  <li><strong>Electron-Withdrawing Groups (EWGs, e.g., \(-\mathrm{NO_2}\)):</strong> Strong inductive and resonance withdrawal removes electron density from the aromatic ring—especially at the <strong><em>ortho</em> and <em>para</em></strong> positions. Reduced shielding (\(\sigma\)) increases the local magnetic field \(B\) and Zeeman energy gap \(\Delta E\), shifting all aromatic signals <strong>downfield (to higher \(\delta\), left of \(7.27\ \text{ppm}\))</strong> in the order \(\delta_{\text{ortho}} &gt; \delta_{\text{para}} &gt; \delta_{\text{meta}}\).</li>
+</ul>
+
+<table class="nmr-table">
+  <thead>
+    <tr>
+      <th>Compound</th>
+      <th>Formula &amp; Substituent</th>
+      <th>Electronic Character</th>
+      <th>Aromatic Shift vs. Benzene (\(7.27\ \text{ppm}\))</th>
+      <th>Observed Multiplets &amp; Integrals</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Aniline</td>
+      <td>\(\mathrm{C_6H_7N}\) (\(-\mathrm{NH_2}\))</td>
+      <td>Strong EDG</td>
+      <td>Strongly upfield (\(6.60\text{--}7.17\ \text{ppm}\))</td>
+      <td><em>meta</em> (\(2.00\)) at \(7.13\ \text{ppm}\); <em>para</em> + <em>ortho</em> (\(3.13\)) at \(6.72,\ 6.63\ \text{ppm}\)</td>
+    </tr>
+    <tr>
+      <td>Anisole</td>
+      <td>\(\mathrm{C_7H_8O}\) (\(-\mathrm{OMe}\))</td>
+      <td>Moderate EDG</td>
+      <td>Upfield (\(6.83\text{--}7.26\ \text{ppm}\))</td>
+      <td><em>meta</em> (\(2.00\)) at \(7.23\ \text{ppm}\); <em>para</em> + <em>ortho</em> (\(3.00\)) at \(6.91,\ 6.87\ \text{ppm}\)</td>
+    </tr>
+    <tr>
+      <td>Chlorobenzene</td>
+      <td>\(\mathrm{C_6H_5Cl}\) (\(-\mathrm{Cl}\))</td>
+      <td>Weak EWG / EDG balanced</td>
+      <td>Straddles \(7.27\ \text{ppm}\) (\(7.18\text{--}7.33\ \text{ppm}\))</td>
+      <td>Tightly overlapped \(5\mathrm{H}\) second-order multiplet</td>
+    </tr>
+    <tr>
+      <td>Nitrobenzene</td>
+      <td>\(\mathrm{C_6H_5NO_2}\) (\(-\mathrm{NO_2}\))</td>
+      <td>Strong EWG</td>
+      <td>Strongly downfield (\(7.50\text{--}8.24\ \text{ppm}\))</td>
+      <td><em>ortho</em> (\(2.00\)) at \(8.21\ \text{ppm}\); <em>para</em> + <em>meta</em> (\(3.12\)) at \(7.70,\ 7.54\ \text{ppm}\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>1. Aniline (\(\mathrm{C_6H_7N}\), \(-\mathrm{NH_2}\) Substituent)</h4>
+
+<svg id="svg-nmr-aniline" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="300 MHz 1H NMR spectrum of aniline in CDCl3 showing aromatic multiplets shifted upfield of 7.27 ppm with integrals 2.00 and 3.13"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-aniline .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-nmr-aniline .tick   { stroke: var(--text); stroke-width: 1.2; fill: none; }
+    #svg-nmr-aniline .ref    { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    #svg-nmr-aniline .spec   { stroke: var(--text); stroke-width: 1.55; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-aniline .integ  { stroke: var(--link); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-aniline .bond   { stroke: var(--text); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-aniline .ring   { stroke: var(--text); stroke-width: 1.3; fill: none; }
+    #svg-nmr-aniline .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                               font: 14px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-aniline .lbl.left { justify-content: flex-start; }
+    #svg-nmr-aniline .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-nmr-aniline .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-nmr-aniline .lbl.sm   { font-size: 13px; }
+    #svg-nmr-aniline .lbl.xs   { font-size: 12px; }
+  </style>
+
+  <!-- Header Information -->
+  <foreignObject x="58" y="12" width="440" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left"><strong>Aniline</strong>&nbsp;\((\mathrm{C_6H_7N})\ \text{—}\ -\mathrm{NH_2}\ \text{substituent}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="34" width="440" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(300\ \text{MHz}\ ^1\mathrm{H\ NMR\ in}\ \mathrm{CDCl_3}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="53" width="440" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left xs">\(\text{Source: Aldrich Spectra Collection / Reich}\)</div>
+  </foreignObject>
+
+  <!-- Aniline Ring Structure on Left -->
+  <polygon class="bond" points="116,120 137,132 137,156 116,168 95,156 95,132"/>
+  <circle class="ring" cx="116" cy="144" r="13"/>
+  <line class="bond" x1="116" y1="120" x2="116" y2="103"/>
+  <foreignObject x="102" y="83" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{NH_2}\)</div>
+  </foreignObject>
+
+  <!-- Spectrum Box Frame -->
+  <rect class="axis" x="48" y="8" width="628" height="250"/>
+
+  <!-- Dashed Benzene Reference Line at 7.27 ppm (x = 378.3) -->
+  <line class="ref" x1="378.3" y1="8" x2="378.3" y2="258"/>
+  <foreignObject x="336" y="14" width="84" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl xs">\(7.27\ \text{ppm}\)</div>
+  </foreignObject>
+
+  <!-- Major and Minor Ticks (scale: x = 120 + (8.5 - delta)*210) -->
+  <!-- Minor ticks every 0.1 ppm from 8.6 to 5.9 -->
+  <path class="tick" d="
+    M 99 258 v -4 M 141 258 v -4 M 162 258 v -4 M 183 258 v -4 M 204 258 v -4
+    M 246 258 v -4 M 267 258 v -4 M 288 258 v -4 M 309 258 v -4
+    M 351 258 v -4 M 372 258 v -4 M 393 258 v -4 M 414 258 v -4
+    M 456 258 v -4 M 477 258 v -4 M 498 258 v -4 M 519 258 v -4
+    M 561 258 v -4 M 582 258 v -4 M 603 258 v -4 M 624 258 v -4
+    M 666 258 v -4
+  "/>
+  <!-- Major ticks at 8.5, 8.0, 7.5, 7.0, 6.5, 6.0 -->
+  <path class="tick" d="
+    M 120 258 v -8 M 225 258 v -8 M 330 258 v -8
+    M 435 258 v -8 M 540 258 v -8 M 645 258 v -8
+  "/>
+
+  <!-- Axis Tick Labels via MathJax foreignObject -->
+  <foreignObject x="104" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.5\)</div></foreignObject>
+  <foreignObject x="209" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.0\)</div></foreignObject>
+  <foreignObject x="314" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.5\)</div></foreignObject>
+  <foreignObject x="419" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.0\)</div></foreignObject>
+  <foreignObject x="524" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.5\)</div></foreignObject>
+  <foreignObject x="629" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.0\)</div></foreignObject>
+  <foreignObject x="320" y="284" width="80" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\delta\ (\text{ppm})\)</div></foreignObject>
+
+  <!-- NMR Spectrum Trace -->
+  <path class="spec" d="
+    M 54 246 L 395 246
+    L 399 242 L 401 245
+    L 404 176 L 406 242
+    L 409 116 L 411 241
+    L 414 146 L 416 243
+    L 419 240 L 422 246
+    L 482 246
+    L 486 242 L 488 245
+    L 491 196 L 493 243
+    L 496 176 L 498 243
+    L 501 206 L 504 245
+    L 507 241
+    L 510 100 L 512 238
+    L 516 132 L 518 243
+    L 521 241 L 524 246
+    L 670 246
+  "/>
+
+  <!-- Integration Curves -->
+  <!-- Integral 2.00 for meta-H (~7.13 ppm) -->
+  <path class="integ" d="
+    M 392 238 C 399 238, 403 232, 406 196
+    C 409 162, 412 146, 418 144 L 428 140
+  "/>
+  <foreignObject x="424" y="128" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk xs">\(2.00\)</div>
+  </foreignObject>
+
+  <!-- Integral 3.13 for para-H + ortho-H (~6.72 and ~6.63 ppm) -->
+  <path class="integ" d="
+    M 476 238 C 484 238, 490 232, 495 204
+    C 499 188, 504 186, 508 176
+    C 511 146, 514 106, 520 102 L 534 98
+  "/>
+  <foreignObject x="530" y="86" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk xs">\(3.13\)</div>
+  </foreignObject>
+</svg>
+
+<h4>2. Anisole (\(\mathrm{C_7H_8O}\), \(-\mathrm{OMe}\) Substituent)</h4>
+
+<svg id="svg-nmr-anisole" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="300 MHz 1H NMR spectrum of anisole in CDCl3 showing aromatic multiplets at 7.23 and 6.91-6.87 ppm with integrals 2.00 and 3.00"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-anisole .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-nmr-anisole .tick   { stroke: var(--text); stroke-width: 1.2; fill: none; }
+    #svg-nmr-anisole .ref    { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    #svg-nmr-anisole .spec   { stroke: var(--text); stroke-width: 1.55; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-anisole .integ  { stroke: var(--link); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-anisole .bond   { stroke: var(--text); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-anisole .ring   { stroke: var(--text); stroke-width: 1.3; fill: none; }
+    #svg-nmr-anisole .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                               font: 14px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-anisole .lbl.left { justify-content: flex-start; }
+    #svg-nmr-anisole .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-nmr-anisole .lbl.sm   { font-size: 13px; }
+    #svg-nmr-anisole .lbl.xs   { font-size: 12px; }
+  </style>
+
+  <!-- Header Information -->
+  <foreignObject x="58" y="12" width="440" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left"><strong>Anisole</strong>&nbsp;\((\mathrm{C_7H_8O})\ \text{—}\ -\mathrm{OMe}\ \text{substituent}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="34" width="440" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(300\ \text{MHz}\ ^1\mathrm{H\ NMR\ in}\ \mathrm{CDCl_3}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="53" width="440" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left xs">\(\text{Source: Aldrich Spectra Collection / Reich}\)</div>
+  </foreignObject>
+
+  <!-- Anisole Ring Structure on Left -->
+  <polygon class="bond" points="116,120 137,132 137,156 116,168 95,156 95,132"/>
+  <circle class="ring" cx="116" cy="144" r="13"/>
+  <line class="bond" x1="116" y1="120" x2="116" y2="103"/>
+  <foreignObject x="102" y="83" width="42" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{OMe}\)</div>
+  </foreignObject>
+
+  <!-- Spectrum Box Frame -->
+  <rect class="axis" x="48" y="8" width="628" height="250"/>
+
+  <!-- Dashed Benzene Reference Line at 7.27 ppm (x = 378.3) -->
+  <line class="ref" x1="378.3" y1="8" x2="378.3" y2="258"/>
+  <foreignObject x="336" y="14" width="84" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl xs">\(7.27\ \text{ppm}\)</div>
+  </foreignObject>
+
+  <!-- Minor and Major Ticks -->
+  <path class="tick" d="
+    M 99 258 v -4 M 141 258 v -4 M 162 258 v -4 M 183 258 v -4 M 204 258 v -4
+    M 246 258 v -4 M 267 258 v -4 M 288 258 v -4 M 309 258 v -4
+    M 351 258 v -4 M 372 258 v -4 M 393 258 v -4 M 414 258 v -4
+    M 456 258 v -4 M 477 258 v -4 M 498 258 v -4 M 519 258 v -4
+    M 561 258 v -4 M 582 258 v -4 M 603 258 v -4 M 624 258 v -4
+    M 666 258 v -4
+  "/>
+  <path class="tick" d="
+    M 120 258 v -8 M 225 258 v -8 M 330 258 v -8
+    M 435 258 v -8 M 540 258 v -8 M 645 258 v -8
+  "/>
+
+  <!-- Axis Tick Labels via MathJax foreignObject -->
+  <foreignObject x="104" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.5\)</div></foreignObject>
+  <foreignObject x="209" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.0\)</div></foreignObject>
+  <foreignObject x="314" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.5\)</div></foreignObject>
+  <foreignObject x="419" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.0\)</div></foreignObject>
+  <foreignObject x="524" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.5\)</div></foreignObject>
+  <foreignObject x="629" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.0\)</div></foreignObject>
+  <foreignObject x="320" y="284" width="80" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\delta\ (\text{ppm})\)</div></foreignObject>
+
+  <!-- NMR Spectrum Trace -->
+  <path class="spec" d="
+    M 54 246 L 376 246
+    L 380 242 L 382 245
+    L 385 182 L 387 241
+    L 390 128 L 392 241
+    L 395 162 L 397 244
+    L 400 241 L 403 246
+    L 442 246
+    L 446 241 L 448 244
+    L 451 196 L 453 242
+    L 456 176 L 458 240
+    L 461 104 L 463 236
+    L 467 136 L 469 243
+    L 472 241 L 475 246
+    L 670 246
+  "/>
+
+  <!-- Integration Curves -->
+  <!-- Integral 2.00 for meta-H (~7.23 ppm) -->
+  <path class="integ" d="
+    M 374 238 C 380 238, 384 230, 388 194
+    C 391 164, 394 150, 400 148 L 410 144
+  "/>
+  <foreignObject x="406" y="132" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk xs">\(2.00\)</div>
+  </foreignObject>
+
+  <!-- Integral 3.00 for para-H + ortho-H (~6.91 and ~6.87 ppm) -->
+  <path class="integ" d="
+    M 438 238 C 446 238, 451 228, 456 196
+    C 460 174, 463 122, 470 112 L 484 108
+  "/>
+  <foreignObject x="480" y="96" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk xs">\(3.00\)</div>
+  </foreignObject>
+</svg>
+
+<h4>3. Chlorobenzene (\(\mathrm{C_6H_5Cl}\), \(-\mathrm{Cl}\) Substituent)</h4>
+
+<svg id="svg-nmr-chlorobenzene" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="300 MHz 1H NMR spectrum of chlorobenzene in CDCl3 showing tightly overlapping 5H aromatic multiplet straddling 7.27 ppm"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-chlorobenzene .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-nmr-chlorobenzene .tick   { stroke: var(--text); stroke-width: 1.2; fill: none; }
+    #svg-nmr-chlorobenzene .ref    { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    #svg-nmr-chlorobenzene .spec   { stroke: var(--text); stroke-width: 1.55; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-chlorobenzene .bond   { stroke: var(--text); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-chlorobenzene .ring   { stroke: var(--text); stroke-width: 1.3; fill: none; }
+    #svg-nmr-chlorobenzene .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                     font: 14px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-chlorobenzene .lbl.left { justify-content: flex-start; }
+    #svg-nmr-chlorobenzene .lbl.sm   { font-size: 13px; }
+    #svg-nmr-chlorobenzene .lbl.xs   { font-size: 12px; }
+  </style>
+
+  <!-- Header Information -->
+  <foreignObject x="58" y="12" width="440" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left"><strong>Chlorobenzene</strong>&nbsp;\((\mathrm{C_6H_5Cl})\ \text{—}\ -\mathrm{Cl}\ \text{substituent}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="34" width="440" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(300\ \text{MHz}\ ^1\mathrm{H\ NMR\ in}\ \mathrm{CDCl_3}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="53" width="440" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left xs">\(\text{Source: Aldrich Spectra Collection / Reich}\)</div>
+  </foreignObject>
+
+  <!-- Chlorobenzene Ring Structure on Left -->
+  <polygon class="bond" points="116,120 137,132 137,156 116,168 95,156 95,132"/>
+  <circle class="ring" cx="116" cy="144" r="13"/>
+  <line class="bond" x1="116" y1="120" x2="116" y2="103"/>
+  <foreignObject x="106" y="83" width="24" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{Cl}\)</div>
+  </foreignObject>
+
+  <!-- Spectrum Box Frame -->
+  <rect class="axis" x="48" y="8" width="628" height="250"/>
+
+  <!-- Dashed Benzene Reference Line at 7.27 ppm (x = 378.3) -->
+  <line class="ref" x1="378.3" y1="8" x2="378.3" y2="258"/>
+  <foreignObject x="336" y="14" width="84" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl xs">\(7.27\ \text{ppm}\)</div>
+  </foreignObject>
+
+  <!-- Minor and Major Ticks -->
+  <path class="tick" d="
+    M 99 258 v -4 M 141 258 v -4 M 162 258 v -4 M 183 258 v -4 M 204 258 v -4
+    M 246 258 v -4 M 267 258 v -4 M 288 258 v -4 M 309 258 v -4
+    M 351 258 v -4 M 372 258 v -4 M 393 258 v -4 M 414 258 v -4
+    M 456 258 v -4 M 477 258 v -4 M 498 258 v -4 M 519 258 v -4
+    M 561 258 v -4 M 582 258 v -4 M 603 258 v -4 M 624 258 v -4
+    M 666 258 v -4
+  "/>
+  <path class="tick" d="
+    M 120 258 v -8 M 225 258 v -8 M 330 258 v -8
+    M 435 258 v -8 M 540 258 v -8 M 645 258 v -8
+  "/>
+
+  <!-- Axis Tick Labels via MathJax foreignObject -->
+  <foreignObject x="104" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.5\)</div></foreignObject>
+  <foreignObject x="209" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.0\)</div></foreignObject>
+  <foreignObject x="314" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.5\)</div></foreignObject>
+  <foreignObject x="419" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.0\)</div></foreignObject>
+  <foreignObject x="524" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.5\)</div></foreignObject>
+  <foreignObject x="629" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.0\)</div></foreignObject>
+  <foreignObject x="320" y="284" width="80" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\delta\ (\text{ppm})\)</div></foreignObject>
+
+  <!-- Tightly Clustered 5H Aromatic Multiplet Straddling 7.27 ppm -->
+  <path class="spec" d="
+    M 54 246 L 364 246
+    L 368 236 L 370 243
+    L 373 196 L 375 238
+    L 377 166 L 379 232
+    L 382 88  L 384 234
+    L 387 122 L 389 236
+    L 392 174 L 394 239
+    L 397 210 L 399 243
+    L 402 241 L 405 246
+    L 670 246
+  "/>
+</svg>
+
+<h4>4. Nitrobenzene (\(\mathrm{C_6H_5NO_2}\), \(-\mathrm{NO_2}\) Substituent)</h4>
+
+<svg id="svg-nmr-nitrobenzene" viewBox="0 0 720 315" width="100%" role="img"
+     aria-label="300 MHz 1H NMR spectrum of nitrobenzene in CDCl3 showing aromatic multiplets shifted strongly downfield to 8.21, 7.70, and 7.54 ppm with integrals 2.00 and 3.12"
+     style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+  <style>
+    #svg-nmr-nitrobenzene .axis   { stroke: var(--text); stroke-width: 1.5; fill: none; }
+    #svg-nmr-nitrobenzene .tick   { stroke: var(--text); stroke-width: 1.2; fill: none; }
+    #svg-nmr-nitrobenzene .ref    { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    #svg-nmr-nitrobenzene .spec   { stroke: var(--text); stroke-width: 1.55; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-nitrobenzene .integ  { stroke: var(--link); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-nitrobenzene .bond   { stroke: var(--text); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #svg-nmr-nitrobenzene .ring   { stroke: var(--text); stroke-width: 1.3; fill: none; }
+    #svg-nmr-nitrobenzene .ptr    { stroke: var(--accent); stroke-width: 1.3; fill: none; marker-end: url(#svg-nmr-nitrobenzene-head-acc); }
+    #svg-nmr-nitrobenzene .head-acc { fill: var(--accent); }
+    #svg-nmr-nitrobenzene .lbl    { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                    font: 14px/1.15 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+    #svg-nmr-nitrobenzene .lbl.left { justify-content: flex-start; }
+    #svg-nmr-nitrobenzene .lbl.lnk  { color: var(--link); font-weight: 700; }
+    #svg-nmr-nitrobenzene .lbl.acc  { color: var(--accent); font-weight: 700; }
+    #svg-nmr-nitrobenzene .lbl.sm   { font-size: 13px; }
+    #svg-nmr-nitrobenzene .lbl.xs   { font-size: 12px; }
+  </style>
+  <defs>
+    <marker id="svg-nmr-nitrobenzene-head-acc" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head-acc" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Header Information -->
+  <foreignObject x="58" y="12" width="440" height="22" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left"><strong>Nitrobenzene</strong>&nbsp;\((\mathrm{C_6H_5NO_2})\ \text{—}\ -\mathrm{NO_2}\ \text{substituent}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="34" width="440" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left sm">\(300\ \text{MHz}\ ^1\mathrm{H\ NMR\ in}\ \mathrm{CDCl_3}\)</div>
+  </foreignObject>
+  <foreignObject x="58" y="53" width="440" height="18" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl left xs">\(\text{Source: Aldrich Spectra Collection / Reich}\)</div>
+  </foreignObject>
+
+  <!-- Nitrobenzene Ring Structure on Left -->
+  <polygon class="bond" points="108,136 127,147 127,169 108,180 89,169 89,147"/>
+  <circle class="ring" cx="108" cy="158" r="12"/>
+  <line class="bond" x1="108" y1="136" x2="108" y2="120"/>
+  <foreignObject x="94" y="100" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(\mathrm{NO_2}\)</div>
+  </foreignObject>
+
+  <!-- Benzene Reference Ring & Pointer to 7.27 ppm Line -->
+  <polygon class="bond" points="442,66 460,76 460,97 442,107 424,97 424,76"/>
+  <circle class="ring" cx="442" cy="86.5" r="11"/>
+  <path class="ptr" d="M 432 110 C 424 148, 392 146, 381 186"/>
+  <foreignObject x="466" y="76" width="90" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl acc xs">\(\mathrm{C_6H_6}\ (7.27\ \text{ppm})\)</div>
+  </foreignObject>
+
+  <!-- Spectrum Box Frame -->
+  <rect class="axis" x="48" y="8" width="628" height="250"/>
+
+  <!-- Dashed Benzene Reference Line at 7.27 ppm (x = 378.3) -->
+  <line class="ref" x1="378.3" y1="8" x2="378.3" y2="258"/>
+
+  <!-- Minor and Major Ticks -->
+  <path class="tick" d="
+    M 99 258 v -4 M 141 258 v -4 M 162 258 v -4 M 183 258 v -4 M 204 258 v -4
+    M 246 258 v -4 M 267 258 v -4 M 288 258 v -4 M 309 258 v -4
+    M 351 258 v -4 M 372 258 v -4 M 393 258 v -4 M 414 258 v -4
+    M 456 258 v -4 M 477 258 v -4 M 498 258 v -4 M 519 258 v -4
+    M 561 258 v -4 M 582 258 v -4 M 603 258 v -4 M 624 258 v -4
+    M 666 258 v -4
+  "/>
+  <path class="tick" d="
+    M 120 258 v -8 M 225 258 v -8 M 330 258 v -8
+    M 435 258 v -8 M 540 258 v -8 M 645 258 v -8
+  "/>
+
+  <!-- Axis Tick Labels via MathJax foreignObject -->
+  <foreignObject x="104" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.5\)</div></foreignObject>
+  <foreignObject x="209" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(8.0\)</div></foreignObject>
+  <foreignObject x="314" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.5\)</div></foreignObject>
+  <foreignObject x="419" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(7.0\)</div></foreignObject>
+  <foreignObject x="524" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.5\)</div></foreignObject>
+  <foreignObject x="629" y="262" width="32" height="20" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl sm">\(6.0\)</div></foreignObject>
+  <foreignObject x="320" y="284" width="80" height="22" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\delta\ (\text{ppm})\)</div></foreignObject>
+
+  <!-- NMR Spectrum Trace -->
+  <path class="spec" d="
+    M 54 246 L 172 246
+    L 175 241 L 177 244
+    L 180 124 L 182 239
+    L 185 96  L 187 242
+    L 190 240 L 193 246
+    L 277 246
+    L 280 242 L 282 245
+    L 285 204 L 287 242
+    L 290 178 L 292 242
+    L 295 208 L 297 245
+    L 300 242 L 303 246
+    L 311 246
+    L 314 241 L 316 244
+    L 319 162 L 321 241
+    L 324 118 L 326 241
+    L 329 172 L 331 244
+    L 334 241 L 337 246
+    L 375 246 L 378.3 240 L 381 246
+    L 670 246
+  "/>
+
+  <!-- Integration Curves -->
+  <!-- Integral 2.00 for ortho-H (~8.21 ppm) -->
+  <path class="integ" d="
+    M 168 238 C 175 238, 179 228, 182 188
+    C 185 154, 188 144, 194 142 L 206 138
+  "/>
+  <foreignObject x="202" y="126" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk xs">\(2.00\)</div>
+  </foreignObject>
+
+  <!-- Integral 3.12 for para-H (~7.70 ppm) + meta-H (~7.54 ppm) -->
+  <path class="integ" d="
+    M 272 238 C 280 238, 285 230, 290 202
+    C 294 186, 304 184, 314 182
+    C 319 152, 323 114, 330 104 L 346 100
+  "/>
+  <foreignObject x="342" y="88" width="38" height="20" overflow="visible">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="lbl lnk xs">\(3.12\)</div>
+  </foreignObject>
+</svg>
+
+<h4>Worked Example: Combined Structure Elucidation Using HDI, \(^1\mathrm{H}\)-NMR, and \(^{13}\mathrm{C}\)-NMR</h4>
+
+<div class="problem">
+  <p>
+    <strong>Problem:</strong> Determine the molecular structure of an organic compound with the molecular formula \(\mathrm{C_4H_8O_2}\) from the following spectroscopic data:
+  </p>
+  <ul>
+    <li><strong>\(^1\mathrm{H}\)-NMR:</strong> \(\delta \approx 1.5\ \text{ppm}\) (triplet, \(3\mathrm{H}\)), \(\delta \approx 2.1\ \text{ppm}\) (singlet, \(3\mathrm{H}\)), and \(\delta \approx 4.2\text{--}4.3\ \text{ppm}\) (quartet, \(2\mathrm{H}\)).</li>
+    <li><strong>Proton-decoupled \(^{13}\mathrm{C}\)-NMR:</strong> Four singlets at \(\delta = 14.2,\ 21.0,\ 60.4,\) and \(171.2\ \text{ppm}\).</li>
+  </ul>
+
+  <details class="solution" open>
+    <summary>Solution</summary>
+
+    <ol>
+      <li>
+        <strong>Calculate the Hydrogen Deficiency Index (HDI):</strong><br>
+        For \(n = 4\) carbon atoms, a saturated acyclic hydrocarbon (\(\mathrm{C_4H_{10}}\)) requires \(2n + 2 = 2(4) + 2 = 10\) hydrogen atoms (divalent oxygen atoms do not alter the hydrogen count). Since \(\mathrm{C_4H_8O_2}\) contains \(8\) hydrogens:
+        \[
+        \mathrm{HDI} = \frac{(2n + 2) - N_{\mathrm{H}}}{2} = \frac{10 - 8}{2} = \frac{2}{2} = 1
+        \]
+        An \(\mathrm{HDI} = 1\) indicates <strong>one degree of unsaturation</strong> (one ring or one \(\pi\) bond, such as a \(\mathrm{C=O}\) carbonyl group).
+      </li>
+      <li>
+        <strong>Interpret the \(^1\mathrm{H}\)-NMR Spectrum (\(3\) chemically inequivalent proton sets):</strong>
+        <ul>
+          <li><strong>\(\delta \approx 1.5\ \text{ppm}\) (triplet, \(3\mathrm{H}\)):</strong> A methyl group (\(-\mathrm{CH_3}\)) coupled to \(n = 2\) neighboring protons (\(-\mathrm{CH_2}-\)), establishing a \(-\mathrm{CH_2-CH_3}\) fragment.</li>
+          <li><strong>\(\delta \approx 2.1\ \text{ppm}\) (singlet, \(3\mathrm{H}\)):</strong> An isolated methyl group (\(-\mathrm{CH_3}\)) with \(n = 0\) adjacent protons, attached to a carbonyl carbon (\(\mathrm{CH_3-C(=O)-}\)).</li>
+          <li><strong>\(\delta \approx 4.2\text{--}4.3\ \text{ppm}\) (quartet, \(2\mathrm{H}\)):</strong> A methylene group (\(-\mathrm{CH_2}-\)) coupled to \(n = 3\) adjacent methyl protons and strongly deshielded by direct attachment to an electronegative oxygen atom, establishing an ethoxy fragment (\(-\mathrm{O-CH_2-CH_3}\)).</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Verify with \(^{13}\mathrm{C}\)-NMR (\(4\) chemically inequivalent carbon atoms):</strong>
+        <table class="nmr-table">
+          <thead>
+            <tr>
+              <th>\(^{13}\mathrm{C}\) Chemical Shift (\(\delta\))</th>
+              <th>Assigned Carbon Environment</th>
+              <th>Structural Feature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(14.2\ \text{ppm}\)</td>
+              <td>\(-\mathrm{O-CH_2-\mathbf{C}H_3}\)</td>
+              <td>Terminal methyl carbon (most shielded)</td>
+            </tr>
+            <tr>
+              <td>\(21.0\ \text{ppm}\)</td>
+              <td>\(\mathbf{C}\mathrm{H_3-C(=O)-}\)</td>
+              <td>Methyl carbon \(\alpha\) to carbonyl group</td>
+            </tr>
+            <tr>
+              <td>\(60.4\ \text{ppm}\)</td>
+              <td>\(-\mathrm{O-\mathbf{C}H_2-CH_3}\)</td>
+              <td>Methylene carbon deshielded by oxygen</td>
+            </tr>
+            <tr>
+              <td>\(171.2\ \text{ppm}\)</td>
+              <td>\(-\mathbf{C}\mathrm{(=O)-O-}\)</td>
+              <td>Ester carbonyl carbon (\(\mathrm{HDI} = 1\))</td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+      <li>
+        <strong>Assemble the Complete Structure:</strong><br>
+        Joining the acetyl fragment \(\mathrm{CH_3-C(=O)-}\) and the ethoxy fragment \(-\mathrm{O-CH_2-CH_3}\) yields <strong>ethyl acetate</strong>:
+        \[
+        \mathrm{CH_3-C(=O)-O-CH_2-CH_3}
+        \]
+      </li>
+    </ol>
+  </details>
+</div>
+
+
+        <hr>
+    </div>
+</body>

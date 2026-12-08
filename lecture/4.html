@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Group Multiplication Tables and Character Tables</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="3.html" rel="prev">\(\leftarrow\) Molecular Symmetry</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="5.html" rel="next">Electronic Spectroscopy \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Group Multiplication Tables and Character Tables</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+        <h3>Group Multiplication Tables</h3>
+
+        <p>
+        A <strong>group multiplication table</strong> displays the result of applying any two symmetry operations of a point group successively. Each entry in the table corresponds to the product of the operation labeling the row and the operation labeling the column, forming a closed set where every row and column contains each symmetry operation of the group exactly once.
+        </p>
+
+        <style>
+        .grp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+            color: var(--text);
+            background: transparent;
+            text-align: center;
+        }
+        .grp-table th, .grp-table td {
+            border: 1px solid var(--rule);
+            padding: 0.5rem 0.65rem;
+        }
+        .grp-table th, .grp-table td:first-child {
+            background: var(--code-bg);
+            font-weight: 700;
+        }
+        .grp-table td.subgrp-1 {
+            border: 2px dashed var(--accent);
+        }
+        .grp-table td.subgrp-2 {
+            border: 2px dashed var(--link);
+        }
+        </style>
+
+        <h4>Multiplication Table for \(C_{3v}\) (\(h = 6\))</h4>
+
+        <p>
+        The \(C_{3v}\) point group (for example, \(\mathrm{NH_3}\)) has order \(h = 6\), comprising the identity \(E\), two proper rotations \(C_3\) and \(C_3^2\), and three vertical mirror reflections \(\sigma_v, \sigma_v', \sigma_v''\):
+        </p>
+
+        <table class="grp-table">
+        <thead>
+            <tr>
+            <th>\(C_{3v}\)</th>
+            <th>\(E\)</th>
+            <th>\(C_3\)</th>
+            <th>\(C_3^2\)</th>
+            <th>\(\sigma_v\)</th>
+            <th>\(\sigma_v'\)</th>
+            <th>\(\sigma_v''\)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(E\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            <td>\(C_3\)</td>
+            <td>\(C_3^2\)</td>
+            <td>\(\sigma_v\)</td>
+            <td>\(\sigma_v'\)</td>
+            <td>\(\sigma_v''\)</td>
+            </tr>
+            <tr>
+            <td>\(C_3\)</td>
+            <td>\(C_3\)</td>
+            <td class="subgrp-2">\(C_3^2\)</td>
+            <td class="subgrp-2">\(E\)</td>
+            <td>\(\sigma_v'\)</td>
+            <td>\(\sigma_v''\)</td>
+            <td>\(\sigma_v\)</td>
+            </tr>
+            <tr>
+            <td>\(C_3^2\)</td>
+            <td>\(C_3^2\)</td>
+            <td class="subgrp-2">\(E\)</td>
+            <td class="subgrp-2">\(C_3\)</td>
+            <td>\(\sigma_v''\)</td>
+            <td>\(\sigma_v\)</td>
+            <td>\(\sigma_v'\)</td>
+            </tr>
+            <tr>
+            <td>\(\sigma_v\)</td>
+            <td>\(\sigma_v\)</td>
+            <td>\(\sigma_v''\)</td>
+            <td>\(\sigma_v'\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            <td class="subgrp-1">\(C_3^2\)</td>
+            <td class="subgrp-1">\(C_3\)</td>
+            </tr>
+            <tr>
+            <td>\(\sigma_v'\)</td>
+            <td>\(\sigma_v'\)</td>
+            <td>\(\sigma_v\)</td>
+            <td>\(\sigma_v''\)</td>
+            <td class="subgrp-1">\(C_3\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            <td class="subgrp-1">\(C_3^2\)</td>
+            </tr>
+            <tr>
+            <td>\(\sigma_v''\)</td>
+            <td>\(\sigma_v''\)</td>
+            <td>\(\sigma_v'\)</td>
+            <td>\(\sigma_v\)</td>
+            <td class="subgrp-1">\(C_3^2\)</td>
+            <td class="subgrp-1">\(C_3\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <p>
+        In \(C_{3v}\), the six operations partition into <strong>3 subgroups (conjugacy classes)</strong>: \(\{E\}\), \(\{C_3, C_3^2\}\), and \(\{\sigma_v, \sigma_v', \sigma_v''\}\). The number of these subgroups (classes) determines how many <strong>irreducible representations</strong> appear in the character table (here, 3 irreducible representations: \(A_1, A_2, E\)).
+        </p>
+
+        <svg id="svg-c3v-subgroups" viewBox="0 0 720 275" width="100%" role="img"
+            aria-label="Partition of the six symmetry operations of ammonia into three classes"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-c3v-subgroups .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-c3v-subgroups .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-c3v-subgroups .bond { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+            #svg-c3v-subgroups .back { stroke: var(--text); stroke-width: 1.9; stroke-dasharray: 4 4; stroke-linecap: round; fill: none; }
+            #svg-c3v-subgroups .axis { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+            #svg-c3v-subgroups .pln  { stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+            #svg-c3v-subgroups .arr  { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#svg-c3v-subgroups-head); }
+            #svg-c3v-subgroups .head { fill: var(--accent); }
+            #svg-c3v-subgroups .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-c3v-subgroups .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; }
+            #svg-c3v-subgroups .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                    font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-c3v-subgroups .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-c3v-subgroups .lbl.pl { color: var(--link); font-weight: 700; }
+        </style>
+        <defs>
+            <marker id="svg-c3v-subgroups-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path class="head" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+        </defs>
+
+        <text class="ttl" x="360" y="26">Partition of Symmetry Operations into Classes</text>
+        <line class="div" x1="225" y1="42" x2="225" y2="228"/>
+        <line class="div" x1="465" y1="42" x2="465" y2="228"/>
+
+        <!-- Panel 1: {E} -->
+        <text class="sub" x="112" y="54">Identity</text>
+        <line class="back" x1="112" y1="102" x2="72" y2="148"/>
+        <line class="bond" x1="112" y1="102" x2="106" y2="164"/>
+        <line class="bond" x1="112" y1="102" x2="152" y2="148"/>
+        <circle class="node" cx="112" cy="102" r="12"/>
+        <foreignObject x="94" y="89" width="36" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{N}\)</div>
+        </foreignObject>
+        <foreignObject x="46" y="142" width="26" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="93" y="164" width="26" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="150" y="142" width="26" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="22" y="196" width="180" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\{E\}\ \text{(1 operation)}\)</div>
+        </foreignObject>
+
+        <!-- Panel 2: {C3, C3^2} -->
+        <text class="sub" x="345" y="54">Proper Rotations</text>
+        <line class="axis" x1="345" y1="68" x2="345" y2="182"/>
+        <path class="arr" d="M 333 76 A 14 6 0 1 0 357 76"/>
+        <line class="back" x1="345" y1="102" x2="305" y2="148"/>
+        <line class="bond" x1="345" y1="102" x2="339" y2="164"/>
+        <line class="bond" x1="345" y1="102" x2="385" y2="148"/>
+        <circle class="node" cx="345" cy="102" r="12"/>
+        <foreignObject x="327" y="89" width="36" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{N}\)</div>
+        </foreignObject>
+        <foreignObject x="279" y="142" width="26" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="326" y="164" width="26" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="383" y="142" width="26" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="245" y="196" width="200" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\{C_3,\ C_3^2\}\ \text{(2 operations)}\)</div>
+        </foreignObject>
+
+        <!-- Panel 3: {sigma_v, sigma_v', sigma_v''} (top view) -->
+        <text class="sub" x="592" y="54">Vertical Mirror Planes</text>
+        <line class="pln" x1="592" y1="70" x2="592" y2="184"/>
+        <line class="pln" x1="542" y1="159" x2="642" y2="101"/>
+        <line class="pln" x1="642" y1="159" x2="542" y2="101"/>
+        <line class="bond" x1="592" y1="130" x2="592" y2="94"/>
+        <line class="bond" x1="592" y1="130" x2="560" y2="148"/>
+        <line class="bond" x1="592" y1="130" x2="624" y2="148"/>
+        <circle class="node" cx="592" cy="130" r="12"/>
+        <foreignObject x="574" y="117" width="36" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{N}\)</div>
+        </foreignObject>
+        <foreignObject x="580" y="68" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="536" y="146" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="624" y="146" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="482" y="196" width="220" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl pl">\(\{\sigma_v,\ \sigma_v',\ \sigma_v''\}\ \text{(3 operations)}\)</div>
+        </foreignObject>
+
+        <!-- Bottom summary -->
+        <foreignObject x="40" y="242" width="640" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(h = 1 + 2 + 3 = 6\ \text{operations} \quad \Longrightarrow \quad 3\ \text{subgroups (classes)} \quad \Longrightarrow \quad 3\ \text{irreducible representations } (A_1,\ A_2,\ E)\)</div>
+        </foreignObject>
+        </svg>
+
+        <h4>Multiplication Table for \(C_{2h}\) (\(h = 4\))</h4>
+
+        <p>
+        The \(C_{2h}\) point group (for example, <em>trans</em>-1,2-dichloroethene) has order \(h = 4\), containing \(E, C_2, i,\) and \(\sigma_h\):
+        </p>
+
+        <table class="grp-table">
+        <thead>
+            <tr>
+            <th>\(C_{2h}\)</th>
+            <th>\(E\)</th>
+            <th>\(C_2\)</th>
+            <th>\(i\)</th>
+            <th>\(\sigma_h\)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(E\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            <td>\(C_2\)</td>
+            <td>\(i\)</td>
+            <td>\(\sigma_h\)</td>
+            </tr>
+            <tr>
+            <td>\(C_2\)</td>
+            <td>\(C_2\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            <td>\(\sigma_h\)</td>
+            <td>\(i\)</td>
+            </tr>
+            <tr>
+            <td>\(i\)</td>
+            <td>\(i\)</td>
+            <td>\(\sigma_h\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            <td>\(C_2\)</td>
+            </tr>
+            <tr>
+            <td>\(\sigma_h\)</td>
+            <td>\(\sigma_h\)</td>
+            <td>\(i\)</td>
+            <td>\(C_2\)</td>
+            <td class="subgrp-1">\(E\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <p>
+        <strong>Why does \(C_{2h}\) have 4 subgroups (classes) instead of only 2?</strong> Because \(C_{2h}\) is an Abelian group in which every symmetry operation commutes with every other operation (\(X^{-1} A X = A\)). Consequently, no two distinct operations are conjugate to one another; each of the four symmetry operations forms its own separate subgroup (class), giving <strong>4 subgroups</strong> and therefore <strong>4 irreducible representations</strong>.
+        </p>
+
+        <h3>Character Tables and Their Properties</h3>
+
+        <p>
+        A <strong>character table</strong> summarizes the symmetry properties of a point group in compact numerical form, connecting the group multiplication table to observable spectroscopic behavior (such as predicting the number and symmetry of vibrational modes active in IR and Raman spectra).
+        </p>
+
+        <h4>Character Table for \(C_{2h}\) (\(h = 4\))</h4>
+
+        <table class="grp-table">
+        <thead>
+            <tr>
+            <th>\(C_{2h}\)</th>
+            <th>\(E\)</th>
+            <th>\(C_2\)</th>
+            <th>\(i\)</th>
+            <th>\(\sigma_h\)</th>
+            <th>Linear &amp; Rotational</th>
+            <th>Quadratic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(A_1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(R_z\)</td>
+            <td>\(x^2,\ y^2,\ z^2,\ xy\)</td>
+            </tr>
+            <tr>
+            <td>\(A_2\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(R_x,\ R_y\)</td>
+            <td>\(xz,\ yz\)</td>
+            </tr>
+            <tr>
+            <td>\(B_1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(z\)</td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(B_2\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(x,\ y\)</td>
+            <td></td>
+            </tr>
+        </tbody>
+        </table>
+
+        <h4>Character Table for \(C_{3v}\) (\(h = 6\))</h4>
+
+        <table class="grp-table">
+        <thead>
+            <tr>
+            <th>\(C_{3v}\)</th>
+            <th>\(E\)</th>
+            <th>\(2C_3\)</th>
+            <th>\(3\sigma_v\)</th>
+            <th>Linear &amp; Rotational</th>
+            <th>Quadratic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(A_1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(z\)</td>
+            <td>\(x^2 + y^2,\ z^2\)</td>
+            </tr>
+            <tr>
+            <td>\(A_2\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(R_z\)</td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(E\)</td>
+            <td>\(2\)</td>
+            <td>\(-1\)</td>
+            <td>\(0\)</td>
+            <td>\((x,\ y),\ (R_x,\ R_y)\)</td>
+            <td>\((x^2 - y^2,\ xy),\ (xz,\ yz)\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <h4>Mathematical Conditions Governing Character Tables</h4>
+
+        <p>
+        Character tables are constructed from the group multiplication table according to a strict set of orthogonality and normalization conditions:
+        </p>
+
+        <ol>
+        <li>
+            <strong>Number of irreducible representations:</strong> The number of irreducible representations in a character table equals the number of subgroups (classes) in the group (\(4\) for \(C_{2h}\); \(3\) for \(C_{3v}\)).
+        </li>
+        <li>
+            <strong>Order of the group (\(h\)):</strong> The order \(h\) equals the total number of symmetry operations in the group (\(h = 4\) for \(C_{2h}\); \(h = 6\) for \(C_{3v}\)).
+        </li>
+        <li>
+            <strong>Sum of squares condition:</strong> The sum of the squares of the dimensions \(l_i\) (characters under \(E\)) of all irreducible representations equals the order \(h\) of the group, and the sum of squares of the characters across any single row (weighted by the number of operations \(g_R\) in each class) also equals \(h\):
+            \[
+            \sum_i l_i^2 = h \qquad \text{and} \qquad \sum_R g_R [\chi_i(R)]^2 = h
+            \]
+            <ul>
+            <li>For \(C_{2h}\) (\(h = 4\)): row \(A_1\) gives \(1^2 + 1^2 + 1^2 + 1^2 = 4\), and dimensions give \(1^2 + 1^2 + 1^2 + 1^2 = 4\).</li>
+            <li>For \(C_{3v}\) (\(h = 6\)): row \(A_1\) gives \(1^2 + 2(1)^2 + 3(1)^2 = 6\), and dimensions \(A_1, A_2, E\) give \(1^2 + 1^2 + 2^2 = 6\).</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Orthogonality of representations:</strong> Any two distinct irreducible representations are mutually orthogonal (unique, so no representation can be written as a linear combination of another):
+            \[
+            \sum_R g_R\,\chi_i(R)\,\chi_j(R) = 0 \quad (i \neq j)
+            \]
+        </li>
+        </ol>
+
+        <h4>Reading Parameters and Columns of a Character Table</h4>
+
+        <p><strong>1. Irreducible Representation Labels (Mulliken Symbols):</strong></p>
+
+        <ul>
+        <li><strong>\(A\) and \(B\):</strong> One-dimensional (1D, non-degenerate) representations (\(\chi(E) = 1\)). Two labels are used by convention to distinguish behavior under rotation about the principal axis \(C_n\):
+            <ul>
+            <li><strong>\(A\):</strong> <em>Symmetric</em> with respect to the principal rotation \(C_n\) (\(\chi(C_n) = +1\)).</li>
+            <li><strong>\(B\):</strong> <em>Antisymmetric</em> with respect to the principal rotation \(C_n\) (\(\chi(C_n) = -1\)).</li>
+            </ul>
+        </li>
+        <li><strong>\(E\):</strong> Two-dimensional (2D, doubly degenerate) representations (\(\chi(E) = 2\)).</li>
+        <li><strong>\(T\):</strong> Three-dimensional (3D, triply degenerate) representations (\(\chi(E) = 3\)).</li>
+        <li><strong>Primes (\(A', A''\)) and Subscripts (\(1, 2\)):</strong> Primes indicate symmetry (\(+1\)) or antisymmetry (\(-1\)) with respect to a horizontal reflection plane \(\sigma_h\), whereas subscripts \(1\) and \(2\) indicate symmetry or antisymmetry with respect to perpendicular \(C_2\) axes or vertical reflection planes \(\sigma_v\).</li>
+        </ul>
+
+        <p><strong>2. The Last Two Columns (Basis Functions):</strong></p>
+
+        <ul>
+        <li><strong>Second-to-last column:</strong> Lists translational coordinates \((x, y, z)\), which transform like the electric dipole moment components and determine <strong>IR-active</strong> vibrational modes, alongside rotational vectors \((R_x, R_y, R_z)\) representing molecular rotations about the \(x, y,\) and \(z\) axes.</li>
+        <li><strong>Last column:</strong> Lists quadratic functions \((x^2 + y^2,\ z^2,\ xy,\ yz,\ zx)\), which reflect symmetry behavior under planes/rotations and transform like the polarizability tensor components that determine <strong>Raman-active</strong> vibrational modes.</li>
+        </ul>
+
+        <h3>Effect of Single-Atom Substitution on Molecular Symmetry</h3>
+
+        <p>
+        Replacing a single atom in a symmetric molecule lowers its symmetry by removing symmetry elements that no longer map identical atoms onto one another. This reduction in point-group symmetry changes the number of irreducible representations and alters the spectroscopic selection rules governing IR and Raman activity.
+        </p>
+
+        <h4>Symmetry Descent in \(\mathrm{PCl_5}\) Derivatives</h4>
+
+        <ul>
+        <li>
+            <strong>Phosphorus pentachloride (\(\mathrm{PCl_5}\)):</strong> Possesses a trigonal bipyramidal geometry with a \(C_3\) principal axis passing through the central \(\mathrm{P}\) atom and both axial \(\mathrm{Cl}\) atoms, \(3\,C_2\) axes in the equatorial plane, \(3\,\sigma_v\) vertical mirror planes, \(1\,\sigma_h\) horizontal mirror plane, and \(2\,S_3\) improper rotation operations (\(S_3\) and \(S_3^5\)), with no centre of inversion (\(i\)). It belongs to the <strong>\(D_{3h}\)</strong> point group (order \(h = 12\)).
+        </li>
+        <li>
+            <strong>Axial-substituted \(\mathrm{PCl_4F_{(ax)}}\):</strong> Replacing one axial \(\mathrm{Cl}\) atom with \(\mathrm{F}\) makes the two axial positions inequivalent. Consequently, the horizontal mirror plane \(\sigma_h\), the three perpendicular \(C_2\) axes, and the \(S_3\) improper axes are destroyed. Only the \(C_3\) principal axis (along the \(\mathrm{F-P-Cl_{ax}}\) \(z\)-axis) and the \(3\,\sigma_v\) planes remain, lowering the symmetry to the <strong>\(C_{3v}\)</strong> point group (order \(h = 6\), the same symmetry as \(\mathrm{NH_3}\)).
+        </li>
+        <li>
+            <strong>Equatorial-substituted \(\mathrm{PCl_4F_{(eq)}}\):</strong> Replacing one equatorial \(\mathrm{Cl}\) atom with \(\mathrm{F}\) destroys the \(C_3\) axis, \(\sigma_h\), and two of the \(C_2\) axes. Only a single \(C_2\) principal axis (along the equatorial \(\mathrm{F-P}\) bond, chosen as the \(z\)-axis) and \(2\,\sigma_v\) mirror planes remain (one containing \(\mathrm{F}\), \(\mathrm{P}\), and the two axial \(\mathrm{Cl}\) atoms; the other containing \(\mathrm{F}\), \(\mathrm{P}\), and the two remaining equatorial \(\mathrm{Cl}\) atoms). This lowers the symmetry further to the <strong>\(C_{2v}\)</strong> point group (order \(h = 4\), the same symmetry as \(\mathrm{H_2O}\)).
+        </li>
+        </ul>
+
+        <p>
+        In summary, \(\mathrm{PCl_5}\) loses half of its symmetry operations upon axial substitution to form \(\mathrm{PCl_4F_{(ax)}}\) (\(h = 12 \to 6\)), and loses further symmetry upon equatorial substitution to form \(\mathrm{PCl_4F_{(eq)}}\) (\(h = 6 \to 4\)).
+        </p>
+
+        <svg id="svg-pcl5-substitution-descent" viewBox="0 0 720 335" width="100%" role="img"
+            aria-label="Symmetry descent from PCl5 (D3h) to axial PCl4F (C3v) and equatorial PCl4F (C2v)"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-pcl5-substitution-descent .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-pcl5-substitution-descent .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-pcl5-substitution-descent .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-pcl5-substitution-descent .bond { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+            #svg-pcl5-substitution-descent .back { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; fill: none; }
+            #svg-pcl5-substitution-descent .prin { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+            #svg-pcl5-substitution-descent .subax{ stroke: var(--link); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+            #svg-pcl5-substitution-descent .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-pcl5-substitution-descent .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; }
+            #svg-pcl5-substitution-descent .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                                font: 15px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-pcl5-substitution-descent .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-pcl5-substitution-descent .lbl.subf { color: var(--link); font-weight: 700; }
+        </style>
+
+        <text class="ttl" x="360" y="26">Symmetry Descent upon Single-Atom Substitution</text>
+        <line class="div" x1="240" y1="42" x2="240" y2="318"/>
+        <line class="div" x1="480" y1="42" x2="480" y2="318"/>
+
+        <!-- Panel 1: PCl5 (D3h) -->
+        <foreignObject x="40" y="42" width="160" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-weight:700;font-size:16px;">\(\mathrm{PCl_5}\)</div>
+        </foreignObject>
+        <line class="subax" x1="56" y1="154" x2="196" y2="154"/>
+        <line class="bond" x1="120" y1="154" x2="120" y2="96"/>
+        <line class="bond" x1="120" y1="154" x2="120" y2="212"/>
+        <line class="bond" x1="120" y1="154" x2="180" y2="154"/>
+        <line class="bond" x1="120" y1="154" x2="76" y2="182"/>
+        <line class="back" x1="120" y1="154" x2="82" y2="128"/>
+        <line class="prin" x1="120" y1="70" x2="120" y2="236"/>
+        <circle class="node" cx="120" cy="154" r="12"/>
+        <foreignObject x="104" y="142" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="104" y="74" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="104" y="212" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="180" y="142" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="50" y="178" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="56" y="108" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="134" y="68" width="34" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_3\)</div>
+        </foreignObject>
+        <foreignObject x="196" y="122" width="34" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl subf">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="20" y="246" width="200" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(C_3,\ 3C_2,\ 3\sigma_v,\ \sigma_h,\ 2S_3\)</div>
+        </foreignObject>
+        <foreignObject x="30" y="272" width="180" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(D_{3h}\quad (h = 12)\)</div>
+        </foreignObject>
+        <text class="cap" x="120" y="312">No centre of symmetry</text>
+
+        <!-- Panel 2: PCl4F(ax) (C3v) -->
+        <foreignObject x="280" y="42" width="160" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-weight:700;font-size:16px;">\(\mathrm{PCl_4F_{(ax)}}\)</div>
+        </foreignObject>
+        <line class="bond" x1="360" y1="154" x2="360" y2="96"/>
+        <line class="bond" x1="360" y1="154" x2="360" y2="212"/>
+        <line class="bond" x1="360" y1="154" x2="302" y2="154"/>
+        <line class="bond" x1="360" y1="154" x2="398" y2="182"/>
+        <line class="back" x1="360" y1="154" x2="396" y2="128"/>
+        <line class="prin" x1="360" y1="70" x2="360" y2="236"/>
+        <circle class="node" cx="360" cy="154" r="12"/>
+        <foreignObject x="344" y="142" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="344" y="74" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl subf" style="background:var(--bg);">\(\mathrm{F}\)</div>
+        </foreignObject>
+        <foreignObject x="344" y="212" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="270" y="142" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="398" y="178" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="396" y="108" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="374" y="68" width="66" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_3\ (z)\)</div>
+        </foreignObject>
+        <foreignObject x="260" y="246" width="200" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(C_3,\ 3\sigma_v\ (\text{no }\sigma_h,\ 3C_2)\)</div>
+        </foreignObject>
+        <foreignObject x="270" y="272" width="180" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_{3v}\quad (h = 6)\)</div>
+        </foreignObject>
+        <foreignObject x="260" y="296" width="200" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:14px;">Same symmetry as \(\mathrm{NH_3}\)</div>
+        </foreignObject>
+
+        <!-- Panel 3: PCl4F(eq) (C2v) -->
+        <foreignObject x="520" y="42" width="160" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-weight:700;font-size:16px;">\(\mathrm{PCl_4F_{(eq)}}\)</div>
+        </foreignObject>
+        <line class="prin" x1="504" y1="154" x2="682" y2="154"/>
+        <line class="bond" x1="600" y1="154" x2="600" y2="96"/>
+        <line class="bond" x1="600" y1="154" x2="600" y2="212"/>
+        <line class="bond" x1="600" y1="154" x2="544" y2="154"/>
+        <line class="bond" x1="600" y1="154" x2="638" y2="182"/>
+        <line class="back" x1="600" y1="154" x2="636" y2="128"/>
+        <circle class="node" cx="600" cy="154" r="12"/>
+        <foreignObject x="584" y="142" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="584" y="72" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="584" y="214" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="514" y="142" width="30" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl subf" style="background:var(--bg);">\(\mathrm{F}\)</div>
+        </foreignObject>
+        <foreignObject x="638" y="178" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="636" y="108" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="132" width="64" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2\ (z)\)</div>
+        </foreignObject>
+        <foreignObject x="500" y="246" width="200" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(C_2,\ \sigma_v,\ \sigma_v'\)</div>
+        </foreignObject>
+        <foreignObject x="510" y="272" width="180" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_{2v}\quad (h = 4)\)</div>
+        </foreignObject>
+        <foreignObject x="500" y="296" width="200" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:14px;">Same symmetry as \(\mathrm{H_2O}\)</div>
+        </foreignObject>
+        </svg>
+
+        <h4>Group Order (\(h\)) and Improper Rotations in \(\mathrm{PCl_5}\)</h4>
+
+        <p>
+        Listing only the proper rotations and mirror planes of \(\mathrm{PCl_5}\) gives \(10\) operations:
+        </p>
+
+        \[
+        E\ (1) + C_3,\ C_3^2\ (2) + 3C_2\ (3) + 3\sigma_v\ (3) + \sigma_h\ (1) = 10\ \text{operations}
+        \]
+
+        <p>
+        <strong>Why is the true group order \(h = 12\) rather than \(h = 10\)?</strong> Because \(\mathrm{PCl_5}\) also possesses <strong>two improper rotation operations</strong> generated by combining the three-fold rotations with the horizontal mirror reflection \(\sigma_h\):
+        </p>
+
+        <ul>
+        <li><strong>\(S_3 = C_3 \otimes \sigma_h\):</strong> Rotates the three equatorial \(\mathrm{Cl}\) atoms by \(120^\circ\) and reflects the two axial \(\mathrm{Cl}\) atoms across the equatorial plane.</li>
+        <li><strong>\(S_3^5 = C_3^2 \otimes \sigma_h\):</strong> Rotates the three equatorial \(\mathrm{Cl}\) atoms by \(240^\circ\) and reflects the two axial \(\mathrm{Cl}\) atoms across the equatorial plane (often paired with \(S_3\) as the \(2S_3\) class; note that \(S_3^2 = C_3^2 \otimes \sigma_h^2 = C_3^2\) is already counted under \(2C_3\)).</li>
+        </ul>
+
+        <p>
+        Adding these \(2\,S_3\) operations gives \(10 + 2 = 12\) total symmetry operations (\(h = 12\)).
+        </p>
+
+        <p>
+        <strong>Why do \(\mathrm{PCl_4F_{(ax)}}\) and \(\mathrm{PCl_4F_{(eq)}}\) have no \(S_n\) operations, and why is \(S_n\) not listed separately for <em>trans</em>-\(\mathrm{C_2H_2Cl_2}\)?</strong>
+        </p>
+
+        <ul>
+        <li><strong>\(\mathrm{PCl_4F_{(ax)}}\) and \(\mathrm{PCl_4F_{(eq)}}\):</strong> The existence of an improper axis \(S_3\) requires the horizontal mirror plane \(\sigma_h\) perpendicular to \(C_3\). Because \(\sigma_h\) is absent in both monosubstituted molecules, neither possesses an \(S_3\) operation.</li>
+        <li><strong><em>trans</em>-1,2-Dichloroethene (\(\mathrm{C_2H_2Cl_2}\)):</strong> Its operations are \(E,\ C_2,\ \sigma_h,\ i\) (\(C_{2h}\), \(h = 4\)). A two-fold improper rotation \(S_2 = C_2 \otimes \sigma_h\) is identically equal to the centre of inversion (\(S_2 = i\)), so it is already accounted for by \(i\).</li>
+        </ul>
+
+        <svg id="svg-pcl5-improper-tracking" viewBox="0 0 720 445" width="100%" role="img"
+            aria-label="Atom-label tracking in PCl5 under C3, C3 squared, horizontal reflection sigma_h, and improper rotation S3"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-pcl5-improper-tracking .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-pcl5-improper-tracking .sub  { font: 700 15px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-pcl5-improper-tracking .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-pcl5-improper-tracking .bond { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+            #svg-pcl5-improper-tracking .back { stroke: var(--text); stroke-width: 1.9; stroke-dasharray: 4 4; stroke-linecap: round; fill: none; }
+            #svg-pcl5-improper-tracking .pln  { stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 4 3; fill: var(--accent); fill-opacity: 0.08; }
+            #svg-pcl5-improper-tracking .arr  { stroke: var(--link); stroke-width: 2; fill: none; marker-end: url(#svg-pcl5-improper-tracking-head); }
+            #svg-pcl5-improper-tracking .head { fill: var(--link); }
+            #svg-pcl5-improper-tracking .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-pcl5-improper-tracking .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; }
+            #svg-pcl5-improper-tracking .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                                font: 15px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-pcl5-improper-tracking .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-pcl5-improper-tracking .lbl.eq { color: var(--link); font-weight: 700; }
+        </style>
+        <defs>
+            <marker id="svg-pcl5-improper-tracking-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path class="head" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+        </defs>
+
+        <text class="ttl" x="360" y="26">Atom-Label Tracking under Proper and Improper Operations</text>
+
+        <!-- Row 1: Initial -> C3 -> C3^2 -->
+        <!-- Stage 1: Initial (cx=110, cy=125) -->
+        <line class="bond" x1="110" y1="125" x2="110" y2="76"/>
+        <line class="bond" x1="110" y1="125" x2="110" y2="174"/>
+        <line class="bond" x1="110" y1="125" x2="64" y2="125"/>
+        <line class="back" x1="110" y1="125" x2="146" y2="102"/>
+        <line class="bond" x1="110" y1="125" x2="146" y2="148"/>
+        <circle class="node" cx="110" cy="125" r="12"/>
+        <foreignObject x="94" y="113" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="92" y="48" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_5}\)</div>
+        </foreignObject>
+        <foreignObject x="92" y="178" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_4}\)</div>
+        </foreignObject>
+        <foreignObject x="24" y="113" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl_1}\)</div>
+        </foreignObject>
+        <foreignObject x="150" y="86" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl_2}\)</div>
+        </foreignObject>
+        <foreignObject x="150" y="142" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl_3}\)</div>
+        </foreignObject>
+        <text class="cap" x="110" y="216">Initial</text>
+
+        <!-- Arrow 1 -->
+        <line class="arr" x1="196" y1="125" x2="258" y2="125"/>
+        <foreignObject x="188" y="92" width="78" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(C_3\ (120^\circ)\)</div>
+        </foreignObject>
+
+        <!-- Stage 2: After C3 (cx=355, cy=125) -->
+        <line class="bond" x1="355" y1="125" x2="355" y2="76"/>
+        <line class="bond" x1="355" y1="125" x2="355" y2="174"/>
+        <line class="bond" x1="355" y1="125" x2="309" y2="125"/>
+        <line class="back" x1="355" y1="125" x2="391" y2="102"/>
+        <line class="bond" x1="355" y1="125" x2="391" y2="148"/>
+        <circle class="node" cx="355" cy="125" r="12"/>
+        <foreignObject x="339" y="113" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="337" y="48" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_5}\)</div>
+        </foreignObject>
+        <foreignObject x="337" y="178" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_4}\)</div>
+        </foreignObject>
+        <foreignObject x="269" y="113" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_3}\)</div>
+        </foreignObject>
+        <foreignObject x="395" y="86" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_1}\)</div>
+        </foreignObject>
+        <foreignObject x="395" y="142" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_2}\)</div>
+        </foreignObject>
+        <foreignObject x="285" y="200" width="140" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:14px;">After \(C_3\) (axial fixed)</div>
+        </foreignObject>
+
+        <!-- Arrow 2 -->
+        <line class="arr" x1="441" y1="125" x2="503" y2="125"/>
+        <foreignObject x="433" y="92" width="78" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(C_3\ (120^\circ)\)</div>
+        </foreignObject>
+
+        <!-- Stage 3: After C3^2 (cx=600, cy=125) -->
+        <line class="bond" x1="600" y1="125" x2="600" y2="76"/>
+        <line class="bond" x1="600" y1="125" x2="600" y2="174"/>
+        <line class="bond" x1="600" y1="125" x2="554" y2="125"/>
+        <line class="back" x1="600" y1="125" x2="636" y2="102"/>
+        <line class="bond" x1="600" y1="125" x2="636" y2="148"/>
+        <circle class="node" cx="600" cy="125" r="12"/>
+        <foreignObject x="584" y="113" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="582" y="48" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_5}\)</div>
+        </foreignObject>
+        <foreignObject x="582" y="178" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_4}\)</div>
+        </foreignObject>
+        <foreignObject x="514" y="113" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_2}\)</div>
+        </foreignObject>
+        <foreignObject x="640" y="86" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_3}\)</div>
+        </foreignObject>
+        <foreignObject x="640" y="142" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_1}\)</div>
+        </foreignObject>
+        <foreignObject x="530" y="200" width="140" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:14px;">After \(C_3^2\) (axial fixed)</div>
+        </foreignObject>
+
+        <!-- Horizontal Divider -->
+        <line class="div" x1="20" y1="230" x2="700" y2="230"/>
+        <line class="div" x1="340" y1="238" x2="340" y2="430"/>
+
+        <!-- Bottom Left: sigma_h on Initial (cx=170, cy=330) -->
+        <foreignObject x="60" y="238" width="220" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-weight:700;">Horizontal Reflection \(\sigma_h\) (on Initial)</div>
+        </foreignObject>
+        <ellipse class="pln" cx="170" cy="330" rx="74" ry="20"/>
+        <line class="bond" x1="170" y1="330" x2="170" y2="284"/>
+        <line class="bond" x1="170" y1="330" x2="170" y2="376"/>
+        <line class="bond" x1="170" y1="330" x2="124" y2="330"/>
+        <line class="back" x1="170" y1="330" x2="206" y2="308"/>
+        <line class="bond" x1="170" y1="330" x2="206" y2="352"/>
+        <circle class="node" cx="170" cy="330" r="12"/>
+        <foreignObject x="154" y="318" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="152" y="260" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_4}\)</div>
+        </foreignObject>
+        <foreignObject x="152" y="378" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_5}\)</div>
+        </foreignObject>
+        <foreignObject x="84" y="318" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl_1}\)</div>
+        </foreignObject>
+        <foreignObject x="210" y="292" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl_2}\)</div>
+        </foreignObject>
+        <foreignObject x="210" y="346" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl_3}\)</div>
+        </foreignObject>
+        <foreignObject x="40" y="406" width="260" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:14px;">\(\mathrm{Cl_4} \leftrightarrow \mathrm{Cl_5}\) swap; equatorial fixed</div>
+        </foreignObject>
+
+        <!-- Bottom Right: S3 = C3 x sigma_h (cx=525, cy=330) -->
+        <foreignObject x="385" y="238" width="280" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-weight:700;">Improper Rotation \(S_3 = C_3 \otimes \sigma_h\)</div>
+        </foreignObject>
+        <ellipse class="pln" cx="525" cy="330" rx="74" ry="20"/>
+        <line class="bond" x1="525" y1="330" x2="525" y2="284"/>
+        <line class="bond" x1="525" y1="330" x2="525" y2="376"/>
+        <line class="bond" x1="525" y1="330" x2="479" y2="330"/>
+        <line class="back" x1="525" y1="330" x2="561" y2="308"/>
+        <line class="bond" x1="525" y1="330" x2="561" y2="352"/>
+        <circle class="node" cx="525" cy="330" r="12"/>
+        <foreignObject x="509" y="318" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="507" y="260" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_4}\)</div>
+        </foreignObject>
+        <foreignObject x="507" y="378" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(\mathrm{Cl_5}\)</div>
+        </foreignObject>
+        <foreignObject x="439" y="318" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_3}\)</div>
+        </foreignObject>
+        <foreignObject x="565" y="292" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_1}\)</div>
+        </foreignObject>
+        <foreignObject x="565" y="346" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl eq">\(\mathrm{Cl_2}\)</div>
+        </foreignObject>
+        <foreignObject x="370" y="406" width="310" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);font-size:14px;">Both equatorial rotation and axial swap occur</div>
+        </foreignObject>
+        </svg>
+
+        <h3>Character Tables for \(\mathrm{PCl_5}\), \(\mathrm{PCl_4F_{(ax)}}\), and \(\mathrm{PCl_4F_{(eq)}}\)</h3>
+
+        <p>
+        Each character table lists the Schoenflies point-group symbol alongside its Hermann–Mauguin crystallographic notation, the symmetry classes, the group order \(h\), the irreducible representations (whose count equals the number of classes), and the transformation properties of translational vectors \((x, y, z)\), rotational vectors \((R_x, R_y, R_z)\), and quadratic functions.
+        </p>
+
+        <style>
+        .char-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+            color: var(--text);
+            background: transparent;
+            text-align: center;
+        }
+        .char-table th, .char-table td {
+            border: 1px solid var(--rule);
+            padding: 0.5rem 0.6rem;
+        }
+        .char-table th, .char-table td:first-child {
+            background: var(--code-bg);
+            font-weight: 700;
+        }
+        </style>
+
+        <h4>1. Character Table for \(\mathrm{PCl_5}\): \(D_{3h}\) (\(\overline{6}2m\)), \(h = 12\)</h4>
+
+        <p>
+        The \(D_{3h}\) group has \(6\) classes and therefore <strong>\(6\) irreducible representations</strong>: four 1D representations (\(A_1', A_2', A_1'', A_2''\)) and two 2D representations (\(E', E''\)).
+        </p>
+
+        <table class="char-table">
+        <thead>
+            <tr>
+            <th>\(D_{3h},\ \overline{6}2m\)</th>
+            <th>\(E\)</th>
+            <th>\(\sigma_h\)</th>
+            <th>\(2C_3\)</th>
+            <th>\(2S_3\)</th>
+            <th>\(3C_2'\)</th>
+            <th>\(3\sigma_v\)</th>
+            <th>Linear &amp; Rotational</th>
+            <th>Quadratic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(A_1'\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td></td>
+            <td>\(z^2,\ x^2 + y^2\)</td>
+            </tr>
+            <tr>
+            <td>\(A_2'\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(R_z\)</td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(A_1''\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td></td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(A_2''\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(z\)</td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(E'\)</td>
+            <td>\(2\)</td>
+            <td>\(2\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(0\)</td>
+            <td>\(0\)</td>
+            <td>\((x,\ y)\)</td>
+            <td>\((xy,\ x^2 - y^2)\)</td>
+            </tr>
+            <tr>
+            <td>\(E''\)</td>
+            <td>\(2\)</td>
+            <td>\(-2\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(0\)</td>
+            <td>\(0\)</td>
+            <td>\((R_x,\ R_y)\)</td>
+            <td>\((yz,\ zx)\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <p>
+        For example, molecular rotation about the principal \(z\)-axis (\(R_z\)) belongs to \(A_2'\): rotating about \(z\) leaves its sense unchanged under \(E, \sigma_h, 2C_3,\) and \(2S_3\) (\(\chi = +1\)), whereas rotating by \(180^\circ\) about a perpendicular \(C_2'\) axis or reflecting across a vertical plane \(\sigma_v\) reverses the direction of rotation (\(\chi = -1\)).
+        </p>
+
+        <h4>2. Character Table for \(\mathrm{PCl_4F_{(ax)}}\): \(C_{3v}\) (\(3m\)), \(h = 6\)</h4>
+
+        <p>
+        The \(C_{3v}\) group has \(3\) classes and <strong>\(3\) irreducible representations</strong> (\(A_1, A_2, E\)). In \(A_2\), rotation about the \(z\)-axis (\(R_z\)) is symmetric (\(+1\)) under \(C_3\) rotation but antisymmetric (\(-1\)) under vertical mirror reflection \(\sigma_v\).
+        </p>
+
+        <table class="char-table">
+        <thead>
+            <tr>
+            <th>\(C_{3v},\ 3m\)</th>
+            <th>\(E\)</th>
+            <th>\(2C_3\)</th>
+            <th>\(3\sigma_v\)</th>
+            <th>Linear &amp; Rotational</th>
+            <th>Quadratic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(A_1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(z\)</td>
+            <td>\(z^2,\ x^2 + y^2\)</td>
+            </tr>
+            <tr>
+            <td>\(A_2\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(R_z\)</td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(E\)</td>
+            <td>\(2\)</td>
+            <td>\(-1\)</td>
+            <td>\(0\)</td>
+            <td>\((x,\ y),\ (R_x,\ R_y)\)</td>
+            <td>\((xy,\ x^2 - y^2),\ (yz,\ zx)\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <h4>3. Character Table for \(\mathrm{PCl_4F_{(eq)}}\): \(C_{2v}\) (\(2mm\)), \(h = 4\)</h4>
+
+        <p>
+        The \(C_{2v}\) group has \(4\) classes and <strong>\(4\) irreducible representations</strong> (\(A_1, A_2, B_1, B_2\)).
+        </p>
+
+        <table class="char-table">
+        <thead>
+            <tr>
+            <th>\(C_{2v},\ 2mm\)</th>
+            <th>\(E\)</th>
+            <th>\(C_2\)</th>
+            <th>\(\sigma_v\)</th>
+            <th>\(\sigma_v'\)</th>
+            <th>Linear &amp; Quadratic</th>
+            <th>Rotational</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(A_1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(z,\ z^2,\ x^2,\ y^2\)</td>
+            <td></td>
+            </tr>
+            <tr>
+            <td>\(A_2\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(xy\)</td>
+            <td>\(R_z\)</td>
+            </tr>
+            <tr>
+            <td>\(B_1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(x,\ zx\)</td>
+            <td>\(R_y\)</td>
+            </tr>
+            <tr>
+            <td>\(B_2\)</td>
+            <td>\(1\)</td>
+            <td>\(-1\)</td>
+            <td>\(-1\)</td>
+            <td>\(1\)</td>
+            <td>\(y,\ yz\)</td>
+            <td>\(R_x\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <p>
+        <strong>Spectroscopic Application:</strong> Using these character tables, we can decompose the total degrees of freedom of a molecule into translational, rotational, and vibrational representations, and immediately identify which vibrational modes are <strong>IR-active</strong> (matching \(x, y, z\)) and which are <strong>Raman-active</strong> (matching quadratic terms \(x^2, y^2, z^2, xy, yz, zx\)).
+        </p>
+
+        <hr>
+    </div>
+</body>

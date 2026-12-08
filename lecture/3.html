@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Molecular Symmetry: Elements and Point Groups</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="2.html" rel="prev">\(\leftarrow\) Line Shapes, Intensity and the Beer-Lambert Lawy</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="4.html" rel="next">Group Multiplication Tables and Character Tables \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Molecular Symmetry: Elements and Point Groups</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+        <h3>Molecular Symmetry</h3>
+
+        <p>
+        Molecular symmetry characterizes the spatial geometry of a molecule and determines which spectroscopic transitions are allowed or forbidden, directly shaping the appearance of its spectrum.
+        </p>
+
+        <h4>Symmetry Elements and Operations</h4>
+
+        <p>
+        A <strong>symmetry element</strong> is a geometrical entity (a line, a plane, or a point) with respect to which a <strong>symmetry operation</strong> is performed. Performing a symmetry operation moves the molecule into a spatial configuration that is indistinguishable from its original orientation.
+        </p>
+
+        <p>The four fundamental symmetry elements are:</p>
+
+        <ul>
+        <li><strong>Axis of symmetry (\(C_n\)):</strong> Proper rotation about an axis.</li>
+        <li><strong>Plane of symmetry (\(\sigma\)):</strong> Reflection across a mirror plane.</li>
+        <li><strong>Centre of inversion (\(i\)):</strong> Inversion through a central point.</li>
+        <li><strong>Improper axis of rotation (\(S_n\)):</strong> Combined rotation followed by reflection across a perpendicular plane.</li>
+        </ul>
+
+        <svg id="svg-intro-h2o-co2" viewBox="0 0 720 275" width="100%" role="img"
+            aria-label="Comparison of symmetry elements in water and carbon dioxide"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-intro-h2o-co2 { --c-green: #1f7a4d; --c-orange: #b45309; }
+            @media (prefers-color-scheme: dark) {
+            #svg-intro-h2o-co2 { --c-green: #5fd09a; --c-orange: #f0a35e; }
+            }
+            #svg-intro-h2o-co2 .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-intro-h2o-co2 .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-intro-h2o-co2 .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-intro-h2o-co2 .bond { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+            #svg-intro-h2o-co2 .axis { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+            #svg-intro-h2o-co2 .pln  { stroke: var(--link); stroke-width: 1.4; stroke-dasharray: 4 3; fill: var(--link); fill-opacity: 0.1; }
+            #svg-intro-h2o-co2 .arr  { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#svg-intro-h2o-co2-head); }
+            #svg-intro-h2o-co2 .iarr { stroke: var(--c-green); stroke-width: 1.6; fill: none; marker-end: url(#svg-intro-h2o-co2-ghead); }
+            #svg-intro-h2o-co2 .head { fill: var(--accent); }
+            #svg-intro-h2o-co2 .ghead{ fill: var(--c-green); }
+            #svg-intro-h2o-co2 .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-intro-h2o-co2 .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; }
+            #svg-intro-h2o-co2 .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                    font: 16px/1.1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-intro-h2o-co2 .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-intro-h2o-co2 .lbl.pl { color: var(--link); }
+            #svg-intro-h2o-co2 .lbl.ok { color: var(--c-green); font-weight: 700; }
+            #svg-intro-h2o-co2 .lbl.no { color: var(--c-orange); font-weight: 700; }
+        </style>
+        <defs>
+            <marker id="svg-intro-h2o-co2-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path class="head" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+            <marker id="svg-intro-h2o-co2-ghead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path class="ghead" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+        </defs>
+
+        <text class="ttl" x="360" y="26">Initial Symmetry Element Check</text>
+        <line class="div" x1="360" y1="42" x2="360" y2="262"/>
+
+        <!-- Left Panel: H2O -->
+        <text class="sub" x="180" y="54">Water (Bent)</text>
+        <ellipse class="pln" cx="180" cy="134" rx="14" ry="52"/>
+        <line class="axis" x1="180" y1="68" x2="180" y2="196"/>
+        <path class="arr" d="M 168 76 A 14 6 0 1 0 192 76"/>
+        <line class="bond" x1="180" y1="112" x2="132" y2="166"/>
+        <line class="bond" x1="180" y1="112" x2="228" y2="166"/>
+        <circle class="node" cx="180" cy="112" r="13"/>
+        <foreignObject x="160" y="98" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div>
+        </foreignObject>
+        <foreignObject x="104" y="158" width="36" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="220" y="158" width="36" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="195" y="60" width="44" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="122" y="84" width="44" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl pl">\(\sigma_v\)</div>
+        </foreignObject>
+        <foreignObject x="30" y="206" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(1.\ \sigma\ \checkmark \qquad 2.\ C_2\ \checkmark\)</div>
+        </foreignObject>
+        <foreignObject x="30" y="234" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl no">\(3.\ \text{Centre of inversion } (i)\ \times\)</div>
+        </foreignObject>
+
+        <!-- Right Panel: CO2 -->
+        <text class="sub" x="540" y="54">Carbon Dioxide (Linear)</text>
+        <line class="axis" x1="540" y1="68" x2="540" y2="196"/>
+        <line class="axis" x1="418" y1="136" x2="662" y2="136"/>
+        <line class="bond" x1="468" y1="132" x2="526" y2="132"/>
+        <line class="bond" x1="468" y1="140" x2="526" y2="140"/>
+        <line class="bond" x1="554" y1="132" x2="612" y2="132"/>
+        <line class="bond" x1="554" y1="140" x2="612" y2="140"/>
+        <circle class="node" cx="540" cy="136" r="13"/>
+        <circle class="node" cx="456" cy="136" r="13"/>
+        <circle class="node" cx="624" cy="136" r="13"/>
+        <foreignObject x="520" y="122" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{C}\)</div>
+        </foreignObject>
+        <foreignObject x="436" y="122" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div>
+        </foreignObject>
+        <foreignObject x="604" y="122" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{O}\)</div>
+        </foreignObject>
+        <line class="iarr" x1="522" y1="108" x2="466" y2="108"/>
+        <line class="iarr" x1="558" y1="108" x2="614" y2="108"/>
+        <foreignObject x="548" y="62" width="44" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="106" width="48" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_\infty\)</div>
+        </foreignObject>
+        <foreignObject x="498" y="94" width="36" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(i\)</div>
+        </foreignObject>
+        <foreignObject x="390" y="206" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(1.\ \sigma\ \checkmark \qquad 2.\ C_n\ \checkmark\)</div>
+        </foreignObject>
+        <foreignObject x="390" y="234" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(3.\ \text{Centre of inversion } (i)\ \checkmark\)</div>
+        </foreignObject>
+        </svg>
+
+        <h4>1. Axis of Symmetry (\(C_n\))</h4>
+
+        <p>
+        An <strong>axis of symmetry</strong> (\(C_n\)) is an imaginary line passing through a molecule such that rotation about this line by an angle \(\theta = \frac{360^\circ}{n}\) produces an orientation indistinguishable from the initial molecule. The integer \(n\) is the <strong>order</strong> of the axis:
+        </p>
+
+        \[
+        n = \frac{360^\circ}{\theta}
+        \]
+
+        <p>
+        When a molecule possesses more than one rotational axis, the axis with the <strong>highest value of \(n\)</strong> is designated as the <strong>principal axis of symmetry</strong>.
+        </p>
+
+        <p><strong>Atom-Label Tracking in Ammonia (\(\mathrm{NH_3}\)):</strong></p>
+
+        <p>
+        Ammonia has a trigonal pyramidal geometry with a \(C_3\) axis passing vertically through the nitrogen atom. Rotating by \(\theta = 120^\circ\) (\(n = \frac{360^\circ}{120^\circ} = 3\)) cyclically permutes the three hydrogen atoms while leaving the nitrogen atom fixed. Three successive \(120^\circ\) rotations (\(360^\circ\) total) restore the exact original arrangement (\(C_3^3 = E\)).
+        </p>
+
+        <svg id="svg-nh3-c3-tracking" viewBox="0 0 720 305" width="100%" role="img"
+            aria-label="Successive 120 degree C3 rotations of ammonia showing atom label permutations"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-nh3-c3-tracking .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-nh3-c3-tracking .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-nh3-c3-tracking .bond  { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+            #svg-nh3-c3-tracking .back  { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; fill: none; }
+            #svg-nh3-c3-tracking .axis  { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+            #svg-nh3-c3-tracking .arr   { stroke: var(--link); stroke-width: 2; fill: none; marker-end: url(#svg-nh3-c3-tracking-head); }
+            #svg-nh3-c3-tracking .head  { fill: var(--link); }
+            #svg-nh3-c3-tracking .node  { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+            #svg-nh3-c3-tracking .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                        font: 16px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-nh3-c3-tracking .lbl.fixed  { color: var(--accent); font-weight: 700; }
+            #svg-nh3-c3-tracking .lbl.change { color: var(--link); font-weight: 700; }
+        </style>
+        <defs>
+            <marker id="svg-nh3-c3-tracking-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path class="head" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+        </defs>
+
+        <text class="ttl" x="360" y="26">Successive \(C_3\) Rotations of \(\mathrm{NH_3}\)</text>
+        <rect x="0" y="0" width="0" height="0" fill="none"/>
+
+        <!-- Replace title with clean plain SVG text + LaTeX subtitle -->
+        <style>#svg-nh3-c3-tracking .ttl { display: none; }</style>
+        <text x="360" y="26" style="font:700 18px 'Times New Roman',Times,serif;fill:var(--text);text-anchor:middle;">Atom-Label Tracking in Ammonia</text>
+
+        <!-- Stage 1: Initial -->
+        <line class="axis" x1="120" y1="48" x2="120" y2="195"/>
+        <line class="back" x1="120" y1="96" x2="68" y2="156"/>
+        <line class="bond" x1="120" y1="96" x2="112" y2="174"/>
+        <line class="bond" x1="120" y1="96" x2="174" y2="156"/>
+        <circle class="node" cx="120" cy="96" r="13"/>
+        <foreignObject x="100" y="82" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl fixed">\(\mathrm{N}\)</div>
+        </foreignObject>
+        <foreignObject x="32" y="148" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_A}\)</div>
+        </foreignObject>
+        <foreignObject x="88" y="176" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_C}\)</div>
+        </foreignObject>
+        <foreignObject x="166" y="148" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_B}\)</div>
+        </foreignObject>
+        <text class="cap" x="120" y="216">Initial (0°)</text>
+
+        <!-- Arrow 1 -->
+        <line class="arr" x1="204" y1="128" x2="276" y2="128"/>
+        <foreignObject x="192" y="94" width="96" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(C_3\ (120^\circ)\)</div>
+        </foreignObject>
+
+        <!-- Stage 2: 120 deg -->
+        <line class="axis" x1="360" y1="48" x2="360" y2="195"/>
+        <line class="back" x1="360" y1="96" x2="308" y2="156"/>
+        <line class="bond" x1="360" y1="96" x2="352" y2="174"/>
+        <line class="bond" x1="360" y1="96" x2="414" y2="156"/>
+        <circle class="node" cx="360" cy="96" r="13"/>
+        <foreignObject x="340" y="82" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl fixed">\(\mathrm{N}\)</div>
+        </foreignObject>
+        <foreignObject x="272" y="148" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_C}\)</div>
+        </foreignObject>
+        <foreignObject x="328" y="176" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_B}\)</div>
+        </foreignObject>
+        <foreignObject x="406" y="148" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_A}\)</div>
+        </foreignObject>
+        <text class="cap" x="360" y="216">After 120°</text>
+
+        <!-- Arrow 2 -->
+        <line class="arr" x1="444" y1="128" x2="516" y2="128"/>
+        <foreignObject x="432" y="94" width="96" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(C_3\ (120^\circ)\)</div>
+        </foreignObject>
+
+        <!-- Stage 3: 240 deg -->
+        <line class="axis" x1="600" y1="48" x2="600" y2="195"/>
+        <line class="back" x1="600" y1="96" x2="548" y2="156"/>
+        <line class="bond" x1="600" y1="96" x2="592" y2="174"/>
+        <line class="bond" x1="600" y1="96" x2="654" y2="156"/>
+        <circle class="node" cx="600" cy="96" r="13"/>
+        <foreignObject x="580" y="82" width="40" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl fixed">\(\mathrm{N}\)</div>
+        </foreignObject>
+        <foreignObject x="512" y="148" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_B}\)</div>
+        </foreignObject>
+        <foreignObject x="568" y="176" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_A}\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="148" width="44" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(\mathrm{H_C}\)</div>
+        </foreignObject>
+        <text class="cap" x="600" y="216">After 240°</text>
+
+        <!-- Return Arrow -->
+        <path class="arr" d="M 600 226 L 600 256 L 120 256 L 120 228"/>
+        <foreignObject x="250" y="258" width="220" height="28" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl change">\(C_3\ (120^\circ)\ \Rightarrow\ C_3^3 = E\ (360^\circ)\)</div>
+        </foreignObject>
+        </svg>
+
+        <p><strong>Examples of Principal and Subsidiary Axes:</strong></p>
+
+        <ul>
+        <li><strong><em>para</em>-Dichlorobenzene (\(\mathrm{C_6H_4Cl_2}\)):</strong> Possesses \(3\,C_2\) axes that are mutually perpendicular to one another: one passing through both \(\mathrm{C-Cl}\) bonds, one in the ring plane bisecting opposite \(\mathrm{C-C}\) bonds, and one perpendicular to the molecular ring plane.</li>
+        <li><strong>Square planar complex (\([\mathrm{PtCl_4}]^{2-}\)):</strong> Possesses a \(C_4\) axis (\(90^\circ\) rotation) perpendicular to the molecular plane, which is the <strong>principal axis</strong> (highest \(n\)), along with a collinear \(C_2\) axis and \(4\,C_2\) axes in the molecular plane perpendicular to \(C_4\) (two through opposite \(\mathrm{Cl-Pt-Cl}\) bonds and two bisecting \(\mathrm{Cl-Pt-Cl}\) angles).</li>
+        <li><strong>Benzene (\(\mathrm{C_6H_6}\)):</strong> Possesses a \(C_6\) principal axis (\(60^\circ\) rotation) perpendicular to the hexagonal ring—which simultaneously generates collinear \(C_3\) (\(120^\circ\)) and \(C_2\) (\(180^\circ\)) operations—plus \(6\,C_2\) axes in the ring plane perpendicular to \(C_6\) (three through opposite \(\mathrm{C-H}\) bonds and three bisecting opposite \(\mathrm{C-C}\) bonds).</li>
+        </ul>
+
+        <svg id="svg-principal-axes-examples" viewBox="0 0 720 315" width="100%" role="img"
+            aria-label="Principal and perpendicular rotational axes in para-dichlorobenzene, square planar PtCl4, and benzene"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-principal-axes-examples .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-principal-axes-examples .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-principal-axes-examples .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-principal-axes-examples .bond { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+            #svg-principal-axes-examples .ring { stroke: var(--text); stroke-width: 1.6; fill: none; }
+            #svg-principal-axes-examples .prin { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+            #svg-principal-axes-examples .subax{ stroke: var(--link); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+            #svg-principal-axes-examples .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-principal-axes-examples .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; }
+            #svg-principal-axes-examples .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                                font: 15px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-principal-axes-examples .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-principal-axes-examples .lbl.sb { color: var(--link); }
+        </style>
+
+        <text class="ttl" x="360" y="26">Principal Axis and Perpendicular Axes</text>
+        <line class="div" x1="240" y1="44" x2="240" y2="296"/>
+        <line class="div" x1="480" y1="44" x2="480" y2="296"/>
+
+        <!-- Panel 1: para-Dichlorobenzene -->
+        <text class="sub" x="120" y="54">para-Dichlorobenzene</text>
+        <polygon class="bond" points="120,118 148,134 148,166 120,182 92,166 92,134"/>
+        <circle class="ring" cx="120" cy="150" r="14"/>
+        <line class="bond" x1="120" y1="118" x2="120" y2="96"/>
+        <line class="bond" x1="120" y1="182" x2="120" y2="204"/>
+        <line class="bond" x1="148" y1="134" x2="165" y2="124"/>
+        <line class="bond" x1="148" y1="166" x2="165" y2="176"/>
+        <line class="bond" x1="92" y1="134" x2="75" y2="124"/>
+        <line class="bond" x1="92" y1="166" x2="75" y2="176"/>
+        <!-- Axes -->
+        <line class="prin" x1="120" y1="66" x2="120" y2="232"/>
+        <line class="subax" x1="48" y1="150" x2="192" y2="150"/>
+        <circle cx="120" cy="150" r="4" fill="var(--link)"/>
+        <!-- Labels -->
+        <foreignObject x="104" y="72" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="104" y="204" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="166" y="112" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="166" y="166" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="50" y="112" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="50" y="166" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="132" y="60" width="34" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="188" y="138" width="34" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sb">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="30" y="246" width="180" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(3\,C_2\ (\text{mutually }\perp)\)</div>
+        </foreignObject>
+        <text class="cap" x="120" y="290">Highest order: n = 2</text>
+
+        <!-- Panel 2: Square planar PtCl4 -->
+        <text class="sub" x="360" y="54">Square Planar Symmetry</text>
+        <!-- In-plane C2 axes -->
+        <line class="subax" x1="292" y1="106" x2="428" y2="194"/>
+        <line class="subax" x1="292" y1="194" x2="428" y2="106"/>
+        <line class="subax" x1="282" y1="150" x2="438" y2="150"/>
+        <!-- Bonds -->
+        <line class="bond" x1="360" y1="150" x2="310" y2="118"/>
+        <line class="bond" x1="360" y1="150" x2="410" y2="118"/>
+        <line class="bond" x1="360" y1="150" x2="310" y2="182"/>
+        <line class="bond" x1="360" y1="150" x2="410" y2="182"/>
+        <!-- Principal C4 axis -->
+        <line class="prin" x1="360" y1="68" x2="360" y2="230"/>
+        <circle class="node" cx="360" cy="150" r="14"/>
+        <foreignObject x="342" y="137" width="36" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Pt}\)</div>
+        </foreignObject>
+        <foreignObject x="284" y="102" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="404" y="102" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="284" y="176" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="404" y="176" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="372" y="64" width="36" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_4\)</div>
+        </foreignObject>
+        <foreignObject x="428" y="138" width="34" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl sb">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="260" y="246" width="200" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(1\,C_4\ (\text{principal}),\ 4\,C_2\)</div>
+        </foreignObject>
+        <text class="cap" x="360" y="290">Highest order: n = 4</text>
+
+        <!-- Panel 3: Benzene -->
+        <text class="sub" x="600" y="54">Benzene</text>
+        <!-- In-plane C2 axes -->
+        <line class="subax" x1="534" y1="150" x2="666" y2="150"/>
+        <line class="subax" x1="552" y1="102" x2="648" y2="198"/>
+        <line class="subax" x1="552" y1="198" x2="648" y2="102"/>
+        <polygon class="bond" points="600,118 628,134 628,166 600,182 572,166 572,134"/>
+        <circle class="ring" cx="600" cy="150" r="14"/>
+        <line class="bond" x1="600" y1="118" x2="600" y2="100"/>
+        <line class="bond" x1="600" y1="182" x2="600" y2="200"/>
+        <line class="bond" x1="628" y1="134" x2="644" y2="125"/>
+        <line class="bond" x1="628" y1="166" x2="644" y2="175"/>
+        <line class="bond" x1="572" y1="134" x2="556" y2="125"/>
+        <line class="bond" x1="572" y1="166" x2="556" y2="175"/>
+        <line class="prin" x1="600" y1="68" x2="600" y2="230"/>
+        <foreignObject x="588" y="78" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="588" y="200" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="114" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="164" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="530" y="114" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="530" y="164" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="612" y="64" width="76" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_6\ (C_3, C_2)\)</div>
+        </foreignObject>
+        <foreignObject x="500" y="246" width="200" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(1\,C_6\ (\text{principal}),\ 6\,C_2\)</div>
+        </foreignObject>
+        <text class="cap" x="600" y="290">Highest order: n = 6</text>
+        </svg>
+
+        <p><strong>Geometric Isomers of 1,2-Dichloroethene (\(\mathrm{C_2H_2Cl_2}\)):</strong></p>
+
+        <ul>
+        <li><strong><em>cis</em>-1,2-Dichloroethene:</strong> Has a \(C_2\) axis in the molecular plane bisecting the \(\mathrm{C=C}\) bond (swapping the left \(\mathrm{C, H, Cl}\) with the right \(\mathrm{C, H, Cl}\)). An axis along the \(\mathrm{C=C}\) bond is <em>not</em> a \(C_2\) axis because a \(180^\circ\) rotation exchanges \(\mathrm{Cl}\) with \(\mathrm{H}\).</li>
+        <li><strong><em>trans</em>-1,2-Dichloroethene:</strong> Has a \(C_2\) axis perpendicular to the molecular plane passing through the midpoint of the \(\mathrm{C=C}\) bond. Lines passing through the two \(\mathrm{Cl}\) atoms or through the two \(\mathrm{H}\) atoms are <em>not</em> \(C_2\) axes because the two carbon atoms do not lie on those lines and are displaced upon \(180^\circ\) rotation.</li>
+        </ul>
+
+        <h4>2. Plane of Symmetry (\(\sigma_h, \sigma_v, \sigma_d\))</h4>
+
+        <p>
+        A <strong>plane of symmetry</strong> (\(\sigma\)) is an imaginary plane dividing a molecule into two mirror-image halves. Mirror planes are classified relative to the <strong>principal axis of symmetry (\(C_n\))</strong>:
+        </p>
+
+        <ul>
+        <li><strong>Vertical mirror plane (\(\sigma_v\)):</strong> A plane that <em>contains</em> the principal axis \(C_n\).</li>
+        <li><strong>Horizontal mirror plane (\(\sigma_h\)):</strong> A plane oriented <em>perpendicular</em> (\(\perp\)) to the principal axis \(C_n\).</li>
+        <li><strong>Dihedral mirror plane (\(\sigma_d\)):</strong> A vertical mirror plane containing \(C_n\) that bisects the angle between two adjacent perpendicular \(C_2\) axes.</li>
+        </ul>
+
+        <p><strong>Examples of Mirror Planes:</strong></p>
+
+        <ul>
+        <li><strong>Water (\(\mathrm{H_2O}\)):</strong> Contains two vertical mirror planes (\(\sigma_v\) and \(\sigma_v'\)) that both include the \(C_2\) principal axis—one is the molecular plane and the other bisects the \(\mathrm{H-O-H}\) angle perpendicular to the molecular plane.</li>
+        <li><strong>Ammonia (\(\mathrm{NH_3}\)):</strong> Contains \(3\,\sigma_v\) planes (\(\sigma_v, \sigma_v', \sigma_v''\)), each passing through the \(C_3\) axis and one \(\mathrm{N-H}\) bond while bisecting the opposite \(\mathrm{H-N-H}\) angle.</li>
+        <li><strong><em>trans</em>-1,2-Dichloroethene:</strong> Contains \(1\,\sigma_h\) plane (the planar molecular plane itself, which is perpendicular to the out-of-plane \(C_2\) principal axis) and no \(\sigma_v\) planes.</li>
+        <li><strong>Benzene (\(\mathrm{C_6H_6}\)):</strong> Contains \(1\,\sigma_h\) plane (the molecular plane perpendicular to \(C_6\)) and \(6\) vertical planes containing \(C_6\), split into \(3\,\sigma_v\) (passing through opposite \(\mathrm{C-H}\) bonds) and \(3\,\sigma_d\) (bisecting opposite \(\mathrm{C-C}\) bonds).</li>
+        </ul>
+
+        <svg id="svg-dichloroethene-isomers" viewBox="0 0 720 315" width="100%" role="img"
+            aria-label="Comparison of symmetry elements in cis and trans 1,2-dichloroethene"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-dichloroethene-isomers { --c-green: #1f7a4d; --c-orange: #b45309; }
+            @media (prefers-color-scheme: dark) {
+            #svg-dichloroethene-isomers { --c-green: #5fd09a; --c-orange: #f0a35e; }
+            }
+            #svg-dichloroethene-isomers .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-dichloroethene-isomers .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-dichloroethene-isomers .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-dichloroethene-isomers .bond { stroke: var(--text); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+            #svg-dichloroethene-isomers .axis { stroke: var(--accent); stroke-width: 1.7; stroke-dasharray: 5 4; fill: none; }
+            #svg-dichloroethene-isomers .bad  { stroke: var(--c-orange); stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; }
+            #svg-dichloroethene-isomers .pln  { stroke: var(--link); stroke-width: 1.4; stroke-dasharray: 4 3; fill: var(--link); fill-opacity: 0.1; }
+            #svg-dichloroethene-isomers .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-dichloroethene-isomers .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                                font: 15px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-dichloroethene-isomers .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-dichloroethene-isomers .lbl.pl { color: var(--link); }
+            #svg-dichloroethene-isomers .lbl.no { color: var(--c-orange); }
+            #svg-dichloroethene-isomers .lbl.ok { color: var(--c-green); font-weight: 700; }
+        </style>
+
+        <text class="ttl" x="360" y="26">Isomeric Comparison: 1,2-Dichloroethene</text>
+        <line class="div" x1="360" y1="42" x2="360" y2="300"/>
+
+        <!-- Left Panel: cis-1,2-dichloroethene -->
+        <text class="sub" x="180" y="54">cis-1,2-Dichloroethene</text>
+        <rect class="pln" x="166" y="76" width="28" height="142" rx="4"/>
+        <line class="axis" x1="180" y1="62" x2="180" y2="228"/>
+        <line class="bad" x1="92" y1="146" x2="268" y2="146"/>
+        <!-- C=C and substituents -->
+        <line class="bond" x1="156" y1="143" x2="204" y2="143"/>
+        <line class="bond" x1="156" y1="149" x2="204" y2="149"/>
+        <line class="bond" x1="146" y1="138" x2="122" y2="108"/>
+        <line class="bond" x1="214" y1="138" x2="238" y2="108"/>
+        <line class="bond" x1="146" y1="154" x2="122" y2="184"/>
+        <line class="bond" x1="214" y1="154" x2="238" y2="184"/>
+        <foreignObject x="136" y="133" width="24" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{C}\)</div>
+        </foreignObject>
+        <foreignObject x="200" y="133" width="24" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{C}\)</div>
+        </foreignObject>
+        <foreignObject x="96" y="88" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="232" y="88" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="100" y="182" width="24" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="236" y="182" width="24" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="192" y="58" width="34" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2\)</div>
+        </foreignObject>
+        <foreignObject x="132" y="68" width="34" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl pl">\(\sigma_v'\)</div>
+        </foreignObject>
+        <foreignObject x="268" y="134" width="46" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl no">\(C_2\ \times\)</div>
+        </foreignObject>
+        <foreignObject x="30" y="242" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2,\ \sigma_v,\ \sigma_v'\ \implies\ C_{2v}\)</div>
+        </foreignObject>
+        <text class="cap" x="180" y="288">In-plane C₂ axis; no centre of inversion</text>
+
+        <!-- Right Panel: trans-1,2-dichloroethene -->
+        <text class="sub" x="540" y="54">trans-1,2-Dichloroethene</text>
+        <rect class="pln" x="454" y="84" width="172" height="124" rx="6"/>
+        <line class="bad" x1="472" y1="86" x2="608" y2="206"/>
+        <line class="axis" x1="540" y1="62" x2="540" y2="228"/>
+        <!-- C=C and substituents -->
+        <line class="bond" x1="516" y1="143" x2="564" y2="143"/>
+        <line class="bond" x1="516" y1="149" x2="564" y2="149"/>
+        <line class="bond" x1="506" y1="138" x2="482" y2="108"/>
+        <line class="bond" x1="574" y1="154" x2="598" y2="184"/>
+        <line class="bond" x1="506" y1="154" x2="482" y2="184"/>
+        <line class="bond" x1="574" y1="138" x2="598" y2="108"/>
+        <circle cx="540" cy="146" r="4" fill="var(--c-green)"/>
+        <foreignObject x="496" y="133" width="24" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{C}\)</div>
+        </foreignObject>
+        <foreignObject x="560" y="133" width="24" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{C}\)</div>
+        </foreignObject>
+        <foreignObject x="456" y="88" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="594" y="182" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="460" y="182" width="24" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="596" y="88" width="24" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H}\)</div>
+        </foreignObject>
+        <foreignObject x="552" y="58" width="54" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2\ (\perp)\)</div>
+        </foreignObject>
+        <foreignObject x="628" y="134" width="34" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl pl">\(\sigma_h\)</div>
+        </foreignObject>
+        <foreignObject x="528" y="116" width="24" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(i\)</div>
+        </foreignObject>
+        <foreignObject x="610" y="198" width="46" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl no">\(C_2\ \times\)</div>
+        </foreignObject>
+        <foreignObject x="390" y="242" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_2,\ \sigma_h,\ i\ \implies\ C_{2h}\)</div>
+        </foreignObject>
+        <text class="cap" x="540" y="288">Carbons do not lie on Cl···Cl line</text>
+        </svg>
+
+        <h4>3. Centre of Inversion (\(i\))</h4>
+
+        <p>
+        A <strong>centre of inversion</strong> (\(i\)) is a point at the geometric centre of a molecule such that inverting every atom from coordinates \((x, y, z)\) through the centre to \((-x, -y, -z)\) places it onto an identical atom at an equal distance on the opposite side. Molecules possessing an inversion centre are termed <strong>centrosymmetric</strong>.
+        </p>
+
+        <ul>
+        <li><strong>Carbon dioxide (\(\mathrm{CO_2}\)):</strong> Has a centre of inversion located at the central carbon atom (inverting one oxygen atom through \(\mathrm{C}\) maps it onto the opposite oxygen atom).</li>
+        <li><strong>Water (\(\mathrm{H_2O}\)):</strong> Does <em>not</em> possess a centre of inversion.</li>
+        </ul>
+
+        <h4>4. Improper Axis of Rotation (\(S_n\))</h4>
+
+        <p>
+        An <strong>improper axis of rotation</strong> (\(S_n\)) involves two successive operations: a proper rotation by \(\theta = \frac{360^\circ}{n}\) about an axis, followed by a reflection (\(\sigma_h\)) across a plane perpendicular to that axis, yielding an orientation indistinguishable from the initial molecule:
+        </p>
+
+        \[
+        S_n = C_n \otimes \sigma_h
+        \]
+
+        <p>
+        Here, \(\otimes\) denotes the successive execution of operations. This operator is <strong>commutative</strong>, meaning the order of rotation and perpendicular reflection does not affect the outcome:
+        </p>
+
+        \[
+        C_n \otimes \sigma_h = \sigma_h \otimes C_n = S_n
+        \]
+
+        <p>
+        Note that a two-fold improper rotation is identically equal to a centre of inversion:
+        </p>
+
+        \[
+        S_2 = i \quad (\text{centrosymmetric})
+        \]
+
+        <p><strong>Example — Staggered Ethane (\(\mathrm{C_2H_6}\)):</strong></p>
+
+        <p>
+        In its staggered conformation (viewed along the \(\mathrm{C-C}\) bond axis), ethane possesses a \(C_3\) axis (\(120^\circ\) rotation) but does <em>not</em> possess a \(C_6\) axis (\(60^\circ\) rotation alone shifts the front \(\mathrm{C-H}\) bonds into the staggered positions of the back \(\mathrm{C-H}\) bonds). However, performing a \(60^\circ\) rotation (\(C_6\)) followed by a reflection across the plane perpendicular to the \(\mathrm{C-C}\) bond (\(\sigma_h\)) swaps the front and back methyl groups and restores the exact original staggered geometry. Thus, staggered ethane has an \(S_6\) improper axis (\(S_6 = C_6 \otimes \sigma_h\)).
+        </p>
+
+        <svg id="svg-ethane-s6-operation" viewBox="0 0 720 315" width="100%" role="img"
+            aria-label="Improper rotation S6 in staggered ethane shown via Newman projections"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-ethane-s6-operation { --c-green: #1f7a4d; --c-orange: #b45309; }
+            @media (prefers-color-scheme: dark) {
+            #svg-ethane-s6-operation { --c-green: #5fd09a; --c-orange: #f0a35e; }
+            }
+            #svg-ethane-s6-operation .ttl   { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-ethane-s6-operation .cap   { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-ethane-s6-operation .front { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+            #svg-ethane-s6-operation .back  { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+            #svg-ethane-s6-operation .ring  { stroke: var(--accent); stroke-width: 2; fill: var(--bg); }
+            #svg-ethane-s6-operation .arr   { stroke: var(--link); stroke-width: 2; fill: none; marker-end: url(#svg-ethane-s6-operation-head); }
+            #svg-ethane-s6-operation .head  { fill: var(--link); }
+            #svg-ethane-s6-operation .lbl   { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                            font: 15px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-ethane-s6-operation .lbl.bk { color: var(--accent); font-weight: 700; }
+            #svg-ethane-s6-operation .lbl.op { color: var(--link); font-weight: 700; }
+            #svg-ethane-s6-operation .lbl.no { color: var(--c-orange); font-weight: 700; }
+            #svg-ethane-s6-operation .lbl.ok { color: var(--c-green); font-weight: 700; }
+        </style>
+        <defs>
+            <marker id="svg-ethane-s6-operation-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path class="head" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+        </defs>
+
+        <text class="ttl" x="360" y="26">Improper Rotation in Staggered Ethane (Newman Projection)</text>
+
+        <!-- Panel 1: Initial (cx = 120, cy = 148) -->
+        <!-- Back bonds (60, 180, 300 deg) -->
+        <line class="back" x1="120" y1="148" x2="165" y2="122"/>
+        <line class="back" x1="120" y1="148" x2="120" y2="200"/>
+        <line class="back" x1="120" y1="148" x2="75" y2="122"/>
+        <circle class="ring" cx="120" cy="148" r="30"/>
+        <!-- Front bonds (0, 120, 240 deg) -->
+        <line class="front" x1="120" y1="148" x2="120" y2="96"/>
+        <line class="front" x1="120" y1="148" x2="165" y2="174"/>
+        <line class="front" x1="120" y1="148" x2="75" y2="174"/>
+        <!-- Labels -->
+        <foreignObject x="102" y="68" width="36" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_1}\)</div>
+        </foreignObject>
+        <foreignObject x="166" y="106" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_A}\)</div>
+        </foreignObject>
+        <foreignObject x="166" y="168" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_2}\)</div>
+        </foreignObject>
+        <foreignObject x="102" y="202" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_B}\)</div>
+        </foreignObject>
+        <foreignObject x="36" y="168" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_3}\)</div>
+        </foreignObject>
+        <foreignObject x="36" y="106" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_C}\)</div>
+        </foreignObject>
+        <text class="cap" x="120" y="246">Initial staggered</text>
+
+        <!-- Arrow 1 -->
+        <line class="arr" x1="204" y1="148" x2="274" y2="148"/>
+        <foreignObject x="192" y="114" width="94" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl op">\(C_6\ (60^\circ)\)</div>
+        </foreignObject>
+
+        <!-- Panel 2: After C6 (cx = 360, cy = 148) -->
+        <!-- Back bonds rotated 60 deg -> (120, 240, 0 deg) -->
+        <line class="back" x1="360" y1="148" x2="405" y2="174"/>
+        <line class="back" x1="360" y1="148" x2="315" y2="174"/>
+        <line class="back" x1="360" y1="148" x2="360" y2="96"/>
+        <circle class="ring" cx="360" cy="148" r="30"/>
+        <!-- Front bonds rotated 60 deg -> (60, 180, 300 deg) -->
+        <line class="front" x1="360" y1="148" x2="405" y2="122"/>
+        <line class="front" x1="360" y1="148" x2="360" y2="200"/>
+        <line class="front" x1="360" y1="148" x2="315" y2="122"/>
+        <!-- Labels -->
+        <foreignObject x="342" y="68" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_C}\)</div>
+        </foreignObject>
+        <foreignObject x="406" y="106" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_1}\)</div>
+        </foreignObject>
+        <foreignObject x="406" y="168" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_A}\)</div>
+        </foreignObject>
+        <foreignObject x="342" y="202" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_2}\)</div>
+        </foreignObject>
+        <foreignObject x="276" y="168" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_B}\)</div>
+        </foreignObject>
+        <foreignObject x="276" y="106" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_3}\)</div>
+        </foreignObject>
+        <foreignObject x="270" y="232" width="180" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl no">\(C_6\text{ alone }\times\)</div>
+        </foreignObject>
+
+        <!-- Arrow 2 -->
+        <line class="arr" x1="444" y1="148" x2="514" y2="148"/>
+        <foreignObject x="434" y="114" width="90" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl op">\(\sigma_h\ (\perp)\)</div>
+        </foreignObject>
+
+        <!-- Panel 3: After sigma_h (cx = 600, cy = 148) -> Front & Back swap -->
+        <line class="back" x1="600" y1="148" x2="645" y2="122"/>
+        <line class="back" x1="600" y1="148" x2="600" y2="200"/>
+        <line class="back" x1="600" y1="148" x2="555" y2="122"/>
+        <circle class="ring" cx="600" cy="148" r="30"/>
+        <line class="front" x1="600" y1="148" x2="600" y2="96"/>
+        <line class="front" x1="600" y1="148" x2="645" y2="174"/>
+        <line class="front" x1="600" y1="148" x2="555" y2="174"/>
+        <foreignObject x="582" y="68" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_C}\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="106" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_1}\)</div>
+        </foreignObject>
+        <foreignObject x="646" y="168" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_A}\)</div>
+        </foreignObject>
+        <foreignObject x="582" y="202" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_2}\)</div>
+        </foreignObject>
+        <foreignObject x="516" y="168" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{H_B}\)</div>
+        </foreignObject>
+        <foreignObject x="516" y="106" width="38" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl bk">\(\mathrm{H_3}\)</div>
+        </foreignObject>
+        <foreignObject x="510" y="232" width="180" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ok">\(S_6 = C_6 \otimes \sigma_h\ \checkmark\)</div>
+        </foreignObject>
+
+        <foreignObject x="110" y="274" width="500" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="color:var(--muted);">Legend: dark bonds = front carbon; coloured bonds/ring = back carbon. Commutative: \(C_6 \otimes \sigma_h = \sigma_h \otimes C_6\).</div>
+        </foreignObject>
+        </svg>
+
+        <h4>Comparison of Dichlorobenzene Isomers</h4>
+
+        <p>
+        Changing the relative positions of substituents alters the set of symmetry elements present in a molecule, which in turn determines its point group and spectroscopic behavior:
+        </p>
+
+        <style>
+        .sym-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+            color: var(--text);
+            background: transparent;
+        }
+        .sym-table th, .sym-table td {
+            border: 1px solid var(--rule);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .sym-table th, .sym-table td:first-child {
+            background: var(--code-bg);
+            font-weight: 700;
+        }
+        </style>
+
+        <table class="sym-table">
+        <thead>
+            <tr>
+            <th>Isomer</th>
+            <th>Rotational Axes &amp; Mirror Planes</th>
+            <th>Centre of Inversion (\(i\))</th>
+            <th>Point Group</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td><em>ortho</em>-Dichlorobenzene</td>
+            <td>\(1\,C_2,\ \sigma_v,\ \sigma_v'\)</td>
+            <td>Does not exist</td>
+            <td>\(C_{2v}\)</td>
+            </tr>
+            <tr>
+            <td><em>meta</em>-Dichlorobenzene</td>
+            <td>\(1\,C_2,\ \sigma_v,\ \sigma_v'\)</td>
+            <td>Does not exist</td>
+            <td>\(C_{2v}\)</td>
+            </tr>
+            <tr>
+            <td><em>para</em>-Dichlorobenzene</td>
+            <td>\(3\,C_2\ (\text{mutually }\perp),\ \sigma_v,\ \sigma_v',\ \sigma_h\)</td>
+            <td>Exists (centrosymmetric)</td>
+            <td>\(D_{2h}\)</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <h4>Point Groups and Connection to Spectroscopy</h4>
+
+        <p>
+        A <strong>point group</strong> is the complete mathematical set of all symmetry operations that leave at least one point of a molecule unmoved. To assign a molecule's point group, list all of its symmetry elements and follow the standard point-group classification flowchart.
+        </p>
+
+        <p>
+        The point group provides the formal mathematical bridge between molecular structure and experimental spectra:
+        </p>
+
+        \[
+        \text{Molecular Geometry} \longrightarrow \text{Point Group (Mathematical Representation)} \longrightarrow \text{Character Table} \longrightarrow \text{Spectrum}
+        \]
+
+        <p><strong>Trigonal Bipyramidal \(\mathrm{PCl_5}\) (\(D_{3h}\) Point Group):</strong></p>
+
+        <p>
+        Phosphorus pentachloride (\(\mathrm{PCl_5}\)) has a trigonal bipyramidal geometry with two axial \(\mathrm{Cl}\) atoms and three equatorial \(\mathrm{Cl}\) atoms. Its symmetry elements are:
+        </p>
+
+        <ul>
+        <li><strong>Principal axis (\(C_3\)):</strong> Passes vertically through the central \(\mathrm{P}\) atom and both axial \(\mathrm{Cl}\) atoms.</li>
+        <li><strong>Perpendicular axes (\(3\,C_2\)):</strong> Three two-fold axes lying in the equatorial plane, each passing through \(\mathrm{P}\) and one equatorial \(\mathrm{Cl}\) atom while bisecting the angle between the other two equatorial \(\mathrm{Cl}\) atoms.</li>
+        <li><strong>Vertical mirror planes (\(3\,\sigma_v\)):</strong> Three planes (\(\sigma_v, \sigma_v', \sigma_v''\)), each containing the \(C_3\) axis, both axial \(\mathrm{Cl}\) atoms, and one equatorial \(\mathrm{Cl}\) atom.</li>
+        <li><strong>Horizontal mirror plane (\(1\,\sigma_h\)):</strong> The equatorial plane containing \(\mathrm{P}\) and all three equatorial \(\mathrm{Cl}\) atoms, perpendicular to \(C_3\).</li>
+        <li><strong>Centre of inversion:</strong> Absent (inverting an equatorial \(\mathrm{Cl}\) atom through \(\mathrm{P}\) leads to an unoccupied region).</li>
+        </ul>
+
+        <svg id="svg-pcl5-d3h" viewBox="0 0 720 315" width="100%" role="img"
+            aria-label="Symmetry axes and mirror planes of trigonal bipyramidal PCl5 in the D3h point group"
+            style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
+        <style>
+            #svg-pcl5-d3h .ttl  { font: 700 18px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-pcl5-d3h .sub  { font: 700 16px "Times New Roman", Times, serif; fill: var(--text); text-anchor: middle; }
+            #svg-pcl5-d3h .cap  { font: 14px "Times New Roman", Times, serif; fill: var(--muted); text-anchor: middle; }
+            #svg-pcl5-d3h .bond { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+            #svg-pcl5-d3h .back { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; fill: none; }
+            #svg-pcl5-d3h .prin { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+            #svg-pcl5-d3h .subax{ stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+            #svg-pcl5-d3h .plnh { stroke: var(--link); stroke-width: 1.4; stroke-dasharray: 4 3; fill: var(--link); fill-opacity: 0.12; }
+            #svg-pcl5-d3h .plnv { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 3; fill: var(--accent); fill-opacity: 0.09; }
+            #svg-pcl5-d3h .div  { stroke: var(--rule); stroke-width: 1; }
+            #svg-pcl5-d3h .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; }
+            #svg-pcl5-d3h .lbl  { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+                                font: 15px/1 "Times New Roman", Times, serif; color: var(--text); white-space: nowrap; }
+            #svg-pcl5-d3h .lbl.ax { color: var(--accent); font-weight: 700; }
+            #svg-pcl5-d3h .lbl.pl { color: var(--link); font-weight: 700; }
+        </style>
+
+        <text class="ttl" x="360" y="26">Symmetry Elements of \(\mathrm{PCl_5}\)</text>
+        <style>#svg-pcl5-d3h .ttl { display: none; }</style>
+        <text x="360" y="26" style="font:700 18px 'Times New Roman',Times,serif;fill:var(--text);text-anchor:middle;">Symmetry Elements of Phosphorus Pentachloride</text>
+
+        <line class="div" x1="360" y1="42" x2="360" y2="300"/>
+
+        <!-- Left Panel: Rotational Axes -->
+        <text class="sub" x="180" y="54">Principal and Perpendicular Axes</text>
+        <!-- C2 axes -->
+        <line class="subax" x1="88" y1="152" x2="276" y2="152"/>
+        <line class="subax" x1="112" y1="194" x2="246" y2="112"/>
+        <line class="subax" x1="118" y1="114" x2="242" y2="190"/>
+        <!-- Bonds -->
+        <line class="bond" x1="180" y1="152" x2="180" y2="86"/>
+        <line class="bond" x1="180" y1="152" x2="180" y2="218"/>
+        <line class="bond" x1="180" y1="152" x2="252" y2="152"/>
+        <line class="bond" x1="180" y1="152" x2="128" y2="184"/>
+        <line class="back" x1="180" y1="152" x2="134" y2="124"/>
+        <!-- Principal C3 axis -->
+        <line class="prin" x1="180" y1="58" x2="180" y2="246"/>
+        <circle class="node" cx="180" cy="152" r="13"/>
+        <foreignObject x="164" y="139" width="32" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="164" y="64" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="164" y="218" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="252" y="140" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="102" y="182" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="108" y="102" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="196" y="58" width="84" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_3\ (\text{principal})\)</div>
+        </foreignObject>
+        <foreignObject x="276" y="140" width="44" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl pl">\(3\,C_2\)</div>
+        </foreignObject>
+        <text class="cap" x="180" y="280">One C₃ axial axis and three equatorial C₂ axes</text>
+
+        <!-- Right Panel: Mirror Planes -->
+        <text class="sub" x="540" y="54">Horizontal and Vertical Mirror Planes</text>
+        <!-- Horizontal plane sigma_h -->
+        <polygon class="plnh" points="444,168 486,122 652,122 610,168"/>
+        <!-- Vertical plane sigma_v -->
+        <rect class="plnv" x="540" y="64" width="96" height="176" rx="4"/>
+        <!-- Bonds -->
+        <line class="bond" x1="540" y1="152" x2="540" y2="86"/>
+        <line class="bond" x1="540" y1="152" x2="540" y2="218"/>
+        <line class="bond" x1="540" y1="152" x2="612" y2="152"/>
+        <line class="bond" x1="540" y1="152" x2="488" y2="184"/>
+        <line class="back" x1="540" y1="152" x2="494" y2="124"/>
+        <circle class="node" cx="540" cy="152" r="13"/>
+        <foreignObject x="524" y="139" width="32" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{P}\)</div>
+        </foreignObject>
+        <foreignObject x="524" y="64" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="524" y="218" width="32" height="22" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="background:var(--bg);">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="612" y="140" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="462" y="182" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="468" y="102" width="32" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\mathrm{Cl}\)</div>
+        </foreignObject>
+        <foreignObject x="640" y="72" width="44" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(3\,\sigma_v\)</div>
+        </foreignObject>
+        <foreignObject x="424" y="142" width="40" height="24" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl pl">\(\sigma_h\)</div>
+        </foreignObject>
+        <foreignObject x="390" y="254" width="300" height="26" overflow="visible">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl ax">\(C_3,\ 3\,C_2,\ 3\,\sigma_v,\ \sigma_h\ (\text{no }i)\ \implies\ D_{3h}\)</div>
+        </foreignObject>
+        </svg>
+
+        <h4>Summary of Molecular Point Groups</h4>
+
+        <table class="sym-table">
+        <thead>
+            <tr>
+            <th>Molecule</th>
+            <th>Geometry</th>
+            <th>Key Symmetry Elements (besides \(E\))</th>
+            <th>Point Group</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>\(\mathrm{H_2O}\)</td>
+            <td>Bent</td>
+            <td>\(C_2,\ \sigma_v,\ \sigma_v'\) (no \(i\))</td>
+            <td>\(C_{2v}\)</td>
+            </tr>
+            <tr>
+            <td>\(\mathrm{CO_2}\)</td>
+            <td>Linear</td>
+            <td>\(C_\infty,\ \infty C_2,\ \infty \sigma_v,\ \sigma_h,\ i\)</td>
+            <td>\(D_{\infty h}\)</td>
+            </tr>
+            <tr>
+            <td><em>ortho</em>-\(\mathrm{C_6H_4Cl_2}\)</td>
+            <td>Planar ring</td>
+            <td>\(1\,C_2,\ \sigma_v,\ \sigma_v'\) (no \(i\))</td>
+            <td>\(C_{2v}\)</td>
+            </tr>
+            <tr>
+            <td><em>meta</em>-\(\mathrm{C_6H_4Cl_2}\)</td>
+            <td>Planar ring</td>
+            <td>\(1\,C_2,\ \sigma_v,\ \sigma_v'\) (no \(i\))</td>
+            <td>\(C_{2v}\)</td>
+            </tr>
+            <tr>
+            <td><em>para</em>-\(\mathrm{C_6H_4Cl_2}\)</td>
+            <td>Planar ring</td>
+            <td>\(3\,C_2,\ \sigma_v,\ \sigma_v',\ \sigma_h,\ i\)</td>
+            <td>\(D_{2h}\)</td>
+            </tr>
+            <tr>
+            <td>\(\mathrm{NH_3}\)</td>
+            <td>Trigonal pyramidal</td>
+            <td>\(C_3,\ 3\,\sigma_v\)</td>
+            <td>\(C_{3v}\)</td>
+            </tr>
+            <tr>
+            <td><em>cis</em>-\(\mathrm{C_2H_2Cl_2}\)</td>
+            <td>Planar</td>
+            <td>\(1\,C_2,\ 2\,\sigma_v\) (no \(S_2\) or \(i\))</td>
+            <td>\(C_{2v}\)</td>
+            </tr>
+            <tr>
+            <td><em>trans</em>-\(\mathrm{C_2H_2Cl_2}\)</td>
+            <td>Planar</td>
+            <td>\(1\,C_2,\ 1\,\sigma_h,\ i\) (only one \(C_2\), so not \(D_{2h}\))</td>
+            <td>\(C_{2h}\)</td>
+            </tr>
+            <tr>
+            <td>\(\mathrm{PCl_5}\)</td>
+            <td>Trigonal bipyramidal</td>
+            <td>\(C_3,\ 3\,C_2,\ 3\,\sigma_v,\ \sigma_h\) (no \(i\))</td>
+            <td>\(D_{3h}\)</td>
+            </tr>
+        </tbody>
+        </table>
+        
+        <hr>
+    </div>
+</body>

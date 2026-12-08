@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Introduction to Molecular Spectroscopy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+        	<a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="2.html" rel="next">Line Shapes, Intensity and the Beer-Lambert Law \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Introduction to Molecular Spectroscopy</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+		<h3>Fundamentals of Molecular Spectra</h3>
+
+		<p>
+		Molecular spectroscopy probes the quantized energy levels of molecules through their interaction with electromagnetic radiation. When a molecule absorbs or emits a photon, the transition energy \(\Delta E\) between an initial quantum state \(i\) and a final quantum state \(f\) is related to the radiation frequency \(\nu\), wavelength \(\lambda\), and wavenumber \(\tilde{\nu}\) by:
+		</p>
+
+		\[
+		E = h\nu = \frac{hc}{\lambda} = hc\tilde{\nu}
+		\]
+
+		<p>Where:</p>
+
+		<ul>
+			<li>\(h\) = Planck's constant (\(6.626 \times 10^{-34}\text{ J s}\)).</li>
+			<li>\(c\) = Speed of light in vacuum (\(2.998 \times 10^{8}\text{ m s}^{-1}\)).</li>
+			<li>\(\nu\) = Frequency of radiation (\(\text{Hz}\) or \(\text{s}^{-1}\)).</li>
+			<li>\(\lambda\) = Wavelength of radiation (\(\text{m}\) or \(\text{nm}\)).</li>
+			<li>\(\tilde{\nu} = \frac{1}{\lambda}\) = Wavenumber (commonly expressed in \(\text{cm}^{-1}\)).</li>
+		</ul>
+
+		<p>
+		Observing a spectral peak centered at an energy \(E_1\) provides direct experimental evidence that a quantized energy gap \(\Delta E = E_1\) exists within the molecule.
+		</p>
+
+		<h4>Three Primary Characteristics of a Spectral Peak</h4>
+
+		<ol>
+			<li><strong>Peak Position:</strong> Identifies the specific energy level separation (\(\Delta E\)) involved in the transition, revealing structural and electronic or vibrational features of the molecule.</li>
+			<li><strong>Peak Intensity:</strong> Measures how much radiant energy is absorbed or emitted, which depends on the quantum mechanical probability of transition from initial state \(i\) to final state \(f\) as well as the population of molecules in the initial state.</li>
+			<li><strong>Peak Width and Shape:</strong> Describes the spread (linewidth) and functional profile (such as Lorentzian or Gaussian) of the spectral band around the central transition energy.</li>
+		</ol>
+
+		<svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 640px; height: auto; display: block; margin: 1.25rem auto; border: 1px solid #d6d6d6; border-radius: 4px; background: #ffffff;">
+			<rect width="100%" height="100%" fill="#ffffff"/>
+			<!-- Title -->
+			<text x="320" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Schematic Absorption Spectrum and Spectral Axis Conventions</text>
+			
+			<!-- Axes -->
+			<line x1="110" y1="205" x2="545" y2="205" stroke="#1b1b1b" stroke-width="1.5"/>
+			<polygon points="545,205 537,201 537,209" fill="#1b1b1b"/>
+			<line x1="110" y1="205" x2="110" y2="45" stroke="#1b1b1b" stroke-width="1.5"/>
+			<polygon points="110,45 106,53 114,53" fill="#1b1b1b"/>
+			
+			<!-- Y-axis Label -->
+			<text x="48" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="bold" fill="#1b1b1b" transform="rotate(-90, 48, 128)">Response / Absorbance (A)</text>
+			
+			<!-- Absorption Curve -->
+			<path d="M 135 202 C 210 202, 245 185, 275 125 C 295 85, 308 65, 320 65 C 332 65, 345 85, 365 125 C 395 185, 430 202, 515 202" fill="none" stroke="#8a1c1c" stroke-width="2.5"/>
+			
+			<!-- Center Dashed Line -->
+			<line x1="320" y1="65" x2="320" y2="205" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,4"/>
+			<text x="320" y="222" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="bold" fill="#1b1b1b">E₁ (ΔE)</text>
+			
+			<!-- Peak Maximum Annotation -->
+			<circle cx="320" cy="65" r="3.5" fill="#8a1c1c"/>
+			<line x1="326" y1="62" x2="375" y2="48" stroke="#1b1b1b" stroke-width="1"/>
+			<text x="380" y="51" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1b1b1b">Evidence of energy gap E₁</text>
+			
+			<!-- Peak Width (FWHM) -->
+			<line x1="272" y1="135" x2="368" y2="135" stroke="#544eca" stroke-width="1.5"/>
+			<polygon points="272,135 279,132 279,138" fill="#544eca"/>
+			<polygon points="368,135 361,132 361,138" fill="#544eca"/>
+			<text x="438" y="139" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="bold" fill="#544eca">Peak width (FWHM)</text>
+			
+			<!-- Axis Direction Scales -->
+			<line x1="255" y1="242" x2="385" y2="242" stroke="#1b1b1b" stroke-width="1.2"/>
+			<polygon points="255,242 262,239 262,245" fill="#1b1b1b"/>
+			<text x="320" y="238" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#1b1b1b">E, ν, ν̃ (increase left)</text>
+			
+			<line x1="255" y1="268" x2="385" y2="268" stroke="#6a6a6a" stroke-width="1.2"/>
+			<polygon points="385,268 378,265 378,271" fill="#6a6a6a"/>
+			<text x="320" y="284" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6a6a6a">λ (increases right)</text>
+		</svg>
+
+		<h4>Approaches to Studying Spectroscopy</h4>
+
+		<ul>
+			<li><strong>Theoretical:</strong> Quantum mechanical description of energy levels, transition probabilities, selection rules, and line shapes.</li>
+			<li><strong>Instrumental:</strong> Design and operation of radiation sources, modulators, analyzers, sample cells, and detectors.</li>
+			<li><strong>Spectral Interpretation:</strong> Relating observed peak positions, intensities, and shapes to molecular structure and dynamics.</li>
+		</ul>
+
+        <hr>
+    </div>
+</body>
