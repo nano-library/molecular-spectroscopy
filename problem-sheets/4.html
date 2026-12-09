@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet </h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+<div class="problem">
+  <p class="problem-tag">Question 1</p>
+
+  <p><strong>UV-visible spectra of ethylene and 1,3-butadiene.</strong> The UV-visible spectra of ethylene (\(\mathrm{H_2C{=}CH_2}\)) and 1,3-butadiene (\(\mathrm{H_2C{=}CH{-}CH{=}CH_2}\)) show characteristic absorption peaks at \(158\ \mathrm{nm}\) and \(215\ \mathrm{nm}\), arising from the same kind of electronic transition. <em>(5 marks)</em></p>
+
+  <p>
+    (i) Identify the electronic transition and match the wavelengths to the respective molecules.<br>
+    (ii) Explain the observed shift in peak position using appropriate molecular orbital diagrams.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Transition and matching</strong></p>
+
+      <p><strong>1. The electronic transition</strong></p>
+      <p>Both molecules contain only C–C and C–H \(\sigma\) bonds and \(\mathrm{C{=}C}\) \(\pi\) bonds. The lowest-energy allowed transition promotes an electron from the highest occupied MO (HOMO, a \(\pi\) orbital) to the lowest unoccupied MO (LUMO, a \(\pi^*\) orbital). So the transition is \(\pi \to \pi^*\) in both molecules.</p>
+
+      <p><strong>2. Matching the wavelengths</strong></p>
+      <ol>
+        <li><strong>Energy and wavelength:</strong> \(\Delta E = \dfrac{hc}{\lambda} \approx \dfrac{1240\ \mathrm{eV\,nm}}{\lambda}\), so a shorter wavelength means a larger HOMO–LUMO gap.</li>
+        <li><strong>Ethylene:</strong> \(\lambda = 158\ \mathrm{nm}\), so \(\Delta E \approx 7.85\ \mathrm{eV}\) (larger gap).</li>
+        <li><strong>1,3-Butadiene:</strong> \(\lambda = 215\ \mathrm{nm}\), so \(\Delta E \approx 5.77\ \mathrm{eV}\) (smaller gap).</li>
+        <li><strong>Reason:</strong> Butadiene has a conjugated \(\pi\) system, which narrows the gap (see Part B). Its peak is therefore at the longer wavelength.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Molecular orbital explanation</strong></p>
+
+      <p><strong>(i) MOs of ethylene and butadiene</strong></p>
+
+      <svg viewBox="0 0 620 345" width="100%" style="max-width:620px; display:block; margin:12px auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pi molecular orbital energy levels of ethylene and 1,3-butadiene with the HOMO to LUMO transition">
+        <defs>
+          <marker id="arr-mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- energy axis -->
+        <line x1="20" y1="320" x2="20" y2="30" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-mo)"/>
+        <text x="20" y="20" text-anchor="middle" font-size="14" fill="currentColor">E</text>
+
+        <!-- titles -->
+        <text x="145" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Ethylene</text>
+        <text x="445" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">1,3-Butadiene</text>
+
+        <!-- ETHYLENE -->
+        <line x1="100" y1="90" x2="190" y2="90" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="100" y1="250" x2="190" y2="250" stroke="currentColor" stroke-width="2.5"/>
+        <text x="92" y="94" text-anchor="end" font-size="13" fill="currentColor">π* (LUMO)</text>
+        <text x="92" y="254" text-anchor="end" font-size="13" fill="currentColor">π (HOMO)</text>
+        <text x="125" y="244" text-anchor="middle" font-size="15" fill="currentColor">↑↓</text>
+        <line x1="170" y1="244" x2="170" y2="97" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-mo)"/>
+        <!-- phases: filled = +, open = - -->
+        <circle cx="215" cy="90" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="235" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="215" cy="250" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="235" cy="250" r="7" fill="currentColor" stroke="currentColor"/>
+        <text x="145" y="330" text-anchor="middle" font-size="13" fill="currentColor">ΔE ≈ 7.85 eV (158 nm)</text>
+
+        <!-- BUTADIENE -->
+        <line x1="400" y1="41" x2="490" y2="41" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="400" y1="121" x2="490" y2="121" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="400" y1="219" x2="490" y2="219" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="400" y1="299" x2="490" y2="299" stroke="currentColor" stroke-width="2.5"/>
+        <text x="392" y="45" text-anchor="end" font-size="13" fill="currentColor">ψ₄*</text>
+        <text x="392" y="125" text-anchor="end" font-size="13" fill="currentColor">ψ₃* (LUMO)</text>
+        <text x="392" y="223" text-anchor="end" font-size="13" fill="currentColor">ψ₂ (HOMO)</text>
+        <text x="392" y="303" text-anchor="end" font-size="13" fill="currentColor">ψ₁</text>
+        <text x="425" y="213" text-anchor="middle" font-size="15" fill="currentColor">↑↓</text>
+        <text x="425" y="293" text-anchor="middle" font-size="15" fill="currentColor">↑↓</text>
+        <line x1="470" y1="213" x2="470" y2="128" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-mo)"/>
+        <!-- ψ4: + - + - -->
+        <circle cx="520" cy="41" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="540" cy="41" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="560" cy="41" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="580" cy="41" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <!-- ψ3: + - - + -->
+        <circle cx="520" cy="121" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="540" cy="121" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="560" cy="121" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="580" cy="121" r="7" fill="currentColor" stroke="currentColor"/>
+        <!-- ψ2: + + - - -->
+        <circle cx="520" cy="219" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="540" cy="219" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="560" cy="219" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="580" cy="219" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <!-- ψ1: all + -->
+        <circle cx="520" cy="299" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="540" cy="299" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="560" cy="299" r="7" fill="currentColor" stroke="currentColor"/>
+        <circle cx="580" cy="299" r="7" fill="currentColor" stroke="currentColor"/>
+        <text x="445" y="330" text-anchor="middle" font-size="13" fill="currentColor">ΔE ≈ 5.77 eV (215 nm)</text>
+      </svg>
+      <p style="text-align:center; font-size:0.9em;">Filled and open circles show opposite phases of the \(p\) orbitals. Dashed arrows mark the HOMO \(\to\) LUMO (\(\pi \to \pi^*\)) transition.</p>
+
+      <ul>
+        <li><strong>Ethylene:</strong> Two \(p\) orbitals combine to give a bonding \(\pi\) (no node) and an antibonding \(\pi^*\) (one node). The two electrons fill \(\pi\), so HOMO \(= \pi\) and LUMO \(= \pi^*\). In Hückel terms the energies are \(\alpha \pm \beta\), so the gap is \(2|\beta|\).</li>
+        <li><strong>1,3-Butadiene:</strong> Four \(p\) orbitals combine to give \(\psi_1\) (0 nodes), \(\psi_2\) (1 node), \(\psi_3^*\) (2 nodes) and \(\psi_4^*\) (3 nodes). The four \(\pi\) electrons fill \(\psi_1\) and \(\psi_2\), so HOMO \(= \psi_2\) and LUMO \(= \psi_3^*\). The Hückel energies are \(\alpha \pm 1.618\beta\) and \(\alpha \pm 0.618\beta\), so the gap is \(1.236|\beta|\).</li>
+      </ul>
+
+      <p><strong>(ii) Why the peak shifts</strong></p>
+      <p>When the two \(\pi\) bonds conjugate, the four \(p\) orbitals interact and the levels spread out. The two middle levels, \(\psi_2\) and \(\psi_3^*\), are pushed towards each other, closer than \(\pi\) and \(\pi^*\) in ethylene.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Molecule</th>
+            <th style="padding: 6px;">HOMO \(\to\) LUMO</th>
+            <th style="padding: 6px;">\(\Delta E\)</th>
+            <th style="padding: 6px;">\(\lambda_{\max}\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Ethylene</td>
+            <td style="padding: 6px;">\(\pi \to \pi^*\)</td>
+            <td style="padding: 6px;">Larger (\(2|\beta|\), about \(7.85\ \mathrm{eV}\))</td>
+            <td style="padding: 6px;">\(158\ \mathrm{nm}\)</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">1,3-Butadiene</td>
+            <td style="padding: 6px;">\(\psi_2 \to \psi_3^*\)</td>
+            <td style="padding: 6px;">Smaller (\(1.236|\beta|\), about \(5.77\ \mathrm{eV}\))</td>
+            <td style="padding: 6px;">\(215\ \mathrm{nm}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>A smaller \(\Delta E\) means a longer absorption wavelength, since \(\lambda = hc/\Delta E\). This shift to longer wavelength is a <strong>bathochromic (red) shift</strong>. Extending the conjugation further (more \(\mathrm{C{=}C}\) units) keeps shrinking the gap and shifts the peak further.</p>
+
+      <p class="answer">
+        <strong>Answer:</strong> (i) Both peaks come from the \(\pi \to \pi^*\) transition (HOMO \(\to\) LUMO). The \(158\ \mathrm{nm}\) peak belongs to ethylene (larger gap) and the \(215\ \mathrm{nm}\) peak belongs to 1,3-butadiene (smaller gap). (ii) In butadiene the four \(p\) orbitals form \(\psi_1\) to \(\psi_4^*\), and conjugation raises the HOMO (\(\psi_2\)) and lowers the LUMO (\(\psi_3^*\)) relative to ethylene's \(\pi\) and \(\pi^*\). The HOMO–LUMO gap shrinks (about \(7.85 \to 5.77\ \mathrm{eV}\)), so absorption moves to a longer wavelength (\(158 \to 215\ \mathrm{nm}\)), a bathochromic shift.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 2</p>
+
+  <p><strong>Q.</strong> Determine the <em>d</em>-electron configuration (as t<sub>2g</sub> and e<sub>g</sub>) of the metal ion in the two complexes formed by a weak (Cl<sup>&minus;</sup>) and a strong (CN<sup>&minus;</sup>) ligand:</p>
+
+  <p>
+    (i) [MnCl<sub>6</sub>]<sup>4&minus;</sup><br>
+    (ii) [Cr(CN)<sub>6</sub>]<sup>3&minus;</sup>
+  </p>
+
+  <p>Which of these complexes will absorb light of longer wavelength? In which of the two complexes is the <em>d-d</em> transition spin-allowed?</p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: d-electron configurations</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>In an octahedral field, the five d orbitals split into a lower t<sub>2g</sub> set and an upper e<sub>g</sub> set, separated by &Delta;<sub>o</sub>. A weak-field ligand gives a small &Delta;<sub>o</sub>, and a strong-field ligand gives a large &Delta;<sub>o</sub>.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>Oxidation state of Mn:</strong> x + 6(&minus;1) = &minus;4, so x = +2. Mn<sup>2+</sup> is [Ar] 3d<sup>5</sup>.</li>
+        <li><strong>Filling for [MnCl<sub>6</sub>]<sup>4&minus;</sup>:</strong> Cl<sup>&minus;</sup> is weak-field (&Delta;<sub>o</sub> &lt; pairing energy), so the complex is high-spin: <strong>t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>2</sup></strong>, with 5 unpaired electrons and S = 5/2.</li>
+        <li><strong>Oxidation state of Cr:</strong> x + 6(&minus;1) = &minus;3, so x = +3. Cr<sup>3+</sup> is [Ar] 3d<sup>3</sup>.</li>
+        <li><strong>Filling for [Cr(CN)<sub>6</sub>]<sup>3&minus;</sup>:</strong> The three electrons singly occupy t<sub>2g</sub>: <strong>t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>0</sup></strong>, with 3 unpaired electrons and S = 3/2. A d<sup>3</sup> ion has this ground configuration for any ligand strength.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Absorption wavelength and spin selection rule</strong></p>
+
+      <p><strong>(i) Which complex absorbs light of longer wavelength?</strong></p>
+      <ul>
+        <li><strong>Energy relation:</strong> &Delta;E = hc/&lambda;, so a smaller transition energy means a longer wavelength.</li>
+        <li><strong>Comparison:</strong> Cl<sup>&minus;</sup> produces a much smaller &Delta;<sub>o</sub> than CN<sup>&minus;</sup>. The higher charge on Cr<sup>3+</sup> also increases &Delta;<sub>o</sub>. Hence <strong>[MnCl<sub>6</sub>]<sup>4&minus;</sup></strong> absorbs at longer wavelength.</li>
+      </ul>
+
+      <p><strong>(ii) In which complex is the d-d transition spin-allowed?</strong></p>
+      <p>The spin selection rule is &Delta;S = 0.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Complex</th>
+            <th style="padding: 6px;">Ground configuration</th>
+            <th style="padding: 6px;">t<sub>2g</sub> &rarr; e<sub>g</sub> excitation</th>
+            <th style="padding: 6px;">Spin selection rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">[MnCl<sub>6</sub>]<sup>4&minus;</sup></td>
+            <td style="padding: 6px;">t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>2</sup> (S = 5/2)</td>
+            <td style="padding: 6px;">Excited electron must flip its spin to pair in e<sub>g</sub>; S becomes 3/2</td>
+            <td style="padding: 6px;">Forbidden (&Delta;S &ne; 0)</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">[Cr(CN)<sub>6</sub>]<sup>3&minus;</sup></td>
+            <td style="padding: 6px;">t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>0</sup> (S = 3/2)</td>
+            <td style="padding: 6px;">t<sub>2g</sub><sup>2</sup> e<sub>g</sub><sup>1</sup> can keep all three spins parallel; S stays 3/2</td>
+            <td style="padding: 6px;">Allowed (&Delta;S = 0)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Both complexes are octahedral, so their d-d transitions are still Laporte-forbidden (g &rarr; g). They gain weak intensity through vibronic coupling. The Mn<sup>2+</sup> bands are especially weak because they are also spin-forbidden.</p>
+
+      <p class="answer">
+        <strong>Answer:</strong> [MnCl<sub>6</sub>]<sup>4&minus;</sup> is t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>2</sup> and [Cr(CN)<sub>6</sub>]<sup>3&minus;</sup> is t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>0</sup>. [MnCl<sub>6</sub>]<sup>4&minus;</sup> absorbs light of longer wavelength. The d-d transition is spin-allowed in [Cr(CN)<sub>6</sub>]<sup>3&minus;</sup>.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 3</p>
+
+  <p><strong>Q3.</strong> How many normal modes of vibration are expected in methanol (CH<sub>3</sub>OH)?</p>
+
+  <p>The &minus;OH stretching mode in methanol appears at 3500 cm<sup>&minus;1</sup>.</p>
+
+  <p>
+    (i) List all the characteristic functional group frequencies expected in methanol.<br>
+    (ii) Determine the position of the &minus;OH stretching peak if the hydrogen of the &minus;OH group is replaced by deuterium (&minus;OD).
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Number of normal modes</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>A non-linear molecule with N atoms has 3N &minus; 6 normal modes of vibration.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>Count the atoms:</strong> CH<sub>3</sub>OH has 1 C, 4 H and 1 O, so N = 6.</li>
+        <li><strong>Total degrees of freedom:</strong> 3N = 18.</li>
+        <li><strong>Remove translation and rotation:</strong> 18 &minus; 3 &minus; 3 = <strong>12 normal modes</strong>.</li>
+        <li><strong>Classify the modes:</strong> There are 5 bond stretches, 6 bending/rocking modes and 1 torsion. In the C<sub>s</sub> point group these are 8A&prime; + 4A&Prime;, and all are IR active.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Group frequencies and isotope effect</strong></p>
+
+      <p><strong>(i) Characteristic frequencies expected in methanol (approximate values)</strong></p>
+      <ul>
+        <li><strong>O&ndash;H stretch (1 mode):</strong> 3200&ndash;3650 cm<sup>&minus;1</sup>; broad near 3350 cm<sup>&minus;1</sup> when hydrogen-bonded, sharp near 3680 cm<sup>&minus;1</sup> when free.</li>
+        <li><strong>C&ndash;H stretches (3 modes):</strong> asymmetric about 2950&ndash;3000 cm<sup>&minus;1</sup> (2 modes); symmetric about 2840 cm<sup>&minus;1</sup> (1 mode).</li>
+        <li><strong>CH<sub>3</sub> deformations (3 modes):</strong> about 1450&ndash;1480 cm<sup>&minus;1</sup> (2 asymmetric, 1 symmetric).</li>
+        <li><strong>O&ndash;H in-plane bend (1 mode):</strong> about 1330&ndash;1420 cm<sup>&minus;1</sup>.</li>
+        <li><strong>CH<sub>3</sub> rocks (2 modes):</strong> about 1060&ndash;1170 cm<sup>&minus;1</sup>.</li>
+        <li><strong>C&ndash;O stretch (1 mode):</strong> about 1030 cm<sup>&minus;1</sup>.</li>
+        <li><strong>O&ndash;H torsion about C&ndash;O (1 mode):</strong> about 200&ndash;300 cm<sup>&minus;1</sup> in the gas phase; higher when hydrogen-bonded.</li>
+      </ul>
+
+      <p><strong>(ii) Position of the O&ndash;D stretching peak</strong></p>
+      <p>Treat O&ndash;H as a diatomic harmonic oscillator:</p>
+      <p style="text-align:center;">\( \tilde{\nu} = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}}, \quad \mu = \frac{m_1 m_2}{m_1 + m_2} \)</p>
+      <p>Isotopic substitution leaves the force constant k essentially unchanged, so:</p>
+      <p style="text-align:center;">\( \frac{\tilde{\nu}_{\mathrm{OD}}}{\tilde{\nu}_{\mathrm{OH}}} = \sqrt{\frac{\mu_{\mathrm{OH}}}{\mu_{\mathrm{OD}}}} \)</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">O&ndash;H</th>
+            <th style="padding: 6px;">O&ndash;D</th>
+            <th style="padding: 6px;">Ratio (OD/OH)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Mass of H or D (u)</td>
+            <td style="padding: 6px;">1</td>
+            <td style="padding: 6px;">2</td>
+            <td style="padding: 6px;">2.000</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Reduced mass &mu; (u)</td>
+            <td style="padding: 6px;">16/17 = 0.941</td>
+            <td style="padding: 6px;">32/18 = 1.778</td>
+            <td style="padding: 6px;">1.889</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Wavenumber (cm<sup>&minus;1</sup>)</td>
+            <td style="padding: 6px;">3500</td>
+            <td style="padding: 6px;">&asymp; 2547</td>
+            <td style="padding: 6px;">0.728</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="text-align:center;">&nu;&#771;<sub>OD</sub> = 3500 &times; &radic;(0.941/1.778) = 3500 &times; 0.7276 &asymp; <strong>2547 cm<sup>&minus;1</sup></strong></p>
+
+      <p class="answer">
+        <strong>Answer:</strong> Methanol has <strong>12 normal modes</strong>, with the characteristic O&ndash;H, C&ndash;H, CH<sub>3</sub>, C&ndash;O and torsional frequencies listed above. On deuteration, the O&ndash;H stretch shifts from 3500 cm<sup>&minus;1</sup> to about <strong>2547 cm<sup>&minus;1</sup></strong>.
+      </p>
+
+    </div>
+  </details>
+</div>
+        
+<div class="problem">
+  <p class="problem-tag">Question 4</p>
+
+  <p><strong>Q4.</strong> Using an appropriate energy level diagram, explain the Raman effect.</p>
+
+  <p>Also answer the following:</p>
+
+  <p>
+    (i) Why are lasers important for Raman spectroscopy?<br>
+    (ii) What are Stokes and anti-Stokes lines? Comment on their relative intensity.<br>
+    (iii) What is the fundamental condition for a vibrational mode to be Raman active?
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: The Raman effect</strong></p>
+
+      <p><strong>1. Definition</strong></p>
+      <p>The Raman effect is the <em>inelastic scattering</em> of monochromatic light by molecules. The scattered light has frequencies shifted from the incident frequency &nu;<sub>0</sub> by amounts equal to molecular vibrational (or rotational) frequencies.</p>
+
+      <figure style="text-align:center;">
+        <svg viewBox="0 0 520 325" width="520" style="max-width:100%; height:auto;" role="img" aria-label="Energy level diagram for Stokes, Rayleigh and anti-Stokes scattering">
+          <defs>
+            <marker id="raman-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <g stroke="currentColor" stroke-width="2">
+            <line x1="80" y1="14" x2="480" y2="14"/>
+            <line x1="80" y1="220" x2="480" y2="220"/>
+            <line x1="80" y1="270" x2="480" y2="270"/>
+          </g>
+
+          <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4">
+            <line x1="110" y1="90" x2="190" y2="90"/>
+            <line x1="240" y1="90" x2="320" y2="90"/>
+            <line x1="370" y1="40" x2="450" y2="40"/>
+          </g>
+
+          <g stroke="currentColor" stroke-width="1.5" marker-end="url(#raman-arrow)">
+            <line x1="130" y1="270" x2="130" y2="90"/>
+            <line x1="170" y1="90" x2="170" y2="220"/>
+            <line x1="260" y1="270" x2="260" y2="90"/>
+            <line x1="300" y1="90" x2="300" y2="270"/>
+            <line x1="390" y1="220" x2="390" y2="40"/>
+            <line x1="430" y1="40" x2="430" y2="270"/>
+          </g>
+
+          <g fill="currentColor" font-size="12" text-anchor="middle">
+            <text x="280" y="10">Excited electronic state</text>
+            <text x="45" y="94">Virtual</text>
+            <text x="45" y="224">v = 1</text>
+            <text x="45" y="274">v = 0</text>
+            <text x="150" y="294">Stokes</text>
+            <text x="280" y="294">Rayleigh</text>
+            <text x="410" y="294">Anti-Stokes</text>
+            <text x="150" y="314">&#957;&#8320; &#8722; &#957;&#7525;</text>
+            <text x="280" y="314">&#957;&#8320;</text>
+            <text x="410" y="314">&#957;&#8320; + &#957;&#7525;</text>
+          </g>
+        </svg>
+        <figcaption>
+          <strong>Fig 1</strong> Energy level diagram of Rayleigh and Raman (Stokes and anti-Stokes) scattering. Dashed lines are virtual states.
+        </figcaption>
+      </figure>
+
+      <p><strong>2. Explanation using Fig 1</strong></p>
+      <ol>
+        <li><strong>Excitation:</strong> A photon h&nu;<sub>0</sub> distorts the electron cloud, taking the molecule to a short-lived <em>virtual state</em>. This is not a true stationary state.</li>
+        <li><strong>Rayleigh scattering:</strong> The molecule returns to its initial level, so the scattered frequency is &nu;<sub>0</sub> (elastic).</li>
+        <li><strong>Stokes scattering:</strong> The molecule goes from v = 0 to v = 1. The photon loses h&nu;<sub>v</sub>.</li>
+        <li><strong>Anti-Stokes scattering:</strong> The molecule goes from v = 1 to v = 0. The photon gains h&nu;<sub>v</sub>.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Lasers, line intensities and activity</strong></p>
+
+      <p><strong>(i) Why are lasers important?</strong></p>
+      <ul>
+        <li><strong>High intensity:</strong> Raman scattering is very weak (roughly 1 in 10<sup>6</sup> to 10<sup>8</sup> incident photons), so an intense source is needed.</li>
+        <li><strong>Monochromaticity:</strong> A narrow linewidth allows small frequency shifts to be resolved.</li>
+        <li><strong>Directionality:</strong> The beam can be focused onto very small samples.</li>
+        <li><strong>Polarisation:</strong> Polarised light allows depolarisation ratios to be measured, which helps assign mode symmetry.</li>
+      </ul>
+
+      <p><strong>(ii) Stokes and anti-Stokes lines and their intensities</strong></p>
+      <p>Stokes lines appear at lower frequency than &nu;<sub>0</sub>, and anti-Stokes lines at higher frequency.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Line</th>
+            <th style="padding: 6px;">Transition</th>
+            <th style="padding: 6px;">Scattered frequency</th>
+            <th style="padding: 6px;">Relative intensity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Rayleigh</td>
+            <td style="padding: 6px;">No net change</td>
+            <td style="padding: 6px;">&nu;<sub>0</sub></td>
+            <td style="padding: 6px;">Strongest</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Stokes</td>
+            <td style="padding: 6px;">v = 0 &rarr; 1</td>
+            <td style="padding: 6px;">&nu;<sub>0</sub> &minus; &nu;<sub>v</sub></td>
+            <td style="padding: 6px;">Weak</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Anti-Stokes</td>
+            <td style="padding: 6px;">v = 1 &rarr; 0</td>
+            <td style="padding: 6px;">&nu;<sub>0</sub> + &nu;<sub>v</sub></td>
+            <td style="padding: 6px;">Weakest</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Stokes lines are stronger because, by the Boltzmann distribution, far more molecules are in v = 0 than in v = 1:</p>
+      <p style="text-align:center;">N<sub>1</sub>/N<sub>0</sub> = exp(&minus;h&nu;<sub>v</sub>/k<sub>B</sub>T)</p>
+      <p style="text-align:center;">I<sub>AS</sub>/I<sub>S</sub> = [(&nu;<sub>0</sub> + &nu;<sub>v</sub>)/(&nu;<sub>0</sub> &minus; &nu;<sub>v</sub>)]<sup>4</sup> exp(&minus;h&nu;<sub>v</sub>/k<sub>B</sub>T)</p>
+      <p>For a 1000 cm<sup>&minus;1</sup> mode at 300 K, N<sub>1</sub>/N<sub>0</sub> &asymp; 0.008. The anti-Stokes intensity increases as temperature rises.</p>
+
+      <p><strong>(iii) Condition for Raman activity</strong></p>
+      <p>The <strong>polarisability</strong> &alpha; of the molecule must change during the vibration:</p>
+      <p style="text-align:center;">(&part;&alpha;/&part;Q)<sub>0</sub> &ne; 0</p>
+      <p>Here Q is the normal coordinate. In the harmonic approximation, &Delta;v = &plusmn;1. A permanent dipole moment is not required; for example, the symmetric stretch of CO<sub>2</sub> is Raman active but IR inactive.</p>
+
+      <p class="answer">
+        <strong>Answer:</strong> The Raman effect is inelastic light scattering through a virtual state. Lasers provide the intense, monochromatic light needed to detect it. Stokes lines (&nu;<sub>0</sub> &minus; &nu;<sub>v</sub>) are stronger than anti-Stokes lines (&nu;<sub>0</sub> + &nu;<sub>v</sub>) because the ground level is more populated. A mode is Raman active if the polarisability changes during the vibration.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 5</p>
+
+  <p><strong>Q5.</strong> Pyridine (C<sub>5</sub>H<sub>5</sub>N) belongs to the C<sub>2v</sub> point group.</p>
+
+  <p>Use the C<sub>2v</sub> character table and the axes shown in Fig 1.</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/pyridine-c2v-ring-breathing.png" alt="Pyridine with x, y and z axes, the C2v character table, and the ring breathing mode at 1020 cm^-1" width="520">
+    <figcaption><strong>Fig 1</strong> Pyridine axes, C<sub>2v</sub> character table and ring breathing mode (1020 cm<sup>&minus;1</sup>).</figcaption>
+  </figure>
+
+  <p>
+    (i) Using symmetry analysis of normal modes, determine the number of IR active and Raman active vibrational modes.<br>
+    (ii) Determine the symmetry and IR/Raman activity of the ring breathing mode (1020 cm<sup>&minus;1</sup>).
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Symmetry analysis of normal modes</strong></p>
+
+      <p><strong>1. Setting up</strong></p>
+      <p>Pyridine has N = 11 atoms, so it has 3N &minus; 6 = 27 normal modes. From Fig 1, the molecule lies in the <em>yz</em> plane and the C<sub>2</sub> axis is along <em>z</em>.</p>
+
+      <p><strong>2. Finding &Gamma;<sub>3N</sub></strong></p>
+      <ol>
+        <li><strong>Count unmoved atoms:</strong> E: 11; C<sub>2</sub>: 3 (N, para C, para H); &sigma;<sub>v</sub>(xz): 3 (the same three); &sigma;<sub>v</sub>&prime;(yz): 11.</li>
+        <li><strong>Contribution per unmoved atom:</strong> E: 3; C<sub>2</sub>: &minus;1; &sigma;<sub>v</sub>: 1; &sigma;<sub>v</sub>&prime;: 1.</li>
+        <li><strong>Multiply:</strong> In the order (E, C<sub>2</sub>, &sigma;<sub>v</sub>, &sigma;<sub>v</sub>&prime;), &Gamma;<sub>3N</sub> = (33, &minus;3, 3, 11).</li>
+        <li><strong>Reduce:</strong> Use n<sub>i</sub> = (1/h) &Sigma; &chi;(R) &chi;<sub>i</sub>(R), with h = 4:<br>
+          n(A<sub>1</sub>) = (33 &minus; 3 + 3 + 11)/4 = 11<br>
+          n(A<sub>2</sub>) = (33 &minus; 3 &minus; 3 &minus; 11)/4 = 4<br>
+          n(B<sub>1</sub>) = (33 + 3 + 3 &minus; 11)/4 = 7<br>
+          n(B<sub>2</sub>) = (33 + 3 &minus; 3 + 11)/4 = 11
+        </li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Vibrational modes and their activity</strong></p>
+
+      <p><strong>(i) How many modes are IR and Raman active?</strong></p>
+      <ul>
+        <li><strong>Remove translations:</strong> &Gamma;<sub>trans</sub> = A<sub>1</sub> (z) + B<sub>1</sub> (x) + B<sub>2</sub> (y).</li>
+        <li><strong>Remove rotations:</strong> &Gamma;<sub>rot</sub> = A<sub>2</sub> (R<sub>z</sub>) + B<sub>1</sub> (R<sub>y</sub>) + B<sub>2</sub> (R<sub>x</sub>).</li>
+      </ul>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Symmetry species</th>
+            <th style="padding: 6px;">&Gamma;<sub>3N</sub></th>
+            <th style="padding: 6px;">Translations + rotations</th>
+            <th style="padding: 6px;">&Gamma;<sub>vib</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">A<sub>1</sub></td>
+            <td style="padding: 6px;">11</td>
+            <td style="padding: 6px;">1</td>
+            <td style="padding: 6px;">10</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">A<sub>2</sub></td>
+            <td style="padding: 6px;">4</td>
+            <td style="padding: 6px;">1</td>
+            <td style="padding: 6px;">3</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">B<sub>1</sub></td>
+            <td style="padding: 6px;">7</td>
+            <td style="padding: 6px;">2</td>
+            <td style="padding: 6px;">5</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">B<sub>2</sub></td>
+            <td style="padding: 6px;">11</td>
+            <td style="padding: 6px;">2</td>
+            <td style="padding: 6px;">9</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="text-align:center;">&Gamma;<sub>vib</sub> = 10A<sub>1</sub> + 3A<sub>2</sub> + 5B<sub>1</sub> + 9B<sub>2</sub> &nbsp; (total = 27)</p>
+
+      <ul>
+        <li><strong>IR active (transforms as x, y or z):</strong> A<sub>1</sub>, B<sub>1</sub>, B<sub>2</sub>, giving 10 + 5 + 9 = <strong>24 modes</strong>. The 3 A<sub>2</sub> modes are IR inactive.</li>
+        <li><strong>Raman active (transforms as a quadratic function):</strong> A<sub>1</sub>, A<sub>2</sub>, B<sub>1</sub>, B<sub>2</sub>, giving <strong>27 modes</strong>.</li>
+      </ul>
+
+      <p><strong>(ii) Symmetry and activity of the ring breathing mode</strong></p>
+      <p>In Fig 1, all displacement arrows point outward as the ring expands. This pattern is unchanged by E, C<sub>2</sub>, &sigma;<sub>v</sub>(xz) and &sigma;<sub>v</sub>&prime;(yz), so its characters are (1, 1, 1, 1). The mode is therefore <strong>A<sub>1</sub></strong> (totally symmetric).</p>
+      <ul>
+        <li><strong>IR:</strong> Active, because A<sub>1</sub> transforms as z.</li>
+        <li><strong>Raman:</strong> Active, because A<sub>1</sub> transforms as x<sup>2</sup>, y<sup>2</sup>, z<sup>2</sup>. As a totally symmetric mode, it gives a polarised band, which is typically strong for ring breathing.</li>
+      </ul>
+
+      <p class="answer">
+        <strong>Answer:</strong> &Gamma;<sub>vib</sub> = 10A<sub>1</sub> + 3A<sub>2</sub> + 5B<sub>1</sub> + 9B<sub>2</sub>. Pyridine has <strong>24 IR active</strong> and <strong>27 Raman active</strong> modes. The ring breathing mode at 1020 cm<sup>&minus;1</sup> has <strong>A<sub>1</sub> symmetry</strong> and is both IR and Raman active.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+        <hr>  
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+<div class="problem">
+  <p class="problem-tag">Compound 1</p>
+
+  <p><strong>Structure determination.</strong> Compound 1 gives the elemental analysis \(\mathrm{C} = 69.7\%\), \(\mathrm{H} = 11.7\%\). Its mass, IR and \(^1\mathrm{H}\)-NMR spectra are shown in Fig 1.</p>
+
+  <p>Using the elemental analysis and Fig 1, determine the structure of Compound 1.</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/compound-1-ms-ir-nmr.png" alt="Mass spectrum, IR spectrum and 1H-NMR spectrum of Compound 1" width="520">
+    <figcaption>
+      <strong>Fig 1</strong> Mass spectrum (base peak at \(m/z = 43\)), IR spectrum (strong band at \(1716\ \mathrm{cm^{-1}}\)) and \(^1\mathrm{H}\)-NMR spectrum (four signals, 3H : 2H : 3H : 2H) of Compound 1.
+    </figcaption>
+  </figure>
+
+  <p>
+    (i) Find the empirical formula, molecular formula and degree of unsaturation.<br>
+    (ii) Use the MS, IR and \(^1\mathrm{H}\)-NMR data to deduce the structure.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Molecular formula</strong></p>
+
+      <p><strong>1. Percentage of oxygen</strong></p>
+      <p>Only C, H and O are expected, so the rest of the mass is assumed to be oxygen:</p>
+      \[ \%\mathrm{O} = 100 - (69.7 + 11.7) = 18.6\% \]
+
+      <p><strong>2. Empirical and molecular formula</strong></p>
+      <ol>
+        <li><strong>Moles per 100 g:</strong> \(\mathrm{C} = \dfrac{69.7}{12} = 5.81\), \(\mathrm{H} = \dfrac{11.7}{1} = 11.7\), \(\mathrm{O} = \dfrac{18.6}{16} = 1.16\).</li>
+        <li><strong>Divide by the smallest (1.16):</strong> \(\mathrm{C} : \mathrm{H} : \mathrm{O} \approx 5.0 : 10.1 : 1\), so the empirical formula is \(\mathrm{C_5H_{10}O}\).</li>
+        <li><strong>Empirical formula mass:</strong> \(5(12) + 10(1) + 16 = 86\).</li>
+        <li><strong>Molecular formula:</strong> The molecular ion in Fig 1 is at \(m/z = 86\), the same as the empirical formula mass. So the molecular formula is \(\mathrm{C_5H_{10}O}\).</li>
+      </ol>
+
+      <p><strong>3. Degree of unsaturation (DBE)</strong></p>
+      <p>Oxygen does not change the count, so treat the formula as \(\mathrm{C_5H_{10}}\):</p>
+      \[ \mathrm{DBE} = \frac{2(5) + 2 - 10}{2} = 1 \]
+      <p>So there is one ring or one double bond.</p>
+
+      <hr>
+
+      <p><strong>Part B: Using the spectra</strong></p>
+
+      <p><strong>(i) Mass spectrum and IR spectrum</strong></p>
+      <ul>
+        <li><strong>Molecular ion:</strong> \(M^{+\bullet}\) at \(m/z = 86\) confirms \(\mathrm{C_5H_{10}O}\).</li>
+        <li><strong>Base peak \(m/z = 43\):</strong> Loss of \(\mathrm{C_3H_7}\) (\(86 - 43\)) gives the acylium ion \(\mathrm{CH_3C{\equiv}O^+}\). This is an \(\alpha\)-cleavage next to \(\mathrm{C{=}O}\).</li>
+        <li><strong>\(m/z = 71\):</strong> Loss of \(\mathrm{CH_3}\) (\(86 - 15\)) gives \(\mathrm{CH_3CH_2CH_2C{\equiv}O^+}\), the other \(\alpha\)-cleavage.</li>
+        <li><strong>\(m/z = 58\):</strong> Loss of \(\mathrm{C_2H_4}\) (\(86 - 28\)) is a McLafferty rearrangement. It needs a \(\mathrm{C{=}O}\) group with a \(\gamma\)-hydrogen.</li>
+        <li><strong>IR \(1716\ \mathrm{cm^{-1}}\):</strong> A strong, sharp band is the \(\mathrm{C{=}O}\) stretch. This position is typical of a saturated aliphatic ketone, which also accounts for the one degree of unsaturation.</li>
+        <li><strong>IR \(2964,\ 2878\ \mathrm{cm^{-1}}\):</strong> These are \(sp^3\) C–H stretches. There is no band above \(3000\ \mathrm{cm^{-1}}\), so there is no \(\mathrm{C{=}C}\), and no aldehyde C–H near \(2720\ \mathrm{cm^{-1}}\) is visible.</li>
+        <li><strong>No O–H:</strong> There is no broad band at \(3600\text{–}3200\ \mathrm{cm^{-1}}\), so it is not an alcohol. The weak band near \(3400\ \mathrm{cm^{-1}}\) is likely the \(\mathrm{C{=}O}\) overtone (\(2 \times 1716\)).</li>
+        <li><strong>\(1412\) and \(1365\ \mathrm{cm^{-1}}\):</strong> These are \(\mathrm{CH_2}\) and \(\mathrm{CH_3}\) bending bands. The \(1365\) band is the \(\mathrm{CH_3}\) umbrella bend, typical of \(\mathrm{CH_3{-}C{=}O}\).</li>
+        <li><strong>\(1170\ \mathrm{cm^{-1}}\):</strong> This is not a C–O stretch, because the only oxygen is already used in \(\mathrm{C{=}O}\). It is the \(\mathrm{C{-}C({=}O){-}C}\) stretch of a ketone. The \(962\ \mathrm{cm^{-1}}\) band is not assigned, so its assignment is ambiguous.</li>
+      </ul>
+
+      <p><strong>(ii) \(^1\mathrm{H}\)-NMR spectrum</strong></p>
+      <p>The integration ratio \(3 : 2 : 3 : 2\) adds up to 10 H, matching \(\mathrm{C_5H_{10}O}\). The splitting follows the \(n + 1\) rule, where \(n\) is the number of H on neighbouring carbons.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">\(\delta\) (ppm)</th>
+            <th style="padding: 6px;">Integration, splitting</th>
+            <th style="padding: 6px;">Neighbouring H (\(n\))</th>
+            <th style="padding: 6px;">Fragment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">about \(0.9\)</td>
+            <td style="padding: 6px;">3H, triplet</td>
+            <td style="padding: 6px;">\(2\) (a \(\mathrm{CH_2}\))</td>
+            <td style="padding: 6px;">\(\mathrm{CH_3{-}CH_2{-}}\)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">about \(1.6\)</td>
+            <td style="padding: 6px;">2H, sextet</td>
+            <td style="padding: 6px;">\(3 + 2 = 5\)</td>
+            <td style="padding: 6px;">\(\mathrm{{-}CH_2{-}}\) between \(\mathrm{CH_3}\) and \(\mathrm{CH_2}\)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">about \(2.1\)</td>
+            <td style="padding: 6px;">3H, singlet</td>
+            <td style="padding: 6px;">\(0\)</td>
+            <td style="padding: 6px;">\(\mathrm{CH_3{-}C{=}O}\)</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">about \(2.4\)</td>
+            <td style="padding: 6px;">2H, triplet</td>
+            <td style="padding: 6px;">\(2\)</td>
+            <td style="padding: 6px;">\(\mathrm{{-}CH_2{-}C{=}O}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Putting the fragments together</strong></p>
+      <ul>
+        <li><strong>Fragments found:</strong> \(\mathrm{CH_3{-}CH_2{-}CH_2{-}}\) (the \(0.9\), \(1.6\) and \(2.4\) signals), \(\mathrm{CH_3{-}}\) (the \(2.1\) singlet) and \(\mathrm{{-}C{=}O}\) (IR \(1716\)).</li>
+        <li><strong>Join them:</strong> The singlet \(\mathrm{CH_3}\) has no H neighbours, so it must sit on the \(\mathrm{C{=}O}\) carbon. The \(\mathrm{CH_2}\) at \(2.4\ \mathrm{ppm}\) is also on the \(\mathrm{C{=}O}\) carbon, since it is shifted downfield by the carbonyl. This gives \(\mathrm{CH_3CH_2CH_2{-}C({=}O){-}CH_3}\).</li>
+        <li><strong>Check with MS:</strong> \(\alpha\)-cleavage gives \(71\) (loss of \(\mathrm{CH_3}\)) and \(43\) (loss of \(\mathrm{C_3H_7}\)). The McLafferty rearrangement gives \(58\). All three peaks are seen in Fig 1.</li>
+        <li><strong>Other isomers ruled out:</strong> An aldehyde would show an \(\mathrm{H{-}C{=}O}\) signal at \(\delta \approx 9\text{–}10\) and an IR band near \(2720\ \mathrm{cm^{-1}}\), and neither is seen. 3-Pentanone, \(\mathrm{CH_3CH_2C({=}O)CH_2CH_3}\), would give only a 6H triplet and a 4H quartet, with no singlet.</li>
+      </ul>
+
+      <p class="answer">
+        <strong>Answer:</strong> The empirical and molecular formula is \(\mathrm{C_5H_{10}O}\) (\(M = 86\), DBE \(= 1\)). The IR band at \(1716\ \mathrm{cm^{-1}}\) shows a ketone \(\mathrm{C{=}O}\). The \(^1\mathrm{H}\)-NMR shows a propyl group (\(0.9\) t, \(1.6\) sextet, \(2.4\) t) and an acetyl \(\mathrm{CH_3}\) (\(2.1\) s). Compound 1 is therefore \(\mathrm{CH_3CH_2CH_2{-}C({=}O){-}CH_3}\), which is 2-pentanone (pentan-2-one).
+      </p>
+
+    </div>
+  </details>
+</div>
+
+
+        <hr>  
+    </div>
+</body>
+</html>

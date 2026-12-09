@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 1</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+<div class="problem">
+  <p class="problem-tag">Question 1: Multiple Choice Questions</p>
+
+  <p><strong>Q1.</strong> Only one of the options is correct in each part.</p>
+
+  <p>
+    (i) A spectrum was measured by co-adding 16 scans to improve the signal-to-noise ratio (S/N). To further improve the S/N ratio by three times, how many <em>more</em> scans are to be co-added?<br>
+    (A) 240 &emsp; (B) 256 &emsp; (C) 144 &emsp; (D) 128
+  </p>
+
+  <p>
+    (ii) Which one of the following factors <em>exclusively</em> determines the peak position of a spectroscopic signal arising from a transition from the ground state to an excited state?<br>
+    (A) Energy of the ground state<br>
+    (B) Energy of the excited state<br>
+    (C) Energy difference between the two states<br>
+    (D) Lifetime of the excited state
+  </p>
+
+  <p>
+    (iii) Which of the following spectroscopic broadening mechanism(s) will be applicable in solid samples?<br>
+    (A) Doppler broadening<br>
+    (B) Collisional broadening<br>
+    (C) Lifetime broadening<br>
+    (D) All of them
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part (i): Signal averaging</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>The signal grows as n and random noise grows as &radic;n, so S/N &prop; &radic;n, where n is the number of scans.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>Set up the ratio:</strong> (S/N)<sub>2</sub> / (S/N)<sub>1</sub> = &radic;(n<sub>2</sub>/n<sub>1</sub>)</li>
+        <li><strong>Substitute:</strong> 3 = &radic;(n<sub>2</sub>/16)</li>
+        <li><strong>Total scans:</strong> n<sub>2</sub> = 9 &times; 16 = 144</li>
+        <li><strong>Additional scans:</strong> 144 &minus; 16 = <strong>128</strong>, so the answer is <strong>(D)</strong>.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part (ii): Peak position</strong></p>
+      <ul>
+        <li><strong>Bohr condition:</strong> h&nu; = E<sub>excited</sub> &minus; E<sub>ground</sub>. The position depends only on the energy difference, not on either energy alone.</li>
+        <li><strong>Role of lifetime:</strong> It mainly affects the linewidth (&delta;E &middot; &tau; &asymp; &#8463;). The correct option is <strong>(C)</strong>.</li>
+      </ul>
+
+      <p><strong>Part (iii): Line broadening in solids</strong></p>
+      <p>Atoms and molecules in a solid are held in fixed positions and can only vibrate about them.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Mechanism</th>
+            <th style="padding: 6px;">Origin</th>
+            <th style="padding: 6px;">Requirement</th>
+            <th style="padding: 6px;">Applies in solids?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Doppler</td>
+            <td style="padding: 6px;">Frequency shift due to molecular velocity</td>
+            <td style="padding: 6px;">Free translational motion</td>
+            <td style="padding: 6px;">No</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Collisional (pressure)</td>
+            <td style="padding: 6px;">Collisions shorten the state lifetime</td>
+            <td style="padding: 6px;">Moving, colliding molecules</td>
+            <td style="padding: 6px;">No</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Lifetime (natural)</td>
+            <td style="padding: 6px;">Uncertainty principle</td>
+            <td style="padding: 6px;">Finite excited-state lifetime</td>
+            <td style="padding: 6px;">Yes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The correct option is <strong>(C)</strong>.</p>
+
+      <p class="answer">
+        <strong>Answer:</strong> (i) <strong>(D)</strong> 128; (ii) <strong>(C)</strong> energy difference between the two states; (iii) <strong>(C)</strong> lifetime broadening.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 2</p>
+
+  <p><strong>Q2.</strong> The vibrational ground state and the first vibrational excited state of a molecule are separated by an energy gap (&Delta;&nu;&#772;) of 1000 cm<sup>&minus;1</sup>.</p>
+
+  <p>Answer the following for a collection of such molecules:</p>
+
+  <p>
+    (i) Express this energy difference (&Delta;E) in joules.<br>
+    (ii) Determine the approximate percentage of molecules occupying the first excited state at room temperature (300 K).
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Principle</strong></p>
+
+      <p><strong>1. Key relations</strong></p>
+      <p style="text-align:center;">&Delta;E = hc&Delta;&nu;&#772; &emsp; and &emsp; N<sub>1</sub>/N<sub>0</sub> = exp(&minus;&Delta;E/k<sub>B</sub>T)</p>
+      <p>Vibrational levels of a single mode are taken as non-degenerate.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>List the constants:</strong> h = 6.626 &times; 10<sup>&minus;34</sup> J s, c = 2.998 &times; 10<sup>10</sup> cm s<sup>&minus;1</sup>, k<sub>B</sub> = 1.381 &times; 10<sup>&minus;23</sup> J K<sup>&minus;1</sup>.</li>
+        <li><strong>Convert the energy gap:</strong> Use &Delta;E = hc&Delta;&nu;&#772;.</li>
+        <li><strong>Find the thermal energy:</strong> k<sub>B</sub>T = 4.14 &times; 10<sup>&minus;21</sup> J at 300 K.</li>
+        <li><strong>Find the population:</strong> Apply the Boltzmann distribution.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Calculations</strong></p>
+
+      <p><strong>(i) Energy difference in joules</strong></p>
+      <p style="text-align:center;">&Delta;E = (6.626 &times; 10<sup>&minus;34</sup>)(2.998 &times; 10<sup>10</sup>)(1000) = <strong>1.986 &times; 10<sup>&minus;20</sup> J</strong></p>
+
+      <p><strong>(ii) Percentage in the first excited state</strong></p>
+      <p style="text-align:center;">&Delta;E/k<sub>B</sub>T = 4.80</p>
+      <p style="text-align:center;">N<sub>1</sub>/N<sub>0</sub> = exp(&minus;4.80) = 8.26 &times; 10<sup>&minus;3</sup></p>
+      <p style="text-align:center;">% in v = 1 = [N<sub>1</sub>/(N<sub>0</sub> + N<sub>1</sub>)] &times; 100 &asymp; <strong>0.82%</strong></p>
+      <p>Higher vibrational levels have negligible population here.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">Symbol</th>
+            <th style="padding: 6px;">Value</th>
+            <th style="padding: 6px;">Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Energy gap</td>
+            <td style="padding: 6px;">&Delta;E</td>
+            <td style="padding: 6px;">1.986 &times; 10<sup>&minus;20</sup></td>
+            <td style="padding: 6px;">J</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Population ratio</td>
+            <td style="padding: 6px;">N<sub>1</sub>/N<sub>0</sub></td>
+            <td style="padding: 6px;">8.26 &times; 10<sup>&minus;3</sup></td>
+            <td style="padding: 6px;">None</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Excited state population</td>
+            <td style="padding: 6px;">% in v = 1</td>
+            <td style="padding: 6px;">&asymp; 0.82</td>
+            <td style="padding: 6px;">%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> <strong>&Delta;E &asymp; 1.99 &times; 10<sup>&minus;20</sup> J</strong>, and about <strong>0.82%</strong> of the molecules occupy the first vibrational excited state at 300 K.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 3</p>
+
+  <p><strong>Q3.</strong> The ground state and the excited state of a molecule are separated by an energy gap of 4.0 &times; 10<sup>&minus;22</sup> J.</p>
+
+  <p>If there are a million molecules in the ground state, what would be the approximate population of the excited state at 1000 K?</p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Principle</strong></p>
+
+      <p><strong>1. Boltzmann distribution</strong></p>
+      <p style="text-align:center;">N<sub>1</sub>/N<sub>0</sub> = (g<sub>1</sub>/g<sub>0</sub>) exp(&minus;&Delta;E/k<sub>B</sub>T)</p>
+      <p>No degeneracies are given, so assume g<sub>1</sub> = g<sub>0</sub>.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>List the data:</strong> &Delta;E = 4.0 &times; 10<sup>&minus;22</sup> J, T = 1000 K, N<sub>0</sub> = 10<sup>6</sup>, k<sub>B</sub> = 1.381 &times; 10<sup>&minus;23</sup> J K<sup>&minus;1</sup>.</li>
+        <li><strong>Find the thermal energy:</strong> k<sub>B</sub>T = 1.381 &times; 10<sup>&minus;20</sup> J.</li>
+        <li><strong>Find the exponent:</strong> &Delta;E/k<sub>B</sub>T = 0.02897.</li>
+        <li><strong>Apply the distribution:</strong> N<sub>1</sub> = N<sub>0</sub> exp(&minus;&Delta;E/k<sub>B</sub>T).</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Calculation</strong></p>
+
+      <p><strong>Population ratio</strong></p>
+      <p style="text-align:center;">N<sub>1</sub>/N<sub>0</sub> = exp(&minus;0.02897) = <strong>0.9714</strong></p>
+
+      <p><strong>Excited state population</strong></p>
+      <p style="text-align:center;">N<sub>1</sub> = 10<sup>6</sup> &times; 0.9714 &asymp; <strong>9.71 &times; 10<sup>5</sup> molecules</strong></p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">Symbol</th>
+            <th style="padding: 6px;">Value</th>
+            <th style="padding: 6px;">Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Energy gap</td>
+            <td style="padding: 6px;">&Delta;E</td>
+            <td style="padding: 6px;">4.0 &times; 10<sup>&minus;22</sup></td>
+            <td style="padding: 6px;">J</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Thermal energy</td>
+            <td style="padding: 6px;">k<sub>B</sub>T</td>
+            <td style="padding: 6px;">1.381 &times; 10<sup>&minus;20</sup></td>
+            <td style="padding: 6px;">J</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Excited state population</td>
+            <td style="padding: 6px;">N<sub>1</sub></td>
+            <td style="padding: 6px;">&asymp; 971,400</td>
+            <td style="padding: 6px;">molecules</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The population is nearly equal to that of the ground state because &Delta;E is much smaller than k<sub>B</sub>T.</p>
+
+      <p class="answer">
+        <strong>Answer:</strong> The excited state contains approximately <strong>9.71 &times; 10<sup>5</sup> molecules</strong> at 1000 K.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 4</p>
+
+  <p><strong>Q4.</strong> A molecule undergoes a spectroscopic transition from the ground state to an excited state whose lifetime is 10<sup>&minus;3</sup> s.</p>
+
+  <p>Estimate the following:</p>
+
+  <p>
+    (i) The uncertainty in energy of the excited state (in J).<br>
+    (ii) The approximate width of the resulting spectroscopic signal (in Hz, s<sup>&minus;1</sup>).
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Principle</strong></p>
+
+      <p><strong>1. Energy-time uncertainty relation</strong></p>
+      <p style="text-align:center;">&delta;E &middot; &tau; &asymp; &#8463; = h/2&pi;</p>
+      <p>A state with a finite lifetime &tau; does not have a sharply defined energy. This gives the spectral line a finite width.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>List the data:</strong> &tau; = 10<sup>&minus;3</sup> s, h = 6.626 &times; 10<sup>&minus;34</sup> J s.</li>
+        <li><strong>Energy uncertainty:</strong> &delta;E &asymp; h/(2&pi;&tau;).</li>
+        <li><strong>Convert to frequency:</strong> Since E = h&nu;, &delta;&nu; = &delta;E/h.</li>
+        <li><strong>Combine:</strong> &delta;&nu; &asymp; 1/(2&pi;&tau;). The ground state is long-lived, so its energy uncertainty is negligible.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Calculations</strong></p>
+
+      <p><strong>(i) Uncertainty in energy</strong></p>
+      <p style="text-align:center;">&delta;E &asymp; (6.626 &times; 10<sup>&minus;34</sup>) / (2&pi; &times; 10<sup>&minus;3</sup>) = <strong>1.05 &times; 10<sup>&minus;31</sup> J</strong></p>
+
+      <p><strong>(ii) Width of the signal</strong></p>
+      <p style="text-align:center;">&delta;&nu; = &delta;E/h &asymp; 1/(2&pi; &times; 10<sup>&minus;3</sup>) = <strong>159 Hz</strong></p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">Symbol</th>
+            <th style="padding: 6px;">Value</th>
+            <th style="padding: 6px;">Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Lifetime</td>
+            <td style="padding: 6px;">&tau;</td>
+            <td style="padding: 6px;">10<sup>&minus;3</sup></td>
+            <td style="padding: 6px;">s</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Energy uncertainty</td>
+            <td style="padding: 6px;">&delta;E</td>
+            <td style="padding: 6px;">1.05 &times; 10<sup>&minus;31</sup></td>
+            <td style="padding: 6px;">J</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Linewidth</td>
+            <td style="padding: 6px;">&delta;&nu;</td>
+            <td style="padding: 6px;">159</td>
+            <td style="padding: 6px;">Hz</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> <strong>&delta;E &asymp; 1.05 &times; 10<sup>&minus;31</sup> J</strong> and the lifetime-broadened linewidth is <strong>&delta;&nu; &asymp; 159 Hz</strong>.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 5</p>
+
+  <p><strong>Q5.</strong> When light of a certain wavelength is passed through an aqueous solution of an organic compound of concentration 0.001 mol L<sup>&minus;1</sup>, placed in a 1.0 cm sample cell, only 12.5% of the light is transmitted.</p>
+
+  <p>Determine the molar absorption coefficient (&epsilon;, in L mol<sup>&minus;1</sup> cm<sup>&minus;1</sup>) of this organic molecule at this wavelength.</p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Principle</strong></p>
+
+      <p><strong>1. Key relations</strong></p>
+      <p style="text-align:center;">A = &minus;log<sub>10</sub>T &emsp; and &emsp; A = &epsilon;cl</p>
+      <p>Here T is the transmittance as a fraction, c is the concentration and l is the path length.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>List the data:</strong> %T = 12.5, c = 0.001 mol L<sup>&minus;1</sup>, l = 1.0 cm.</li>
+        <li><strong>Convert transmittance:</strong> T = 12.5/100 = 0.125.</li>
+        <li><strong>Find absorbance:</strong> Use A = &minus;log<sub>10</sub>T.</li>
+        <li><strong>Find &epsilon;:</strong> Rearrange the Beer-Lambert law to &epsilon; = A/(cl).</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Calculations</strong></p>
+
+      <p><strong>Absorbance</strong></p>
+      <p style="text-align:center;">A = &minus;log<sub>10</sub>(0.125) = <strong>0.903</strong></p>
+
+      <p><strong>Molar absorption coefficient</strong></p>
+      <p style="text-align:center;">&epsilon; = A/(cl) = 0.903 / (0.001 &times; 1.0) = <strong>903 L mol<sup>&minus;1</sup> cm<sup>&minus;1</sup></strong></p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">Symbol</th>
+            <th style="padding: 6px;">Value</th>
+            <th style="padding: 6px;">Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Transmittance</td>
+            <td style="padding: 6px;">T</td>
+            <td style="padding: 6px;">0.125</td>
+            <td style="padding: 6px;">None</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Absorbance</td>
+            <td style="padding: 6px;">A</td>
+            <td style="padding: 6px;">0.903</td>
+            <td style="padding: 6px;">None</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Molar absorption coefficient</td>
+            <td style="padding: 6px;">&epsilon;</td>
+            <td style="padding: 6px;">903</td>
+            <td style="padding: 6px;">L mol<sup>&minus;1</sup> cm<sup>&minus;1</sup></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> The molar absorption coefficient is <strong>&epsilon; &asymp; 903 L mol<sup>&minus;1</sup> cm<sup>&minus;1</sup></strong>.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 6</p>
+
+  <p><strong>Q6.</strong> A UV-visible spectrum of an aqueous CuSO<sub>4</sub> solution, measured using a 1.0 cm sample cell, shows that 52.3% of light is transmitted at the peak maximum (&lambda;<sub>max</sub> = 635 nm).</p>
+
+  <p>The molar absorption coefficient (&epsilon;) of CuSO<sub>4</sub> at 635 nm is 2.81 L mol<sup>&minus;1</sup> cm<sup>&minus;1</sup>.</p>
+
+  <p>
+    (i) Determine the absorbance of the solution.<br>
+    (ii) Determine the concentration of the solution.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Principle</strong></p>
+
+      <p><strong>1. Key relations</strong></p>
+      <p style="text-align:center;">A = &minus;log<sub>10</sub>T &emsp; and &emsp; A = &epsilon;cl</p>
+      <p>Here T is the transmittance as a fraction, c is the concentration and l is the path length.</p>
+
+      <p><strong>2. Step-by-step</strong></p>
+      <ol>
+        <li><strong>List the data:</strong> %T = 52.3, l = 1.0 cm, &epsilon; = 2.81 L mol<sup>&minus;1</sup> cm<sup>&minus;1</sup>.</li>
+        <li><strong>Convert transmittance:</strong> T = 52.3/100 = 0.523.</li>
+        <li><strong>Find absorbance:</strong> Use A = &minus;log<sub>10</sub>T.</li>
+        <li><strong>Find concentration:</strong> Rearrange the Beer-Lambert law to c = A/(&epsilon;l).</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Calculations</strong></p>
+
+      <p><strong>(i) Absorbance</strong></p>
+      <p style="text-align:center;">A = &minus;log<sub>10</sub>(0.523) = <strong>0.2815</strong></p>
+
+      <p><strong>(ii) Concentration</strong></p>
+      <p style="text-align:center;">c = A/(&epsilon;l) = 0.2815 / (2.81 &times; 1.0) = <strong>0.100 mol L<sup>&minus;1</sup></strong></p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">Symbol</th>
+            <th style="padding: 6px;">Value</th>
+            <th style="padding: 6px;">Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Transmittance</td>
+            <td style="padding: 6px;">T</td>
+            <td style="padding: 6px;">0.523</td>
+            <td style="padding: 6px;">None</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Absorbance</td>
+            <td style="padding: 6px;">A</td>
+            <td style="padding: 6px;">0.282</td>
+            <td style="padding: 6px;">None</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Concentration</td>
+            <td style="padding: 6px;">c</td>
+            <td style="padding: 6px;">0.100</td>
+            <td style="padding: 6px;">mol L<sup>&minus;1</sup></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> The absorbance is <strong>A &asymp; 0.282</strong> and the CuSO<sub>4</sub> concentration is <strong>c &asymp; 0.100 mol L<sup>&minus;1</sup></strong>.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 7</p>
+
+  <p><strong>Q7.</strong> Using the coordinates for the water molecule in Fig 1, identify the matrix representation of each of the symmetry operations C<sub>2</sub><sup>z</sup>, &sigma;<sub>xz</sub> and &sigma;&prime;<sub>yz</sub> from the matrices below.</p>
+
+  <p>Which of these matrices does not represent any of the symmetry elements of water?</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/water-coordinate-axes.png" alt="Water molecule in the yz plane with oxygen at the origin and x, y and z axes" width="400">
+    <figcaption><strong>Fig 1</strong> Water molecule and its coordinate axes.</figcaption>
+  </figure>
+
+  <math display="block">
+    <mrow>
+      <mi>A</mi><mo>=</mo>
+      <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+      <mspace width="1.5em"/>
+      <mi>B</mi><mo>=</mo>
+      <mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+    </mrow>
+  </math>
+
+  <math display="block">
+    <mrow>
+      <mi>C</mi><mo>=</mo>
+      <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+      <mspace width="1.5em"/>
+      <mi>D</mi><mo>=</mo>
+      <mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd></mtr></mtable><mo>)</mo>
+    </mrow>
+  </math>
+
+  <p>
+    (i) Identify the matrices for C<sub>2</sub><sup>z</sup>, &sigma;<sub>xz</sub> and &sigma;&prime;<sub>yz</sub>.<br>
+    (ii) Identify the matrix that is not a symmetry operation of water.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: How each operation changes the coordinates</strong></p>
+
+      <p><strong>1. Orientation</strong></p>
+      <p>In Fig 1, the molecule lies in the <em>yz</em> plane, O is at the origin, and the <em>z</em> axis bisects the H&ndash;O&ndash;H angle.</p>
+
+      <p><strong>2. Effect on a point (x, y, z)</strong></p>
+      <ol>
+        <li><strong>C<sub>2</sub><sup>z</sup>:</strong> Rotation by 180&deg; about z changes the signs of x and y: (&minus;x, &minus;y, z).</li>
+        <li><strong>&sigma;<sub>xz</sub>:</strong> Reflection in the xz plane changes only the sign of y: (x, &minus;y, z).</li>
+        <li><strong>&sigma;&prime;<sub>yz</sub>:</strong> Reflection in the yz plane changes only the sign of x: (&minus;x, y, z).</li>
+        <li><strong>Build the matrix:</strong> The new coordinates are M(x, y, z)<sup>T</sup>, so each sign appears on the diagonal of M.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Matching the matrices</strong></p>
+
+      <p><strong>(i) Matrices for the three operations</strong></p>
+      <ul>
+        <li><strong>C<sub>2</sub><sup>z</sup>:</strong> Matrix <strong>C</strong>, diag(&minus;1, &minus;1, 1).</li>
+        <li><strong>&sigma;<sub>xz</sub>:</strong> Matrix <strong>B</strong>, diag(1, &minus;1, 1).</li>
+        <li><strong>&sigma;&prime;<sub>yz</sub>:</strong> Matrix <strong>A</strong>, diag(&minus;1, 1, 1).</li>
+      </ul>
+
+      <p><strong>(ii) Matrix that is not a symmetry operation of water</strong></p>
+      <p>Matrix D transforms (x, y, z) into (x, &minus;y, &minus;z). This is a C<sub>2</sub> rotation about the <em>x</em> axis. It would move both H atoms from below the O atom to above it, giving a distinguishable orientation.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Matrix</th>
+            <th style="padding: 6px;">New coordinates</th>
+            <th style="padding: 6px;">Operation</th>
+            <th style="padding: 6px;">Symmetry operation of water?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">A</td>
+            <td style="padding: 6px;">(&minus;x, y, z)</td>
+            <td style="padding: 6px;">&sigma;&prime;<sub>yz</sub></td>
+            <td style="padding: 6px;">Yes</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">B</td>
+            <td style="padding: 6px;">(x, &minus;y, z)</td>
+            <td style="padding: 6px;">&sigma;<sub>xz</sub></td>
+            <td style="padding: 6px;">Yes</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">C</td>
+            <td style="padding: 6px;">(&minus;x, &minus;y, z)</td>
+            <td style="padding: 6px;">C<sub>2</sub><sup>z</sup></td>
+            <td style="padding: 6px;">Yes</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">D</td>
+            <td style="padding: 6px;">(x, &minus;y, &minus;z)</td>
+            <td style="padding: 6px;">C<sub>2</sub><sup>x</sup></td>
+            <td style="padding: 6px;">No</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> C<sub>2</sub><sup>z</sup> = <strong>C</strong>, &sigma;<sub>xz</sub> = <strong>B</strong> and &sigma;&prime;<sub>yz</sub> = <strong>A</strong>. Matrix <strong>D</strong> (C<sub>2</sub> about x) does not represent any symmetry element of water.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 8: Group Multiplication Table of C<sub>2h</sub></p>
+
+  <p><strong>Q8.</strong> Using the molecule in Fig 1 as reference, construct the group multiplication table for the point group C<sub>2h</sub>, which has the symmetry elements E, C<sub>2</sub>, i and &sigma;<sub>h</sub>.</p>
+
+  <p>Prove the result using matrix notation for at least one row other than the first.</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/trans-difluoroethene-axes.png" alt="trans-1,2-Difluoroethene in the xy plane with x, y and z axes" width="400">
+    <figcaption><strong>Fig 1</strong> <em>trans</em>-1,2-Difluoroethene and its coordinate axes.</figcaption>
+  </figure>
+
+  <p>
+    (i) Construct the group multiplication table.<br>
+    (ii) Verify one row using matrices.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Symmetry operations and their matrices</strong></p>
+
+      <p><strong>1. Orientation</strong></p>
+      <p>In Fig 1, the molecule lies in the <em>xy</em> plane. The C<sub>2</sub> axis is along <em>z</em>, &sigma;<sub>h</sub> is the <em>xy</em> plane, and the inversion centre is at the midpoint of the C=C bond.</p>
+
+      <p><strong>2. Effect on a point (x, y, z)</strong></p>
+      <ol>
+        <li><strong>Identity, E:</strong> (x, y, z) &rarr; (x, y, z)</li>
+        <li><strong>Rotation, C<sub>2</sub>(z):</strong> (x, y, z) &rarr; (&minus;x, &minus;y, z)</li>
+        <li><strong>Inversion, i:</strong> (x, y, z) &rarr; (&minus;x, &minus;y, &minus;z)</li>
+        <li><strong>Reflection, &sigma;<sub>h</sub>(xy):</strong> (x, y, z) &rarr; (x, y, &minus;z)</li>
+      </ol>
+
+      <p>Each matrix is diagonal:</p>
+      <p style="text-align:center;">
+        E = diag(1, 1, 1) &emsp; C<sub>2</sub> = diag(&minus;1, &minus;1, 1)<br>
+        i = diag(&minus;1, &minus;1, &minus;1) &emsp; &sigma;<sub>h</sub> = diag(1, 1, &minus;1)
+      </p>
+
+      <hr>
+
+      <p><strong>Part B: Multiplication table and proof</strong></p>
+
+      <p><strong>(i) Group multiplication table</strong></p>
+      <p>Each entry is (row operation) &times; (column operation), with the column operation applied first.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em; text-align:center;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor;">
+            <th style="padding: 6px;">C<sub>2h</sub></th>
+            <th style="padding: 6px;">E</th>
+            <th style="padding: 6px;">C<sub>2</sub></th>
+            <th style="padding: 6px;">i</th>
+            <th style="padding: 6px;">&sigma;<sub>h</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <th style="padding: 6px;">E</th>
+            <td style="padding: 6px;">E</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">i</td>
+            <td style="padding: 6px;">&sigma;<sub>h</sub></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <th style="padding: 6px;">C<sub>2</sub></th>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">E</td>
+            <td style="padding: 6px;">&sigma;<sub>h</sub></td>
+            <td style="padding: 6px;">i</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <th style="padding: 6px;">i</th>
+            <td style="padding: 6px;">i</td>
+            <td style="padding: 6px;">&sigma;<sub>h</sub></td>
+            <td style="padding: 6px;">E</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+          </tr>
+          <tr>
+            <th style="padding: 6px;">&sigma;<sub>h</sub></th>
+            <td style="padding: 6px;">&sigma;<sub>h</sub></td>
+            <td style="padding: 6px;">i</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">E</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>(ii) Matrix proof of the C<sub>2</sub> row</strong></p>
+
+      <p><strong>C<sub>2</sub> &times; E = C<sub>2</sub></strong></p>
+      <math display="block">
+        <mrow>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>=</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+        </mrow>
+      </math>
+
+      <p><strong>C<sub>2</sub> &times; C<sub>2</sub> = E</strong></p>
+      <math display="block">
+        <mrow>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>=</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+        </mrow>
+      </math>
+
+      <p><strong>C<sub>2</sub> &times; i = &sigma;<sub>h</sub></strong></p>
+      <math display="block">
+        <mrow>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>=</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd></mtr></mtable><mo>)</mo>
+        </mrow>
+      </math>
+
+      <p><strong>C<sub>2</sub> &times; &sigma;<sub>h</sub> = i</strong></p>
+      <math display="block">
+        <mrow>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd></mtr></mtable><mo>)</mo>
+          <mo>=</mo>
+          <mo>(</mo><mtable><mtr><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-1</mn></mtd></mtr></mtable><mo>)</mo>
+        </mrow>
+      </math>
+
+      <p><strong>Group properties seen from the table</strong></p>
+      <ul>
+        <li><strong>Closure:</strong> Every product is a member of the group.</li>
+        <li><strong>Identity:</strong> E leaves every operation unchanged.</li>
+        <li><strong>Inverse:</strong> Each operation is its own inverse.</li>
+        <li><strong>Associativity:</strong> Matrix multiplication is associative.</li>
+        <li><strong>Commutativity:</strong> The table is symmetric about its diagonal, so C<sub>2h</sub> is Abelian.</li>
+      </ul>
+
+      <p class="answer">
+        <strong>Answer:</strong> The multiplication table of C<sub>2h</sub> is given above. Matrix multiplication confirms the C<sub>2</sub> row: C<sub>2</sub>, E, &sigma;<sub>h</sub>, i.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Question 9: Molecular Symmetry and Point Groups</p>
+
+  <p><strong>Q9.</strong> List all the molecular symmetry elements of the following molecules and determine their point groups using the flow chart in Fig 1.</p>
+
+  <p>The molecules are shown on the left of Fig 1.</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/point-group-flowchart-molecules.png" alt="Six molecular structures and a flow chart for assigning point groups" width="520">
+    <figcaption><strong>Fig 1</strong> Molecules and point group assignment flow chart.</figcaption>
+  </figure>
+
+  <p>
+    (i) List the symmetry elements of each molecule.<br>
+    (ii) Determine each point group using the flow chart.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Method</strong></p>
+
+      <p><strong>1. Common starting path</strong></p>
+      <p>All six molecules are non-linear, do not have two or more C<sub>n</sub> axes with n &gt; 2, and have at least one C<sub>n</sub> axis.</p>
+
+      <p><strong>2. Remaining decisions (Fig 1)</strong></p>
+      <ol>
+        <li><strong>Principal axis:</strong> Choose the C<sub>n</sub> axis of highest order.</li>
+        <li><strong>Perpendicular axes:</strong> Check for nC<sub>2</sub> axes perpendicular to it.</li>
+        <li><strong>Horizontal plane:</strong> Check for &sigma;<sub>h</sub>, perpendicular to the principal axis.</li>
+        <li><strong>Vertical planes:</strong> If &sigma;<sub>h</sub> is absent, check for n&sigma;<sub>v</sub>.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Assignments</strong></p>
+
+      <p><strong>(i) Symmetry elements</strong></p>
+      <ul>
+        <li><strong>(a) <em>trans</em>-1,2-Difluoroethene:</strong> E; C<sub>2</sub> perpendicular to the molecular plane through the C=C midpoint; i; &sigma;<sub>h</sub> (molecular plane).</li>
+        <li><strong>(b) <em>cis</em>-1,2-Difluoroethene:</strong> E; C<sub>2</sub> in the molecular plane, bisecting C=C; &sigma;<sub>v</sub> (molecular plane); &sigma;<sub>v</sub>&prime; perpendicular to it, containing C<sub>2</sub>.</li>
+        <li><strong>(c) B(OH)<sub>3</sub>:</strong> E; C<sub>3</sub> through B, perpendicular to the molecular plane; &sigma;<sub>h</sub> (molecular plane); S<sub>3</sub>.</li>
+        <li><strong>(d) 1,4-Dichlorobenzene:</strong> E; C<sub>2</sub> through both Cl atoms; C<sub>2</sub> in the plane, perpendicular to the Cl&middot;&middot;&middot;Cl axis; C<sub>2</sub> perpendicular to the plane; i; three mutually perpendicular &sigma; planes (one is the molecular plane).</li>
+        <li><strong>(e) N<sub>2</sub>O<sub>4</sub>:</strong> E; C<sub>2</sub> along N&ndash;N; C<sub>2</sub> in the plane, bisecting N&ndash;N; C<sub>2</sub> perpendicular to the plane; i; three mutually perpendicular &sigma; planes (one is the molecular plane).</li>
+        <li><strong>(f) PCl<sub>5</sub>:</strong> E; C<sub>3</sub> along the axial Cl&ndash;P&ndash;Cl; three C<sub>2</sub> along the equatorial P&ndash;Cl bonds; &sigma;<sub>h</sub> (equatorial plane); three &sigma;<sub>v</sub>; S<sub>3</sub>.</li>
+      </ul>
+
+      <p><strong>(ii) Point groups from the flow chart</strong></p>
+      <p>The table shows the decisions made after the C<sub>n</sub> step.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Molecule</th>
+            <th style="padding: 6px;">Principal axis</th>
+            <th style="padding: 6px;">Flow chart path</th>
+            <th style="padding: 6px;">Point group</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(a)</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">&perp; C<sub>2</sub>: No &rarr; &sigma;<sub>h</sub>: Yes</td>
+            <td style="padding: 6px;"><strong>C<sub>2h</sub></strong></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(b)</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">&perp; C<sub>2</sub>: No &rarr; &sigma;<sub>h</sub>: No &rarr; 2&sigma;<sub>v</sub>: Yes</td>
+            <td style="padding: 6px;"><strong>C<sub>2v</sub></strong></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(c)</td>
+            <td style="padding: 6px;">C<sub>3</sub></td>
+            <td style="padding: 6px;">&perp; C<sub>2</sub>: No &rarr; &sigma;<sub>h</sub>: Yes</td>
+            <td style="padding: 6px;"><strong>C<sub>3h</sub></strong></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(d)</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">2 &perp; C<sub>2</sub>: Yes &rarr; &sigma;<sub>h</sub>: Yes</td>
+            <td style="padding: 6px;"><strong>D<sub>2h</sub></strong></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(e)</td>
+            <td style="padding: 6px;">C<sub>2</sub></td>
+            <td style="padding: 6px;">2 &perp; C<sub>2</sub>: Yes &rarr; &sigma;<sub>h</sub>: Yes</td>
+            <td style="padding: 6px;"><strong>D<sub>2h</sub></strong></td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">(f)</td>
+            <td style="padding: 6px;">C<sub>3</sub></td>
+            <td style="padding: 6px;">3 &perp; C<sub>2</sub>: Yes &rarr; &sigma;<sub>h</sub>: Yes</td>
+            <td style="padding: 6px;"><strong>D<sub>3h</sub></strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (a) C<sub>2h</sub>; (b) C<sub>2v</sub>; (c) C<sub>3h</sub>; (d) D<sub>2h</sub>; (e) D<sub>2h</sub>; (f) D<sub>3h</sub>, with the symmetry elements listed above.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+
+
+
+        <hr>  
+    </div>
+</body>
+</html>

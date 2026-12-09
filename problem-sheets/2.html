@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 2</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+<div class="problem">
+  <p class="problem-tag">Problem 1</p>
+
+  <p><strong>(a)</strong> What are the mechanisms due to which spectroscopic lines have a measurable <em>peak width</em>? Which of these will always operate irrespective of the <em>state</em> of the sample? <strong>(3 + 2 = 5 marks)</strong></p>
+
+  <p><strong>(b)</strong> What is the role of the <em>Analyzer</em> and the <em>Detector</em> in a typical spectrometer?</p>
+
+  <p>
+    (i) Role of the Analyzer<br>
+    (ii) Role of the Detector
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part (a): Origin of spectral line width</strong></p>
+
+      <p><strong>1. Why lines have a width</strong></p>
+      <p>A spectral line is never infinitely sharp. Its width is usually quoted as the full width at half maximum (FWHM). Several independent effects broaden a line. Some are intrinsic to the molecule, and some depend on the physical state of the sample (gas, liquid or solid) and on the conditions (temperature, pressure).</p>
+
+      <p><strong>2. Broadening mechanisms</strong></p>
+      <ol>
+        <li><strong>Natural (lifetime) broadening:</strong> An excited state lives only for a finite time τ before it decays. By the Heisenberg uncertainty principle, ΔE · τ ≈ ħ, so the energy of the state is uncertain. This gives a line width Δν ≈ 1/(2πτ). The shorter the lifetime, the broader the line. The line shape is Lorentzian.</li>
+        <li><strong>Doppler broadening:</strong> Molecules move randomly because of thermal motion. A molecule moving towards or away from the detector sees the radiation frequency shifted. The Maxwell–Boltzmann velocity distribution turns these shifts into a Gaussian line shape with Δν_D = (ν₀/c)·√(8kT ln2 / m). It increases with temperature and decreases with molecular mass. It is mainly important in gases.</li>
+        <li><strong>Collisional (pressure) broadening:</strong> Collisions between molecules interrupt the absorbing or emitting state and shorten its effective lifetime. This gives Δν ∝ collision frequency ∝ pressure. The line shape is Lorentzian. It is large in dense gases, liquids and solutions.</li>
+        <li><strong>Which mechanism always operates:</strong> <u>Natural (lifetime) broadening</u> always operates. It comes from the finite lifetime of the excited state, which is an intrinsic quantum-mechanical property of the molecule. It does not depend on temperature, pressure or whether the sample is a gas, liquid or solid. Doppler broadening is negligible in a solid, where molecules are fixed in a lattice. Collisional broadening is negligible in a very low-pressure gas. (Instrumental broadening from finite slit width or resolution also always affects the recorded line, but it comes from the spectrometer, not from the sample.)</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part (b): Analyzer and Detector in a spectrometer</strong></p>
+
+      <p><strong>(i) Role of the Analyzer</strong></p>
+      <ul>
+        <li><strong>Function:</strong> The analyzer (monochromator, dispersing element or interferometer) separates the radiation coming from the sample into its different wavelengths or frequencies. It lets only a narrow band reach the detector at any one time, or encodes all frequencies in an interferogram.</li>
+        <li><strong>Importance:</strong> It sets the spectral resolution, i.e. how well closely spaced lines can be distinguished. Examples are a prism or grating (dispersive instruments) and a Michelson interferometer (FTIR).</li>
+      </ul>
+
+      <p><strong>(ii) Role of the Detector</strong></p>
+      <p>The detector converts the intensity of the radiation that reaches it into an electrical signal proportional to that intensity. The signal is amplified and recorded as intensity against wavelength, frequency or wavenumber, which gives the spectrum. The detector must respond in the spectral region of interest (UV-Vis, IR and so on) and have good sensitivity and low noise.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Component</th>
+            <th style="padding: 6px;">Examples</th>
+            <th style="padding: 6px;">What it does</th>
+            <th style="padding: 6px;">Effect on the spectrum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Analyzer (dispersive)</td>
+            <td style="padding: 6px;">Prism, diffraction grating with slits</td>
+            <td style="padding: 6px;">Spreads the radiation by wavelength and selects a narrow band</td>
+            <td style="padding: 6px;">Determines resolution and wavelength selection</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Analyzer (interferometric)</td>
+            <td style="padding: 6px;">Michelson interferometer (FTIR)</td>
+            <td style="padding: 6px;">Encodes all frequencies in an interferogram, which is Fourier-transformed</td>
+            <td style="padding: 6px;">Gives high resolution and fast scans with all frequencies measured together</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Detector</td>
+            <td style="padding: 6px;">Photomultiplier tube, photodiode, CCD, thermocouple, DTGS or MCT</td>
+            <td style="padding: 6px;">Converts radiation intensity into an electrical signal</td>
+            <td style="padding: 6px;">Sets the sensitivity and signal-to-noise ratio, and gives the recorded intensity axis</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (a) Spectral lines have a measurable width because of (1) natural (lifetime) broadening from the uncertainty principle, Δν ≈ 1/(2πτ), (2) Doppler broadening from thermal motion of the molecules, and (3) collisional (pressure) broadening from collisions that shorten the state lifetime. Natural broadening always operates, irrespective of the state of the sample, because it is intrinsic to the finite lifetime of the excited state. (b) The analyzer separates the radiation into its wavelengths or frequencies and sets the resolution. The detector converts the intensity of the selected radiation into an electrical signal, which is recorded as the spectrum.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Problem 2</p>
+
+  <p><strong>(a)</strong> If one wants to improve the signal to noise ratio (<em>S/N</em>) of a spectrum (measured by co-adding 16 scans) by a factor of 4, how many scans will have to be co-added? <strong>(2 + 3 = 5 marks)</strong></p>
+
+  <p><strong>(b)</strong> A molecule consists of a ground state (<em>i</em>) and two excited states (<em>f<sub>1</sub></em> and <em>f<sub>2</sub></em>). The energy (E) of <em>f<sub>2</sub></em> state is greater than that of <em>f<sub>1</sub></em> state, whereas the lifetime (δτ) of <em>f<sub>2</sub></em> state is less than that of <em>f<sub>1</sub></em> state. The probability of occurrence of the spectroscopic transition <em>i</em> → <em>f<sub>1</sub></em> is very less compared to that of the spectroscopic transition <em>i</em> → <em>f<sub>2</sub></em>. Using this information, qualitatively draw a spectrum depicting these two spectroscopic transitions with wavelength (λ) on the X-axis and absorbance (A) on the Y-axis. (<u>Note</u>: Pay attention to the peak position, peak width and peak intensity while drawing the spectrum)</p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part (a): Improving S/N by co-adding scans</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>The signal adds up linearly when scans are co-added, but random noise adds up only as a square root. So S/N grows with the square root of the number of scans N:</p>
+      <p style="text-align:center;">S/N ∝ √N</p>
+
+      <p><strong>2. Calculation</strong></p>
+      <ol>
+        <li><strong>Write the starting point:</strong> N₁ = 16 scans, so (S/N)₁ ∝ √16 = 4.</li>
+        <li><strong>Write the target:</strong> The S/N must improve by a factor of 4, so (S/N)₂ = 4 × (S/N)₁ ∝ 4 × 4 = 16.</li>
+        <li><strong>Find the new number of scans:</strong> √N₂ = 16, so N₂ = 16² = 256 scans.</li>
+        <li><strong>Check with the ratio:</strong> (S/N)₂ / (S/N)₁ = √(N₂/N₁) = 4, so N₂/N₁ = 16 and N₂ = 16 × 16 = 256. This means 256 scans in total, i.e. 240 additional scans beyond the original 16.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part (b): Spectrum for the transitions i → f<sub>1</sub> and i → f<sub>2</sub></strong></p>
+
+      <p><strong>(i) Deciding position, width and intensity</strong></p>
+      <ul>
+        <li><strong>Peak position (from energy):</strong> The transition energy is ΔE = hc/λ, so a larger ΔE means a shorter wavelength. E(f<sub>2</sub>) &gt; E(f<sub>1</sub>), so the i → f<sub>2</sub> peak lies at a shorter λ (left side) and the i → f<sub>1</sub> peak at a longer λ (right side).</li>
+        <li><strong>Peak width (from lifetime):</strong> Natural broadening gives Δν ≈ 1/(2πδτ), so a shorter lifetime means a broader line. δτ(f<sub>2</sub>) &lt; δτ(f<sub>1</sub>), so the i → f<sub>2</sub> peak is broad and the i → f<sub>1</sub> peak is narrow.</li>
+        <li><strong>Peak intensity (from transition probability):</strong> Absorbance is proportional to the probability of the transition. The i → f<sub>1</sub> transition is much less probable, so its peak is weak. The i → f<sub>2</sub> transition is much more probable, so its peak is strong.</li>
+      </ul>
+
+      <p><strong>(ii) Drawing the spectrum</strong></p>
+      <p>Combining the three points above, as shown in Fig 1, the i → f<sub>2</sub> peak is on the left (shorter λ), tall and broad. The i → f<sub>1</sub> peak is on the right (longer λ), short and narrow. This is a qualitative sketch, drawn assuming that the lifetime difference controls the widths.</p>
+
+      <figure style="text-align:center;">
+        <svg viewBox="0 0 520 330" width="520" role="img" aria-label="Qualitative absorption spectrum with a tall broad peak at shorter wavelength for i to f2 and a short narrow peak at longer wavelength for i to f1" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto; color:inherit; font-family:sans-serif;">
+          <defs>
+            <marker id="spec-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- axes -->
+          <line x1="60" y1="270" x2="495" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#spec-arrow)"/>
+          <line x1="60" y1="270" x2="60" y2="30" stroke="currentColor" stroke-width="1.5" marker-end="url(#spec-arrow)"/>
+
+          <!-- peak i → f2 : shorter λ, tall, broad -->
+          <path d="M100,270 C140,270 160,70 190,70 C220,70 240,270 280,270" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+          <!-- peak i → f1 : longer λ, short, narrow -->
+          <path d="M340,270 C352,270 352,220 360,220 C368,220 368,270 380,270" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+
+          <!-- peak position guides -->
+          <line x1="190" y1="70" x2="190" y2="270" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="360" y1="220" x2="360" y2="270" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+
+          <!-- width markers (FWHM) -->
+          <line x1="149" y1="170" x2="231" y2="170" stroke="currentColor" stroke-width="1.2" marker-start="url(#spec-arrow)" marker-end="url(#spec-arrow)"/>
+          <line x1="351.5" y1="245" x2="368.5" y2="245" stroke="currentColor" stroke-width="1.2" marker-start="url(#spec-arrow)" marker-end="url(#spec-arrow)"/>
+          <text x="242" y="166" font-size="12" fill="currentColor">broad (short τ)</text>
+          <text x="376" y="242" font-size="12" fill="currentColor">narrow (long τ)</text>
+
+          <!-- transition labels -->
+          <text x="190" y="58" font-size="14" text-anchor="middle" fill="currentColor">i → f₂</text>
+          <text x="360" y="208" font-size="14" text-anchor="middle" fill="currentColor">i → f₁</text>
+          <text x="190" y="44" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">strong (high probability)</text>
+          <text x="360" y="192" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">weak (low probability)</text>
+
+          <!-- x ticks and labels -->
+          <text x="190" y="288" font-size="13" text-anchor="middle" fill="currentColor">λ₂</text>
+          <text x="360" y="288" font-size="13" text-anchor="middle" fill="currentColor">λ₁</text>
+          <text x="125" y="305" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">higher E, shorter λ</text>
+          <text x="400" y="305" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">lower E, longer λ</text>
+          <text x="278" y="324" font-size="14" text-anchor="middle" fill="currentColor">Wavelength, λ</text>
+
+          <!-- y label -->
+          <text x="22" y="150" font-size="14" text-anchor="middle" fill="currentColor" transform="rotate(-90 22 150)">Absorbance, A</text>
+        </svg>
+        <figcaption><strong>Fig 1</strong> Qualitative absorption spectrum showing the i → f<sub>2</sub> peak (shorter λ, broad, intense) and the i → f<sub>1</sub> peak (longer λ, narrow, weak), with wavelength on the X-axis and absorbance on the Y-axis.</figcaption>
+      </figure>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Transition</th>
+            <th style="padding: 6px;">Peak position (Fig 1)</th>
+            <th style="padding: 6px;">Peak width</th>
+            <th style="padding: 6px;">Peak intensity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">i → f<sub>2</sub></td>
+            <td style="padding: 6px;">Shorter λ (left), because E(f<sub>2</sub>) is higher</td>
+            <td style="padding: 6px;">Broad, because the lifetime of f<sub>2</sub> is short</td>
+            <td style="padding: 6px;">High, because the transition probability is high</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">i → f<sub>1</sub></td>
+            <td style="padding: 6px;">Longer λ (right), because E(f<sub>1</sub>) is lower</td>
+            <td style="padding: 6px;">Narrow, because the lifetime of f<sub>1</sub> is long</td>
+            <td style="padding: 6px;">Low, because the transition probability is very small</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Relation used</td>
+            <td style="padding: 6px;">λ = hc/ΔE</td>
+            <td style="padding: 6px;">Δν ≈ 1/(2πδτ)</td>
+            <td style="padding: 6px;">A ∝ transition probability</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (a) Since S/N ∝ √N, improving the S/N by a factor of 4 needs 4² = 16 times as many scans, so 16 × 16 = <strong>256 scans</strong> must be co-added (240 more than the original 16). (b) As in Fig 1, the i → f<sub>2</sub> peak appears at the shorter wavelength (higher energy), is broad (short lifetime) and is intense (high transition probability). The i → f<sub>1</sub> peak appears at the longer wavelength (lower energy), is narrow (long lifetime) and is weak (very low transition probability).
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Problem 3</p>
+
+  <p><strong>3)</strong> When light of certain wavelength is passed through an aqueous solution containing a certain organic dye of concentration 0.002 mol/L, placed in a sample cell of length 1.0 cm, only 10.0% of light is transmitted. Using the Beer-Lambert's law, determine the absorbance and the molar absorption coefficient (ε, expressed in L mol<sup>-1</sup> cm<sup>-1</sup>) of this organic dye molecules at this wavelength. <strong>(5 marks)</strong></p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Beer-Lambert law: absorbance and molar absorption coefficient</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>The Beer-Lambert law says that absorbance is proportional to the concentration of the absorbing species and the path length of the sample:</p>
+      <p style="text-align:center;">A = ε c l = log<sub>10</sub>(I<sub>0</sub>/I) = −log<sub>10</sub>T</p>
+      <p>Here A is the absorbance (no unit), ε is the molar absorption coefficient (L mol<sup>-1</sup> cm<sup>-1</sup>), c is the concentration (mol/L), l is the path length (cm) and T = I/I<sub>0</sub> is the transmittance.</p>
+
+      <p><strong>2. Calculation</strong></p>
+      <ol>
+        <li><strong>Write the given data:</strong> c = 0.002 mol/L, l = 1.0 cm, and 10.0% of the light is transmitted, so T = I/I<sub>0</sub> = 0.10.</li>
+        <li><strong>Find the absorbance:</strong> A = −log<sub>10</sub>(T) = −log<sub>10</sub>(0.10) = −(−1) = <strong>1.0</strong>.</li>
+        <li><strong>Rearrange the Beer-Lambert law for ε:</strong> ε = A / (c l).</li>
+        <li><strong>Substitute the values:</strong> ε = 1.0 / (0.002 mol L<sup>-1</sup> × 1.0 cm) = 500 L mol<sup>-1</sup> cm<sup>-1</sup>.</li>
+      </ol>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Quantity</th>
+            <th style="padding: 6px;">Symbol</th>
+            <th style="padding: 6px;">Value</th>
+            <th style="padding: 6px;">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Transmittance</td>
+            <td style="padding: 6px;">T</td>
+            <td style="padding: 6px;">0.10</td>
+            <td style="padding: 6px;">Given (10.0% transmitted)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">Absorbance</td>
+            <td style="padding: 6px;">A</td>
+            <td style="padding: 6px;">1.0</td>
+            <td style="padding: 6px;">A = −log<sub>10</sub>T</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">Molar absorption coefficient</td>
+            <td style="padding: 6px;">ε</td>
+            <td style="padding: 6px;">500 L mol<sup>-1</sup> cm<sup>-1</sup></td>
+            <td style="padding: 6px;">ε = A/(c l)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> Since only 10.0% of the light is transmitted (T = 0.10), the absorbance is A = −log<sub>10</sub>(0.10) = <strong>1.0</strong>. Using the Beer-Lambert law, the molar absorption coefficient is ε = A/(c l) = 1.0/(0.002 × 1.0) = <strong>500 L mol<sup>-1</sup> cm<sup>-1</sup></strong>.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Problem 4</p>
+
+  <p><strong>4)</strong> Write down the matrix representations of the following symmetry elements: <strong>(5 marks)</strong></p>
+
+  <p>
+    (i) Rotational axis (\(C_n^z\); \(n = \frac{360^\circ}{\theta}\))<br>
+    (ii) Reflection plane (\(\sigma_v^{XY}\))<br>
+    (iii) Center of inversion (\(i\))<br>
+    (iv) Improper axis of rotation (\(S_n^z\))
+  </p>
+
+  <p>Using the matrix notation, show that the symmetry operation \(S_2 \equiv i\).</p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part (a): Matrix representations of the symmetry elements</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>Every symmetry operation moves a point \((x, y, z)\) to a new point \((x', y', z')\). In 3D this is written as a \(3 \times 3\) matrix acting on the column vector of coordinates:</p>
+      <p style="text-align:center;">\(\begin{pmatrix} x' \\ y' \\ z' \end{pmatrix} = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix}\)</p>
+      <p>In all cases below, the \(z\)-axis is the principal axis, and rotations are taken as anticlockwise by the angle \(\theta\) when viewed from +\(z\).</p>
+
+      <p><strong>2. Matrices for each operation</strong></p>
+      <ol>
+        <li><strong>Rotation axis \(C_n^z\):</strong> A rotation by \(\theta = \frac{360^\circ}{n}\) about \(z\) leaves \(z\) unchanged and rotates \(x\) and \(y\) in their plane: \(x' = x\cos\theta - y\sin\theta\), \(y' = x\sin\theta + y\cos\theta\), \(z' = z\). So
+          <p style="text-align:center;">\(C_n^z = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}\)</p></li>
+        <li><strong>Reflection plane \(\sigma^{XY}\):</strong> Reflection in the \(XY\) plane keeps \(x\) and \(y\) unchanged and reverses \(z\): \(x' = x\), \(y' = y\), \(z' = -z\). So
+          <p style="text-align:center;">\(\sigma^{XY} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</p></li>
+        <li><strong>Center of inversion \(i\):</strong> Inversion through the origin reverses all three coordinates: \((x, y, z) \rightarrow (-x, -y, -z)\). So
+          <p style="text-align:center;">\(i = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</p></li>
+        <li><strong>Improper axis \(S_n^z\):</strong> This is a rotation \(C_n^z\) followed by a reflection in the plane perpendicular to the axis (the \(XY\) plane), i.e. \(S_n^z = \sigma^{XY} \cdot C_n^z\). Multiplying the two matrices above gives
+          <p style="text-align:center;">\(S_n^z = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</p></li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part (b): Show that \(S_2 \equiv i\)</strong></p>
+
+      <p><strong>(i) Find the angle for \(S_2\)</strong></p>
+      <ul>
+        <li><strong>Value of \(n\):</strong> For \(S_2\), \(n = 2\), so \(\theta = \frac{360^\circ}{2} = 180^\circ\).</li>
+        <li><strong>Trigonometric values:</strong> \(\cos 180^\circ = -1\) and \(\sin 180^\circ = 0\).</li>
+      </ul>
+
+      <p><strong>(ii) Substitute into the matrix of \(S_n^z\)</strong></p>
+      <p>Putting \(\cos\theta = -1\) and \(\sin\theta = 0\) in the general matrix of \(S_n^z\):</p>
+      <p style="text-align:center;">\(S_2^z = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</p>
+      <p>As a check, \(S_2^z = \sigma^{XY} \cdot C_2^z = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\).</p>
+      <p>This is exactly the matrix of the inversion operation \(i\) from Part (a), so \(S_2 \equiv i\). In words, a \(180^\circ\) rotation about \(z\) turns \((x, y, z)\) into \((-x, -y, z)\), and the reflection then turns it into \((-x, -y, -z)\), which is inversion through the origin.</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Operation</th>
+            <th style="padding: 6px;">Effect on \((x, y, z)\)</th>
+            <th style="padding: 6px;">Matrix</th>
+            <th style="padding: 6px;">Remark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(C_n^z\)</td>
+            <td style="padding: 6px;">\((x\cos\theta - y\sin\theta,\; x\sin\theta + y\cos\theta,\; z)\)</td>
+            <td style="padding: 6px;">\(\begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}\)</td>
+            <td style="padding: 6px;">\(\theta = \frac{360^\circ}{n}\)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(\sigma^{XY}\)</td>
+            <td style="padding: 6px;">\((x,\, y,\, -z)\)</td>
+            <td style="padding: 6px;">\(\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</td>
+            <td style="padding: 6px;">Plane contains \(x\) and \(y\)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(i\)</td>
+            <td style="padding: 6px;">\((-x,\, -y,\, -z)\)</td>
+            <td style="padding: 6px;">\(\begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</td>
+            <td style="padding: 6px;">\(-\mathbf{I}\)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(S_n^z\)</td>
+            <td style="padding: 6px;">\((x\cos\theta - y\sin\theta,\; x\sin\theta + y\cos\theta,\; -z)\)</td>
+            <td style="padding: 6px;">\(\begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</td>
+            <td style="padding: 6px;">\(S_n^z = \sigma^{XY} C_n^z\)</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">\(S_2^z\) (\(\theta = 180^\circ\))</td>
+            <td style="padding: 6px;">\((-x,\, -y,\, -z)\)</td>
+            <td style="padding: 6px;">\(\begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\)</td>
+            <td style="padding: 6px;">Same as \(i\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (i) \(C_n^z = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}\), with \(\theta = \frac{360^\circ}{n}\). (ii) \(\sigma^{XY} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\). (iii) \(i = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}\). (iv) \(S_n^z = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & -1 \end{pmatrix}\). For \(n = 2\), \(\theta = 180^\circ\), giving \(\cos\theta = -1\) and \(\sin\theta = 0\), so \(S_2^z = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix} = i\). Hence \(S_2 \equiv i\).
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Problem 5</p>
+
+  <p><strong>5)</strong> Find the missing characters and the irreducible representation in the character table of \(C_{4v}\) point group shown below. Justify your answer. <strong>(5 marks)</strong></p>
+
+  <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+    <thead>
+      <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+        <th style="padding: 6px;">\(C_{4v}\)</th>
+        <th style="padding: 6px;">\(E\)</th>
+        <th style="padding: 6px;">\(C_2\)</th>
+        <th style="padding: 6px;">\(2C_4\)</th>
+        <th style="padding: 6px;">\(2\sigma_v\)</th>
+        <th style="padding: 6px;">\(2\sigma_d\)</th>
+        <th style="padding: 6px;">\(h = 8\)</th>
+        <th style="padding: 6px;"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+        <td style="padding: 6px;">\(A_1\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td>
+        <td style="padding: 6px;">\(z,\; z^2,\; x^2+y^2\)</td><td style="padding: 6px;"></td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+        <td style="padding: 6px;">\(A_2\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">\(-1\)</td><td style="padding: 6px;">?</td>
+        <td style="padding: 6px;"></td><td style="padding: 6px;">\(R_z\)</td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+        <td style="padding: 6px;">\(B_1\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">?</td><td style="padding: 6px;">1</td><td style="padding: 6px;">\(-1\)</td>
+        <td style="padding: 6px;">\(x^2-y^2\)</td><td style="padding: 6px;"></td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+        <td style="padding: 6px;">\(B_2\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">\(-1\)</td><td style="padding: 6px;">?</td><td style="padding: 6px;">1</td>
+        <td style="padding: 6px;">\(xy\)</td><td style="padding: 6px;"></td>
+      </tr>
+      <tr>
+        <td style="padding: 6px;">?</td><td style="padding: 6px;">2</td><td style="padding: 6px;">?</td><td style="padding: 6px;">0</td><td style="padding: 6px;">0</td><td style="padding: 6px;">0</td>
+        <td style="padding: 6px;">\((x, y),\; (yz, zx)\)</td><td style="padding: 6px;">\((R_x, R_y)\)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Completing the \(C_{4v}\) character table</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>The rows of a character table (irreducible representations) obey two rules. Here \(g_c\) is the number of operations in class \(c\), and the class sizes are \(1, 1, 2, 2, 2\) for \(E, C_2, 2C_4, 2\sigma_v, 2\sigma_d\).</p>
+      <ul>
+        <li><strong>Normalisation:</strong> \(\sum_c g_c\,[\chi(c)]^2 = h = 8\)</li>
+        <li><strong>Orthogonality:</strong> for two different irreps \(\Gamma_i\) and \(\Gamma_j\), \(\sum_c g_c\,\chi_i(c)\,\chi_j(c) = 0\)</li>
+      </ul>
+      <p>The number of irreps equals the number of classes (5), and \(\sum l_i^2 = h\), where \(l_i\) is the dimension of irrep \(i\) (the character under \(E\)). Here \(1^2+1^2+1^2+1^2+2^2 = 8\), which agrees with the table.</p>
+
+      <p><strong>2. Finding the missing characters</strong></p>
+      <ol>
+        <li><strong>\(A_2\) under \(2\sigma_d\):</strong> Let the missing value be \(x\). Orthogonality with \(A_1\): \(1(1)(1) + 1(1)(1) + 2(1)(1) + 2(1)(-1) + 2(1)(x) = 0\), so \(2 + 2x = 0\) and \(x = -1\). Normalisation check: \(1 + 1 + 2 + 2 + 2 = 8\). ✓</li>
+        <li><strong>\(B_1\) under \(2C_4\):</strong> Let the missing value be \(x\). Orthogonality with \(A_1\): \(1 + 1 + 2x + 2(1) + 2(-1) = 0\), so \(2 + 2x = 0\) and \(x = -1\). Normalisation check: \(1 + 1 + 2 + 2 + 2 = 8\). ✓</li>
+        <li><strong>\(B_2\) under \(2\sigma_v\):</strong> Let the missing value be \(x\). Orthogonality with \(A_1\): \(1 + 1 + 2(-1) + 2x + 2(1) = 0\), so \(2 + 2x = 0\) and \(x = -1\). Normalisation check: \(1 + 1 + 2 + 2 + 2 = 8\). ✓</li>
+        <li><strong>Last row, \(C_2\) character:</strong> Normalisation: \(2^2 + 1\,[\chi(C_2)]^2 + 0 + 0 + 0 = 8\), so \(\chi(C_2)^2 = 4\) and \(\chi(C_2) = \pm 2\). Orthogonality with \(A_1\): \(2(1) + 1\cdot\chi(C_2)(1) = 0\), so \(\chi(C_2) = -2\). (This agrees with the usual rule that for a 2D irrep \(\chi(C_2) = -2\) when the \(E\) irrep is built from \((x, y)\), since a \(180^\circ\) rotation gives \(x \to -x,\; y \to -y\).)</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Identifying the irreducible representation</strong></p>
+
+      <p><strong>(i) What kind of irrep is the last row?</strong></p>
+      <ul>
+        <li><strong>Dimension:</strong> The character under \(E\) is 2, so it is a doubly degenerate irrep.</li>
+        <li><strong>Basis functions:</strong> The pairs \((x, y)\), \((yz, zx)\) and \((R_x, R_y)\) transform together, so they are degenerate.</li>
+      </ul>
+
+      <p><strong>(ii) Its label</strong></p>
+      <p>Doubly degenerate irreps are given the Mulliken symbol \(E\) (not to be confused with the identity operation \(E\)). It is the only 2D irrep of \(C_{4v}\), and the four 1D irreps are \(A_1, A_2, B_1, B_2\).</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">\(C_{4v}\)</th>
+            <th style="padding: 6px;">\(E\)</th>
+            <th style="padding: 6px;">\(C_2\)</th>
+            <th style="padding: 6px;">\(2C_4\)</th>
+            <th style="padding: 6px;">\(2\sigma_v\)</th>
+            <th style="padding: 6px;">\(2\sigma_d\)</th>
+            <th style="padding: 6px;">\(\sum g_c\chi^2\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(A_1\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">8</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(A_2\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">\(-1\)</td><td style="padding: 6px;"><strong>\(-1\)</strong></td><td style="padding: 6px;">8</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(B_1\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;"><strong>\(-1\)</strong></td><td style="padding: 6px;">1</td><td style="padding: 6px;">\(-1\)</td><td style="padding: 6px;">8</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(B_2\)</td><td style="padding: 6px;">1</td><td style="padding: 6px;">1</td><td style="padding: 6px;">\(-1\)</td><td style="padding: 6px;"><strong>\(-1\)</strong></td><td style="padding: 6px;">1</td><td style="padding: 6px;">8</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;"><strong>\(E\)</strong></td><td style="padding: 6px;">2</td><td style="padding: 6px;"><strong>\(-2\)</strong></td><td style="padding: 6px;">0</td><td style="padding: 6px;">0</td><td style="padding: 6px;">0</td><td style="padding: 6px;">8</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> The missing characters are \(\chi_{A_2}(2\sigma_d) = -1\), \(\chi_{B_1}(2C_4) = -1\), \(\chi_{B_2}(2\sigma_v) = -1\) and \(\chi_E(C_2) = -2\). The unnamed irreducible representation is <strong>\(E\)</strong>, the doubly degenerate irrep with characters \(2, -2, 0, 0, 0\). Each value is justified by the normalisation condition \(\sum_c g_c\chi^2 = 8\) and by orthogonality to the totally symmetric irrep \(A_1\).
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Problem 6</p>
+
+  <p><strong>6)</strong> List all the molecular symmetry elements of each of the following molecules (A – C) and using the flowchart given below, find their point groups. <strong>(5 marks)</strong></p>
+
+  <!-- Insert the drawing of molecules (A)-(C) and the flowchart here if needed -->
+  <p>
+    (A) PCl<sub>5</sub>: three equatorial Cl and two axial Cl.<br>
+    (B) PCl<sub>4</sub>F: three equatorial Cl, one axial Cl and one axial F.<br>
+    (C) PCl<sub>3</sub>F<sub>2</sub>: one equatorial F, two equatorial Cl and two axial Cl.
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Symmetry elements and point groups of molecules (A) – (C)</strong></p>
+
+      <p><strong>1. Key idea</strong></p>
+      <p>All three molecules are based on a trigonal bipyramid, so the axial P–X bonds lie along the main axis \(z\), and the three equatorial P–X bonds lie in the plane perpendicular to it. For each molecule, first find all symmetry elements. Then follow the flowchart question by question: <em>Linear? → two or more \(C_n\) with \(n>2\)? → \(C_n\)? → \(nC_2\perp C_n\)? → \(\sigma_h\)? → \(n\sigma_v\)?</em></p>
+
+      <p><strong>2. Analysis of each molecule</strong></p>
+      <ol>
+        <li><strong>Molecule (A), PCl<sub>5</sub>:</strong>
+          <ul>
+            <li><u>Symmetry elements:</u> \(E\); a \(C_3\) axis along the axial Cl–P–Cl line (giving \(2C_3\)); three \(C_2\) axes, each along an equatorial P–Cl bond (\(3C_2\)); a horizontal plane \(\sigma_h\) (the equatorial plane); three vertical planes \(\sigma_v\), each containing the \(C_3\) axis and one equatorial P–Cl bond (\(3\sigma_v\)); and an improper axis \(S_3\) (giving \(2S_3\)). There is no inversion centre.</li>
+            <li><u>Flowchart:</u> Linear? No. Two or more \(C_n\) with \(n>2\)? No, there is only one \(C_3\) axis. \(C_n\)? Yes, \(C_3\). \(nC_2\perp C_3\)? Yes, three. \(\sigma_h\)? Yes.</li>
+            <li><u>Point group:</u> \(D_{3h}\), with the elements \(E,\,2C_3,\,3C_2,\,\sigma_h,\,2S_3,\,3\sigma_v\).</li>
+          </ul>
+        </li>
+        <li><strong>Molecule (B), PCl<sub>4</sub>F (F axial):</strong>
+          <ul>
+            <li><u>Symmetry elements:</u> \(E\); the \(C_3\) axis along the axial F–P–Cl line (\(2C_3\)); three vertical planes \(\sigma_v\), each containing the \(C_3\) axis and one equatorial P–Cl bond (\(3\sigma_v\)). There is no \(\sigma_h\), because the two axial atoms are different (F and Cl). There are no \(C_2\) axes perpendicular to \(C_3\) and no inversion centre.</li>
+            <li><u>Flowchart:</u> Linear? No. Two or more \(C_n\) with \(n>2\)? No. \(C_n\)? Yes, \(C_3\). \(nC_2\perp C_3\)? No. \(\sigma_h\)? No. \(n\sigma_v\)? Yes, three.</li>
+            <li><u>Point group:</u> \(C_{3v}\), with the elements \(E,\,2C_3,\,3\sigma_v\).</li>
+          </ul>
+        </li>
+        <li><strong>Molecule (C), PCl<sub>3</sub>F<sub>2</sub> (F equatorial):</strong>
+          <ul>
+            <li><u>Symmetry elements:</u> \(E\); a \(C_2\) axis along the equatorial P–F bond, which swaps the two equatorial Cl and the two axial Cl; and two mirror planes containing this \(C_2\) axis (\(2\sigma_v\)). One is the equatorial plane, which contains P, F and the two equatorial Cl. The other contains P, F and the two axial Cl. There is no \(\sigma_h\) perpendicular to the \(C_2\) axis, and no inversion centre.</li>
+            <li><u>Flowchart:</u> Linear? No. Two or more \(C_n\) with \(n>2\)? No. \(C_n\)? Yes, \(C_2\). \(nC_2\perp C_2\)? No. \(\sigma_h\)? No. \(n\sigma_v\)? Yes, two.</li>
+            <li><u>Point group:</u> \(C_{2v}\), with the elements \(E,\,C_2,\,2\sigma_v\).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Molecule</th>
+            <th style="padding: 6px;">Symmetry elements</th>
+            <th style="padding: 6px;">Flowchart path</th>
+            <th style="padding: 6px;">Point group</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(A) PCl<sub>5</sub></td>
+            <td style="padding: 6px;">\(E,\,2C_3,\,3C_2,\,\sigma_h,\,2S_3,\,3\sigma_v\)</td>
+            <td style="padding: 6px;">Not linear → one \(C_3\) only → \(C_n\) yes → \(3C_2\perp C_3\) yes → \(\sigma_h\) yes</td>
+            <td style="padding: 6px;">\(D_{3h}\)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">(B) PCl<sub>4</sub>F</td>
+            <td style="padding: 6px;">\(E,\,2C_3,\,3\sigma_v\)</td>
+            <td style="padding: 6px;">Not linear → one \(C_3\) only → \(C_n\) yes → \(C_2\perp C_3\) no → \(\sigma_h\) no → \(n\sigma_v\) yes</td>
+            <td style="padding: 6px;">\(C_{3v}\)</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">(C) PCl<sub>3</sub>F<sub>2</sub></td>
+            <td style="padding: 6px;">\(E,\,C_2,\,2\sigma_v\)</td>
+            <td style="padding: 6px;">Not linear → one \(C_2\) only → \(C_n\) yes → \(C_2\perp C_2\) no → \(\sigma_h\) no → \(n\sigma_v\) yes</td>
+            <td style="padding: 6px;">\(C_{2v}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (A) PCl<sub>5</sub> has \(E,\,2C_3,\,3C_2,\,\sigma_h,\,2S_3,\,3\sigma_v\), so its point group is <strong>\(D_{3h}\)</strong>. (B) PCl<sub>4</sub>F has \(E,\,2C_3,\,3\sigma_v\), so its point group is <strong>\(C_{3v}\)</strong>, because the different axial atoms (F and Cl) remove \(\sigma_h\) and the perpendicular \(C_2\) axes. (C) PCl<sub>3</sub>F<sub>2</sub> has \(E,\,C_2,\,2\sigma_v\), so its point group is <strong>\(C_{2v}\)</strong>.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+
+
+
+        <hr>  
+    </div>
+</body>
+</html>

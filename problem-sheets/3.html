@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet </h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+<div class="problem">
+  <p class="problem-tag">Spectrum 3</p>
+
+  <p><strong>Isooctane (2,2,4-trimethylpentane).</strong> The IR (top) and Raman (bottom) spectra of isooctane are shown in Fig 1.</p>
+
+  <p>Using Fig 1, interpret the two spectra and explain why some bands appear in only one technique.</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/isooctane-ir-raman.png" alt="IR transmittance (top) and Raman (bottom) spectra of isooctane from 3800 to 300 cm^-1 with labelled C-H stretching, CH3 bending and skeletal C-C bands" width="520">
+    <figcaption>
+      <strong>Fig 1</strong> IR and Raman spectra of isooctane showing C–H stretching, CH<sub>3</sub> bending and skeletal C–C bands against wavenumber (cm<sup>-1</sup>).
+    </figcaption>
+  </figure>
+
+  <p>
+    (i) Why is the \(746\ \mathrm{cm^{-1}}\) band strong in Raman but absent in IR?<br>
+    (ii) Why is the \(303\ \mathrm{cm^{-1}}\) band seen only in Raman?
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Reading the spectra</strong></p>
+
+      <p><strong>1. Selection rules</strong></p>
+      <p>A vibration is IR active only if the dipole moment changes during the vibration: \(\dfrac{\partial \mu}{\partial Q} \neq 0\). It is Raman active only if the polarizability (the ease of distorting the electron cloud, linked to the size of the molecule) changes: \(\dfrac{\partial \alpha}{\partial Q} \neq 0\). The two techniques therefore "see" different vibrations.</p>
+
+      <p><strong>2. Assigning the bands in Fig 1</strong></p>
+      <ol>
+        <li><strong>C–H stretching (about \(3000\text{–}2850\ \mathrm{cm^{-1}}\)):</strong> In IR, \(2956\) is the CH<sub>3</sub> out-of-phase stretch and \(2871\) is the CH<sub>3</sub> in-phase stretch. In Raman the same modes appear at \(2957\) and \(2873\). The \(2902\) (IR) and \(2908\) (Raman) bands are not labelled in Fig 1, so their assignment is ambiguous.</li>
+        <li><strong>CH<sub>3</sub> bending (about \(1470\text{–}1350\ \mathrm{cm^{-1}}\)):</strong> The out-of-phase bend is at \(1469\) (IR) and \(1452\) (Raman). The in-phase (umbrella) bend appears at \(1393/1366\) in IR and \(1353\) in Raman. The doublet in IR is linked to the isopropyl and t-butyl groups.</li>
+        <li><strong>Skeletal C–C region (below \(1300\ \mathrm{cm^{-1}}\)):</strong> Bands near \(1248\) and \(1169\) occur in both spectra. \(980\) is seen in IR, while \(1098\) and \(929\) are seen in Raman.</li>
+        <li><strong>Low-wavenumber Raman bands:</strong> \(827\) is the in-phase C–C stretch of the isopropyl carbon with its three attached carbons. \(746\) is the in-phase C–C stretch of the quaternary (t-butyl) carbon with its four attached carbons, the strongest Raman band. \(513\) and \(303\) are weaker skeletal bands.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Why the IR and Raman spectra differ</strong></p>
+
+      <p><strong>(i) Why is \(746\ \mathrm{cm^{-1}}\) strong in Raman but absent in IR?</strong></p>
+      <ul>
+        <li><strong>IR (no dipole change):</strong> In this mode the four carbons around the quaternary carbon move outward and inward together (in-phase stretch). The individual bond-dipole changes cancel, so \(\Delta\mu \approx 0\) and no band is visible in IR in Fig 1.</li>
+        <li><strong>Raman (large polarizability change):</strong> The same "breathing" motion makes the electron cloud around the carbon skeleton swell and shrink, so the size of the molecule changes. This gives a large \(\Delta\alpha\), so the band is intense in Raman.</li>
+        <li><strong>Note:</strong> Isooctane has low overall symmetry, so the band is not strictly forbidden in IR. It is only very weak because the local arrangement around the quaternary carbon is close to symmetric.</li>
+      </ul>
+
+      <p><strong>(ii) Why is \(303\ \mathrm{cm^{-1}}\) seen only in Raman?</strong></p>
+      <p>The \(303\ \mathrm{cm^{-1}}\) band is a low-wavenumber skeletal (C–C–C bending-type) mode. Its exact assignment is not labelled in Fig 1, so this is the usual expected type. The reason it is missing in IR is instrumental:</p>
+      <ul>
+        <li><strong>IR:</strong> The measurement is limited by the detector (and optics) at low wavenumber, so the IR trace cannot record this region.</li>
+        <li><strong>Raman:</strong> There is no such limit, because the Raman shift is measured relative to the laser line. Low-wavenumber bands such as \(303\ \mathrm{cm^{-1}}\) are recorded easily.</li>
+      </ul>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Band (\(\mathrm{cm^{-1}}\))</th>
+            <th style="padding: 6px;">Assignment</th>
+            <th style="padding: 6px;">IR</th>
+            <th style="padding: 6px;">Raman</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(2956 / 2957\)</td>
+            <td style="padding: 6px;">CH<sub>3</sub> out-of-phase stretch</td>
+            <td style="padding: 6px;">Strong (dipole changes)</td>
+            <td style="padding: 6px;">Strong</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(1469 / 1452\)</td>
+            <td style="padding: 6px;">CH<sub>3</sub> out-of-phase bend</td>
+            <td style="padding: 6px;">Strong</td>
+            <td style="padding: 6px;">Medium</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(746\)</td>
+            <td style="padding: 6px;">In-phase C–C stretch of the quaternary carbon (t-butyl)</td>
+            <td style="padding: 6px;">Absent (\(\Delta\mu \approx 0\))</td>
+            <td style="padding: 6px;">Very strong (large \(\Delta\alpha\))</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">\(303\)</td>
+            <td style="padding: 6px;">Low-wavenumber skeletal mode (not labelled in Fig 1)</td>
+            <td style="padding: 6px;">Not observed (limited by detector)</td>
+            <td style="padding: 6px;">Observed (no such limit)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (i) The \(746\ \mathrm{cm^{-1}}\) band is the in-phase C–C stretch of the t-butyl carbon skeleton. There is no net change in dipole moment (\(\Delta\mu \approx 0\)), so it is absent in IR, but the polarizability and size of the molecule change strongly, so it is the strongest Raman band. (ii) The \(303\ \mathrm{cm^{-1}}\) band is a low-wavenumber skeletal mode. It is not recorded in IR because the IR measurement is limited by the detector at low wavenumber, whereas Raman has no such limitation, so it appears only in the Raman spectrum.
+      </p>
+
+    </div>
+  </details>
+</div>
+
+<div class="problem">
+  <p class="problem-tag">Spectrum 6</p>
+
+  <p><strong><em>trans</em>-3-Heptene.</strong> The IR (top) and Raman (bottom) spectra of <em>trans</em>-3-heptene, \(\mathrm{C_3H_7{-}CH{=}CH{-}C_2H_5}\), are shown in Fig 1.</p>
+
+  <p>Using Fig 1, interpret the two spectra and explain why the C=C and =C–H bands appear so differently in IR and Raman.</p>
+
+  <figure style="text-align:center;">
+    <img src="../img/trans-3-heptene-ir-raman.png" alt="IR transmittance (top) and Raman (bottom) spectra of trans-3-heptene from 3800 to 300 cm^-1 with labelled HC=CH stretch, C=C stretch, CH3 and CH2 bending and trans out-of-plane wag" width="520">
+    <figcaption>
+      <strong>Fig 1</strong> IR and Raman spectra of <em>trans</em>-3-heptene showing C–H stretching, C=C stretching and the <em>trans</em> out-of-plane wag against wavenumber (cm<sup>-1</sup>).
+    </figcaption>
+  </figure>
+
+  <p>
+    (i) Why is the \(1670\ \mathrm{cm^{-1}}\) band strong in Raman but absent in IR?<br>
+    (ii) Why is the \(966\ \mathrm{cm^{-1}}\) band strong in IR but absent in Raman?
+  </p>
+
+  <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+
+      <p><strong>Part A: Reading the spectra</strong></p>
+
+      <p><strong>1. Selection rules</strong></p>
+      <p>A vibration is IR active only if the dipole moment changes: \(\dfrac{\partial \mu}{\partial Q} \neq 0\). It is Raman active only if the polarizability (the ease of distorting the electron cloud, linked to the size of the molecule) changes: \(\dfrac{\partial \alpha}{\partial Q} \neq 0\). Around the <em>trans</em> C=C unit the molecule is almost centrosymmetric, so modes tend to be active in one technique only (the rule of mutual exclusion, strictly valid only for a molecule with a centre of symmetry).</p>
+
+      <p><strong>2. Assigning the bands in Fig 1</strong></p>
+      <ol>
+        <li><strong>=C–H stretching (about \(3030\text{–}2990\ \mathrm{cm^{-1}}\)):</strong> In IR, \(3027\) is the HC=CH out-of-phase stretch. In Raman, \(2997\) is the HC=CH in-phase stretch.</li>
+        <li><strong>CH<sub>3</sub> and CH<sub>2</sub> stretching (about \(2965\text{–}2870\ \mathrm{cm^{-1}}\)):</strong> \(2963\) (IR) and \(2965/2936\) (Raman) are CH<sub>3</sub> out-of-phase stretches. The bands at \(2931\), \(2875\) (IR) and \(2876\) (Raman) are not labelled in Fig 1, so their assignment is ambiguous. They are expected to be other CH<sub>3</sub>/CH<sub>2</sub> stretches.</li>
+        <li><strong>C=C stretching:</strong> A strong, sharp Raman band at \(1670\), with no matching band in the IR trace.</li>
+        <li><strong>Bending region (about \(1460\text{–}1380\ \mathrm{cm^{-1}}\)):</strong> \(1460/1441\) (IR) and \(1441\) (Raman) are CH<sub>2</sub> bend + CH<sub>3</sub> out-of-phase bend. \(1379\) (IR) is the CH<sub>3</sub> in-phase (umbrella) bend.</li>
+        <li><strong>\(966\ \mathrm{cm^{-1}}\):</strong> The very strong IR band is the <em>trans</em> out-of-plane (=C–H) wag. It is the diagnostic band for a <em>trans</em>-disubstituted alkene.</li>
+        <li><strong>Other bands:</strong> \(1291\), \(1050\), \(772\) (IR) and \(1248\), \(1067\), \(1030\), \(908\), \(866\), \(808\), \(467\), \(326\) (Raman) are not labelled in Fig 1. They lie in the skeletal C–C and fingerprint region.</li>
+      </ol>
+
+      <hr>
+
+      <p><strong>Part B: Why the IR and Raman spectra differ</strong></p>
+
+      <p><strong>(i) Why is \(1670\ \mathrm{cm^{-1}}\) strong in Raman but absent in IR?</strong></p>
+      <ul>
+        <li><strong>IR (no dipole change):</strong> In the <em>trans</em> isomer, \(\mathrm{R{-}CH{=}CH{-}R'}\), the two substituents sit on opposite sides of the double bond. As the C=C bond stretches, the bond-dipole changes cancel, so \(\Delta\mu \approx 0\) and no IR peak appears near \(1670\).</li>
+        <li><strong>Raman (large polarizability change):</strong> The \(\pi\) electrons of C=C are easily distorted. Stretching the bond changes the size and shape of the electron cloud, so \(\Delta\alpha\) is large and the band is strong in Raman.</li>
+        <li><strong>Note:</strong> <em>trans</em>-3-Heptene has two different alkyl groups (\(\mathrm{C_2H_5}\) and \(\mathrm{C_3H_7}\)), so the molecule is not exactly centrosymmetric. The IR band is therefore not strictly forbidden, only extremely weak in Fig 1.</li>
+      </ul>
+
+      <p><strong>(ii) Why is \(966\ \mathrm{cm^{-1}}\) strong in IR but absent in Raman?</strong></p>
+      <p>This is the <em>trans</em> out-of-plane wagging mode. The two vinyl hydrogens move out of the plane of the double bond in the same direction (one toward the viewer, one away from it, in the notes' H<sup>+</sup> picture), like a wag.</p>
+      <ul>
+        <li><strong>IR (dipole changes):</strong> The wag moves the C–H bonds out of the molecular plane in a way that changes the dipole moment, so \(\Delta\mu \neq 0\) and the band is very strong in IR.</li>
+        <li><strong>Raman (no polarizability change):</strong> The motion does not change the size or shape of the electron cloud to a significant extent, so \(\Delta\alpha \approx 0\) and no band is seen in Raman in Fig 1.</li>
+      </ul>
+
+      <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+        <thead>
+          <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+            <th style="padding: 6px;">Band (\(\mathrm{cm^{-1}}\))</th>
+            <th style="padding: 6px;">Assignment</th>
+            <th style="padding: 6px;">IR</th>
+            <th style="padding: 6px;">Raman</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(3027 / 2997\)</td>
+            <td style="padding: 6px;">HC=CH stretch (out-of-phase in IR, in-phase in Raman)</td>
+            <td style="padding: 6px;">Weak–medium (3027)</td>
+            <td style="padding: 6px;">Medium (2997)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(1670\)</td>
+            <td style="padding: 6px;">C=C stretch</td>
+            <td style="padding: 6px;">Absent (\(\Delta\mu \approx 0\))</td>
+            <td style="padding: 6px;">Strong (large \(\Delta\alpha\))</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+            <td style="padding: 6px;">\(1460 / 1441\)</td>
+            <td style="padding: 6px;">CH<sub>2</sub> bend + CH<sub>3</sub> out-of-phase bend</td>
+            <td style="padding: 6px;">Strong</td>
+            <td style="padding: 6px;">Medium (1441)</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px;">\(966\)</td>
+            <td style="padding: 6px;"><em>trans</em> out-of-plane (=C–H) wag</td>
+            <td style="padding: 6px;">Very strong (\(\Delta\mu \neq 0\))</td>
+            <td style="padding: 6px;">Absent (\(\Delta\alpha \approx 0\))</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="answer">
+        <strong>Answer:</strong> (i) The \(1670\ \mathrm{cm^{-1}}\) band is the C=C stretch of the <em>trans</em> double bond. The dipole moment does not change (\(\Delta\mu \approx 0\)), so it is absent in IR, but the polarizability and size of the molecule change strongly (large \(\Delta\alpha\)), so it is strong in Raman. (ii) The \(966\ \mathrm{cm^{-1}}\) band is the <em>trans</em> out-of-plane =C–H wagging mode. It changes the dipole moment (\(\Delta\mu \neq 0\)), so it is very strong in IR, but it causes almost no change in polarizability (\(\Delta\alpha \approx 0\)), so it does not appear in Raman. The two techniques are therefore complementary for this molecule.
+      </p>
+
+    </div>
+  </details>
+</div>
+       
+        <hr>  
+    </div>
+</body>
+</html>

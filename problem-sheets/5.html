@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet </h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+<div class="problem">
+    <p class="problem-tag">Problem 1</p>
+    <p><strong>1.</strong> Determine the molecular structure of the organic compound with molecular formula \(\text{C}_4\text{H}_8\text{O}_2\) from its \(400\text{ MHz}\) \(^{1}\text{H}\) NMR and proton-decoupled \(^{13}\text{C}\) NMR spectra recorded in \(\text{CDCl}_3\) shown below. Assign all proton and carbon signals.</p>
+
+    <figure style="text-align:center;">
+        <div style="margin: 10px 0; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 10px;">
+            <svg viewBox="0 0 560 305" style="max-width: 100%; height: auto;">
+                <!-- TOP PANEL: 400 MHz 1H NMR -->
+                <text x="275" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">400 MHz &#185;H NMR Spectrum (CDCl&#8323;)</text>
+                <text x="520" y="30" text-anchor="end" font-size="10" font-weight="bold" fill="currentColor">Molecular Formula: C&#8324;H&#8328;O&#8322;</text>
+
+                <!-- 1H Baseline & Ticks (5.0 ppm at x=45 to 0.0 ppm at x=515; 94 px/ppm) -->
+                <line x1="45" y1="120" x2="520" y2="120" stroke="currentColor" stroke-width="1.2"/>
+                <!-- Major ticks: 5.0, 4.0, 3.0, 2.0, 1.0, 0.0 -->
+                <line x1="45" y1="120" x2="45" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="45" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">5.0</text>
+                <line x1="92" y1="120" x2="92" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="139" y1="120" x2="139" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="139" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">4</text>
+                <line x1="186" y1="120" x2="186" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="233" y1="120" x2="233" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="233" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">3</text>
+                <line x1="280" y1="120" x2="280" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="327" y1="120" x2="327" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="327" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">2</text>
+                <line x1="374" y1="120" x2="374" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="421" y1="120" x2="421" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="421" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">1</text>
+                <line x1="468" y1="120" x2="468" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="515" y1="120" x2="515" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="515" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">0.0</text>
+                <text x="280" y="150" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Chemical Shift (ppm)</text>
+
+                <!-- 1H Peaks -->
+                <!-- Quartet at ~4.15 ppm (x=125), 2H -->
+                <polyline points="118,120 119.5,103 121,120 123.2,72 125.4,120 127.6,72 129.8,120 131.3,103 132.8,120" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+                <text x="125" y="65" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">2H</text>
+
+                <!-- Singlet at ~2.08 ppm (x=319.5), 3H -->
+                <polyline points="318,120 319.5,48 321,120" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="319.5" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">3H</text>
+
+                <!-- Triplet at ~1.35 ppm (x=388), 3H -->
+                <polyline points="382,120 383.8,95 385.6,120 388,70 390.4,120 392.2,95 394,120" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+                <text x="388" y="63" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">3H</text>
+
+                <!-- TMS at 0.0 ppm (x=515) -->
+                <line x1="515" y1="120" x2="515" y2="103" stroke="currentColor" stroke-width="1.4"/>
+                <text x="515" y="97" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">TMS</text>
+
+                <!-- Divider -->
+                <line x1="25" y1="160" x2="535" y2="160" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.35"/>
+
+                <!-- BOTTOM PANEL: Proton-Decoupled 13C NMR -->
+                <text x="275" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Proton-Decoupled &#185;&#179;C NMR Spectrum (CDCl&#8323;)</text>
+
+                <!-- 13C Baseline & Ticks (200 ppm at x=45 to 0 ppm at x=515; 2.35 px/ppm) -->
+                <line x1="45" y1="268" x2="520" y2="268" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="45" y1="268" x2="45" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="45" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">200</text>
+                <line x1="103.8" y1="268" x2="103.8" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="162.5" y1="268" x2="162.5" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="162.5" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">150</text>
+                <line x1="221.3" y1="268" x2="221.3" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="280" y1="268" x2="280" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="280" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">100</text>
+                <line x1="338.8" y1="268" x2="338.8" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="397.5" y1="268" x2="397.5" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="397.5" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">50</text>
+                <line x1="456.3" y1="268" x2="456.3" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="515" y1="268" x2="515" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="515" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">0</text>
+                <text x="280" y="298" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Chemical Shift (ppm)</text>
+
+                <!-- 13C Peaks -->
+                <!-- 171.2 ppm -> x=112.7 -->
+                <line x1="112.7" y1="268" x2="112.7" y2="205" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="112.7" y="199" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">171.2</text>
+
+                <!-- 60.4 ppm -> x=373.1 -->
+                <line x1="373.1" y1="268" x2="373.1" y2="208" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="373.1" y="202" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">60.4</text>
+
+                <!-- 21.0 ppm -> x=465.7 -->
+                <line x1="465.7" y1="268" x2="465.7" y2="206" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="459" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">21.0</text>
+
+                <!-- 14.2 ppm -> x=481.6 -->
+                <line x1="481.6" y1="268" x2="481.6" y2="206" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="488" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">14.2</text>
+
+                <!-- TMS at 0 ppm -> x=515 -->
+                <line x1="515" y1="268" x2="515" y2="245" stroke="currentColor" stroke-width="1.4"/>
+                <text x="515" y="239" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">TMS</text>
+            </svg>
+        </div>
+        <figcaption><strong>Fig 1</strong> \(400\text{ MHz}\) \(^{1}\text{H}\) NMR (top) and proton-decoupled \(^{13}\text{C}\) NMR (bottom) spectra of \(\text{C}_4\text{H}_8\text{O}_2\) in \(\text{CDCl}_3\).</figcaption>
+    </figure>
+
+    <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+        <p><strong>Step 1: Calculate the Hydrogen Deficiency Index (HDI / Degree of Unsaturation)</strong></p>
+        <p>For a compound with molecular formula \(\text{C}_4\text{H}_8\text{O}_2\) (\(n = 4\) carbons, \(\text{H} = 8\) hydrogens; divalent oxygen atoms do not change the hydrogen count):</p>
+        \[
+            \text{HDI} = \frac{(2n + 2) - \text{H}}{2} = \frac{(2(4) + 2) - 8}{2} = \frac{10 - 8}{2} = 1
+        \]
+        <p>An \(\text{HDI}\) of \(1\) indicates the presence of <strong>one double bond or one ring</strong>. Looking at the \(^{13}\text{C}\) NMR spectrum, the peak at \(171.2\text{ ppm}\) falls squarely in the carbonyl region (\(165\text{--}185\text{ ppm}\)) characteristic of an <strong>ester carbonyl carbon (\(\text{C=O}\))</strong>, which accounts for the single degree of unsaturation and both oxygen atoms (\(-\text{COO}-\)).</p>
+
+        <hr>
+
+        <p><strong>Step 2: Analyze the \(^{1}\text{H}\) NMR Spectrum (Splitting &amp; Chemical Shifts)</strong></p>
+        <p>Total proton integration \(= 2\text{H} + 3\text{H} + 3\text{H} = 8\text{H}\), accounting for all eight hydrogens:</p>
+        <ol>
+            <li><strong>\(3\text{H}\) Triplet at \(\delta \approx 1.3\text{ ppm}\) and \(2\text{H}\) Quartet at \(\delta \approx 4.15\text{ ppm}\):</strong>
+                <ul>
+                    <li>A \(2\text{H}\) quartet coupled to a \(3\text{H}\) triplet is the classic signature of an <strong>ethyl group (\(-\text{CH}_2\text{CH}_3\))</strong>.</li>
+                    <li>By the \(n + 1\) splitting rule, the \(-\text{CH}_2-\) protons (\(2\text{H}\)) have \(n = 3\) adjacent methyl protons, splitting into \(3 + 1 = 4\) peaks (<strong>quartet</strong>). Conversely, the \(-\text{CH}_3\) protons (\(3\text{H}\)) have \(n = 2\) adjacent methylene protons, splitting into \(2 + 1 = 3\) peaks (<strong>triplet</strong>).</li>
+                    <li>Because the \(-\text{CH}_2-\) quartet is strongly deshielded downfield to \(\sim 4.15\text{ ppm}\), it must be directly attached to the single-bonded ester oxygen atom: <strong>\(-\text{O}-\text{CH}_2-\text{CH}_3\)</strong> (an ethoxy group).</li>
+                </ul>
+            </li>
+            <li><strong>\(3\text{H}\) Singlet at \(\delta \approx 2.1\text{ ppm}\):</strong>
+                <ul>
+                    <li>This \(3\text{H}\) signal shows no splitting (\(n = 0\) neighboring protons), meaning it is an isolated methyl group (\(-\text{CH}_3\)).</li>
+                    <li>Its chemical shift near \(2.1\text{ ppm}\) is typical for a methyl group bonded directly to a carbonyl carbon: <strong>\(\text{CH}_3-\text{C(=O)}-\)</strong> (an acetyl group).</li>
+                </ul>
+            </li>
+        </ol>
+
+        <hr>
+
+        <p><strong>Step 3: Assemble the Structure &amp; Verify with \(^{13}\text{C}\) NMR</strong></p>
+        <p>Joining the acetyl fragment (\(\text{CH}_3-\text{C(=O)}-\)) and the ethoxy fragment (\(-\text{O}-\text{CH}_2\text{CH}_3\)) yields <strong>ethyl acetate</strong> (\(\text{CH}_3\text{COOCH}_2\text{CH}_3\)). All four carbons are chemically non-equivalent, matching the four singlets in the proton-decoupled \(^{13}\text{C}\) NMR spectrum:</p>
+        <ul>
+            <li><strong>\(171.2\text{ ppm}\):</strong> Ester carbonyl carbon (\(-\mathbf{C}\text{(=O)}-\text{O}-\)), strongly deshielded by the doubly bonded oxygen and inductive withdrawal.</li>
+            <li><strong>\(60.4\text{ ppm}\):</strong> Oxygen-bearing methylene carbon (\(-\text{O}-\mathbf{C}\text{H}_2-\text{CH}_3\)).</li>
+            <li><strong>\(21.0\text{ ppm}\):</strong> Acetyl methyl carbon (\(\mathbf{C}\text{H}_3-\text{C(=O)}-\)).</li>
+            <li><strong>\(14.2\text{ ppm}\):</strong> Terminal ethyl methyl carbon (\(-\text{CH}_2-\mathbf{C}\text{H}_3\)), the most shielded carbon furthest from oxygen.</li>
+        </ul>
+
+        <div style="margin: 14px 0; text-align: center; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 10px;">
+            <svg viewBox="0 0 540 165" style="max-width: 100%; height: auto;">
+                <text x="270" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Complete Spectral Assignment: Ethyl Acetate (C&#8324;H&#8328;O&#8322;)</text>
+
+                <!-- Legend -->
+                <rect x="385" y="28" width="142" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+                <circle cx="396" cy="40" r="3.5" fill="#2563eb"/>
+                <text x="405" y="43" font-size="9" font-weight="bold" fill="#2563eb">&#185;H NMR Shift (ppm)</text>
+                <circle cx="396" cy="54" r="3.5" fill="#dc2626"/>
+                <text x="405" y="57" font-size="9" font-weight="bold" fill="#dc2626">&#185;&#179;C NMR Shift (ppm)</text>
+
+                <!-- Molecular Structure -->
+                <!-- C1 (acetyl CH3) at x=105, y=95 -->
+                <text x="105" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH&#8323;</text>
+                <!-- Bond C1-C2 -->
+                <line x1="126" y1="95" x2="165" y2="95" stroke="currentColor" stroke-width="1.8"/>
+                <!-- C2 (C=O) at x=178, y=95 -->
+                <text x="178" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">C</text>
+                <!-- Double bond C=O upwards -->
+                <line x1="175" y1="84" x2="175" y2="58" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="181" y1="84" x2="181" y2="58" stroke="currentColor" stroke-width="1.8"/>
+                <text x="178" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">O</text>
+
+                <!-- Bond C2-O -->
+                <line x1="190" y1="95" x2="228" y2="95" stroke="currentColor" stroke-width="1.8"/>
+                <!-- Ester O at x=240, y=95 -->
+                <text x="240" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">O</text>
+
+                <!-- Bond O-CH2 -->
+                <line x1="252" y1="95" x2="290" y2="95" stroke="currentColor" stroke-width="1.8"/>
+                <!-- CH2 at x=310, y=95 -->
+                <text x="310" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH&#8322;</text>
+
+                <!-- Bond CH2-CH3 -->
+                <line x1="330" y1="95" x2="368" y2="95" stroke="currentColor" stroke-width="1.8"/>
+                <!-- Terminal CH3 at x=388, y=95 -->
+                <text x="388" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH&#8323;</text>
+
+                <!-- Callout 1: Acetyl CH3 -->
+                <line x1="105" y1="106" x2="105" y2="128" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="105" y="141" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">21.0 ppm</text>
+                <text x="105" y="154" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">~2.1 ppm (3H, s)</text>
+
+                <!-- Callout 2: Carbonyl C=O -->
+                <line x1="178" y1="106" x2="178" y2="128" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="178" y="141" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">171.2 ppm</text>
+                <text x="178" y="154" text-anchor="middle" font-size="8.5" fill="currentColor">(no attached H)</text>
+
+                <!-- Callout 3: O-CH2 -->
+                <line x1="310" y1="106" x2="310" y2="128" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="310" y="141" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">60.4 ppm</text>
+                <text x="310" y="154" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">~4.15 ppm (2H, q)</text>
+
+                <!-- Callout 4: Terminal CH3 -->
+                <line x1="388" y1="106" x2="388" y2="128" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="388" y="141" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">14.2 ppm</text>
+                <text x="388" y="154" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">~1.3 ppm (3H, t)</text>
+            </svg>
+        </div>
+
+        <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+            <thead>
+                <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+                    <th style="padding: 6px;">Structural Group</th>
+                    <th style="padding: 6px;">\(^{1}\text{H}\) NMR Shift (\(\delta\))</th>
+                    <th style="padding: 6px;">Multiplicity &amp; Integration</th>
+                    <th style="padding: 6px;">\(^{13}\text{C}\) NMR Shift (\(\delta\))</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+                    <td style="padding: 6px;"><strong>\(-\mathbf{C}\text{(=O)}-\text{O}-\)</strong> (ester carbonyl)</td>
+                    <td style="padding: 6px;">—</td>
+                    <td style="padding: 6px;">—</td>
+                    <td style="padding: 6px;">\(171.2\text{ ppm}\)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+                    <td style="padding: 6px;"><strong>\(-\text{O}-\mathbf{C}\mathbf{H}_2-\text{CH}_3\)</strong> (ethoxy methylene)</td>
+                    <td style="padding: 6px;">\(\sim 4.15\text{ ppm}\)</td>
+                    <td style="padding: 6px;">Quartet (\(2\text{H}\))</td>
+                    <td style="padding: 6px;">\(60.4\text{ ppm}\)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+                    <td style="padding: 6px;"><strong>\(\mathbf{C}\mathbf{H}_3-\text{C(=O)}-\)</strong> (acetyl methyl)</td>
+                    <td style="padding: 6px;">\(\sim 2.1\text{ ppm}\)</td>
+                    <td style="padding: 6px;">Singlet (\(3\text{H}\))</td>
+                    <td style="padding: 6px;">\(21.0\text{ ppm}\)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px;"><strong>\(-\text{CH}_2-\mathbf{C}\mathbf{H}_3\)</strong> (ethyl methyl)</td>
+                    <td style="padding: 6px;">\(\sim 1.3\text{ ppm}\)</td>
+                    <td style="padding: 6px;">Triplet (\(3\text{H}\))</td>
+                    <td style="padding: 6px;">\(14.2\text{ ppm}\)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="answer"><strong>Answer:</strong> The compound is <strong>ethyl acetate</strong> (\(\text{CH}_3\text{COOCH}_2\text{CH}_3\), IUPAC name: <em>ethyl ethanoate</em>), confirmed by \(\text{HDI} = 1\), the characteristic ethoxy \(2\text{H}\) quartet (\(\sim 4.15\text{ ppm}\)) and \(3\text{H}\) triplet (\(\sim 1.3\text{ ppm}\)), the acetyl \(3\text{H}\) singlet (\(\sim 2.1\text{ ppm}\)), and four distinct \(^{13}\text{C}\) signals at \(171.2\), \(60.4\), \(21.0\), and \(14.2\text{ ppm}\).</p>
+    </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 2</p>
+    <p><strong>2.</strong> Determine the molecular structure of the organic compound with molecular formula \(\text{C}_4\text{H}_{10}\text{O}\) from its \(400\text{ MHz}\) \(^{1}\text{H}\) NMR and proton-decoupled \(^{13}\text{C}\) NMR spectra recorded in \(\text{CDCl}_3\) shown below. Assign all proton and carbon signals.</p>
+
+    <figure style="text-align:center;">
+        <div style="margin: 10px 0; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 10px;">
+            <svg viewBox="0 0 560 305" style="max-width: 100%; height: auto;">
+                <!-- TOP PANEL: 400 MHz 1H NMR -->
+                <text x="275" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">400 MHz &#185;H NMR Spectrum (CDCl&#8323;)</text>
+                <text x="520" y="30" text-anchor="end" font-size="10" font-weight="bold" fill="currentColor">Molecular Formula: C&#8324;H&#8321;&#8320;O</text>
+
+                <!-- 1H Baseline & Ticks (5.0 ppm at x=45 to 0.0 ppm at x=515; 94 px/ppm) -->
+                <line x1="45" y1="120" x2="520" y2="120" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="45" y1="120" x2="45" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="45" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">5.0</text>
+                <line x1="92" y1="120" x2="92" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="139" y1="120" x2="139" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="139" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">4</text>
+                <line x1="186" y1="120" x2="186" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="233" y1="120" x2="233" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="233" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">3</text>
+                <line x1="280" y1="120" x2="280" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="327" y1="120" x2="327" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="327" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">2</text>
+                <line x1="374" y1="120" x2="374" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="421" y1="120" x2="421" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="421" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">1</text>
+                <line x1="468" y1="120" x2="468" y2="124" stroke="currentColor" stroke-width="1"/>
+                <line x1="515" y1="120" x2="515" y2="126" stroke="currentColor" stroke-width="1.2"/>
+                <text x="515" y="137" text-anchor="middle" font-size="9.5" fill="currentColor">0.0</text>
+                <text x="280" y="150" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Chemical Shift (ppm)</text>
+
+                <!-- 1H Peaks -->
+                <!-- Septet at ~3.5 ppm (x=186), 1H -->
+                <polyline points="174,120 175.5,118 177,120 179,115 181,120 183,111 185,120 187,108 189,120 191,111 193,120 195,115 197,120 198.5,118 200,120" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+                <text x="187" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">1H</text>
+
+                <!-- Singlet at ~3.12 ppm (x=221.7), 3H -->
+                <polyline points="220.2,120 221.7,48 223.2,120" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="221.7" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">3H</text>
+
+                <!-- Doublet at ~1.15 ppm (x=406.9), 6H -->
+                <polyline points="402.5,120 404.3,68 406.1,120 407.7,120 409.5,68 411.3,120" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="406.9" y="61" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">6H</text>
+
+                <!-- TMS at 0.0 ppm (x=515) -->
+                <line x1="515" y1="120" x2="515" y2="103" stroke="currentColor" stroke-width="1.4"/>
+                <text x="515" y="97" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">TMS</text>
+
+                <!-- Divider -->
+                <line x1="25" y1="160" x2="535" y2="160" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.35"/>
+
+                <!-- BOTTOM PANEL: Proton-Decoupled 13C NMR -->
+                <text x="275" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Proton-Decoupled &#185;&#179;C NMR Spectrum (CDCl&#8323;)</text>
+
+                <!-- 13C Baseline & Ticks (100 ppm at x=45 to 0 ppm at x=515; 4.70 px/ppm) -->
+                <line x1="45" y1="268" x2="520" y2="268" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="45" y1="268" x2="45" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="45" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">100</text>
+                <line x1="92" y1="268" x2="92" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="139" y1="268" x2="139" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="186" y1="268" x2="186" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="186" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">70</text>
+                <line x1="233" y1="268" x2="233" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="280" y1="268" x2="280" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="280" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">50</text>
+                <line x1="327" y1="268" x2="327" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="374" y1="268" x2="374" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="421" y1="268" x2="421" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="421" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">20</text>
+                <line x1="468" y1="268" x2="468" y2="272" stroke="currentColor" stroke-width="1"/>
+                <line x1="515" y1="268" x2="515" y2="274" stroke="currentColor" stroke-width="1.2"/>
+                <text x="515" y="285" text-anchor="middle" font-size="9.5" fill="currentColor">0</text>
+                <text x="280" y="298" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Chemical Shift (ppm)</text>
+
+                <!-- 13C Peaks -->
+                <!-- 73.1 ppm -> x=171.4 -->
+                <line x1="171.4" y1="268" x2="171.4" y2="206" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="171.4" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">73.1</text>
+
+                <!-- 55.8 ppm -> x=252.7 -->
+                <line x1="252.7" y1="268" x2="252.7" y2="206" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="252.7" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">55.8</text>
+
+                <!-- 21.8 ppm -> x=412.5 -->
+                <line x1="412.5" y1="268" x2="412.5" y2="206" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="412.5" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">21.8</text>
+
+                <!-- TMS at 0 ppm -> x=515 -->
+                <line x1="515" y1="268" x2="515" y2="245" stroke="currentColor" stroke-width="1.4"/>
+                <text x="515" y="239" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">TMS</text>
+            </svg>
+        </div>
+        <figcaption><strong>Fig 2</strong> \(400\text{ MHz}\) \(^{1}\text{H}\) NMR (top) and proton-decoupled \(^{13}\text{C}\) NMR (bottom) spectra of \(\text{C}_4\text{H}_{10}\text{O}\) in \(\text{CDCl}_3\).</figcaption>
+    </figure>
+
+    <details class="solution">
+    <summary>Solution</summary>
+    <div class="solution-body">
+        <p><strong>Step 1: Calculate the Hydrogen Deficiency Index (HDI / Degree of Unsaturation)</strong></p>
+        <p>For the molecular formula \(\text{C}_4\text{H}_{10}\text{O}\) (\(n = 4\) carbons, \(\text{H} = 10\) hydrogens; oxygen does not affect the hydrogen count):</p>
+        \[
+            \text{HDI} = \frac{(2n + 2) - \text{H}}{2} = \frac{(2(4) + 2) - 10}{2} = \frac{10 - 10}{2} = 0
+        \]
+        <p>An \(\text{HDI}\) of \(0\) proves that the molecule is <strong>completely saturated</strong> (no rings and no double bonds). With one oxygen atom and no alcohol \(-\text{OH}\) proton evident, the compound must be a saturated <strong>acyclic ether</strong> (\(\text{R}-\text{O}-\text{R}'\)).</p>
+
+        <hr>
+
+        <p><strong>Step 2: Analyze the \(^{1}\text{H}\) NMR Spectrum (Splitting &amp; Chemical Shifts)</strong></p>
+        <p>Total proton integration \(= 6\text{H} + 3\text{H} + 1\text{H} = 10\text{H}\), accounting for all ten hydrogens:</p>
+        <ol>
+            <li><strong>\(6\text{H}\) Doublet at \(\delta \approx 1.15\text{ ppm}\) and \(1\text{H}\) Septet at \(\delta \approx 3.5\text{ ppm}\):</strong>
+                <ul>
+                    <li>A \(6\text{H}\) doublet paired with a \(1\text{H}\) septet is the unmistakable hallmark of an <strong>isopropyl group (\(-\text{CH}(\text{CH}_3)_2\))</strong>.</li>
+                    <li>The two methyl groups (\(2 \times -\text{CH}_3 = 6\text{H}\)) are chemically equivalent by symmetry and sit next to \(n = 1\) methine proton (\(-\text{CH}-\)), splitting into \(1 + 1 = 2\) peaks (<strong>doublet</strong>) at \(1.15\text{ ppm}\).</li>
+                    <li>Conversely, the single methine proton (\(1\text{H}\)) has \(n = 6\) equivalent neighboring methyl protons, splitting into \(6 + 1 = 7\) peaks (<strong>septet</strong>). Its strong downfield shift to \(3.5\text{ ppm}\) places it directly on the electronegative ether oxygen: <strong>\(-\text{O}-\text{CH}(\text{CH}_3)_2\)</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>\(3\text{H}\) Singlet at \(\delta \approx 3.1\text{ ppm}\):</strong>
+                <ul>
+                    <li>This \(3\text{H}\) signal has \(n = 0\) adjacent protons, appearing as a sharp <strong>singlet</strong>.</li>
+                    <li>Its deshielded chemical shift at \(3.1\text{ ppm}\) shows that this methyl group is also attached directly to the ether oxygen: <strong>\(\text{CH}_3-\text{O}-\)</strong> (a methoxy group).</li>
+                </ul>
+            </li>
+        </ol>
+
+        <hr>
+
+        <p><strong>Step 3: Assemble the Structure &amp; Verify with \(^{13}\text{C}\) NMR</strong></p>
+        <p>Connecting the methoxy group (\(\text{CH}_3-\text{O}-\)) and the isopropyl group (\(-\text{CH}(\text{CH}_3)_2\)) gives <strong>2-methoxypropane</strong> (commonly known as <strong>isopropyl methyl ether</strong>), \(\text{CH}_3-\text{O}-\text{CH}(\text{CH}_3)_2\).</p>
+        <p>Although the molecule contains 4 carbons, its proton-decoupled \(^{13}\text{C}\) NMR spectrum shows only <strong>3 signals</strong> because the two isopropyl methyl carbons are chemically equivalent:</p>
+        <ul>
+            <li><strong>\(73.1\text{ ppm}\):</strong> Oxygen-attached methine carbon (\(-\text{O}-\mathbf{C}\text{H}(\text{CH}_3)_2\)), shifted furthest downfield due to both the attached oxygen atom and the two \(\beta\)-methyl substituents.</li>
+            <li><strong>\(55.8\text{ ppm}\):</strong> Methoxy methyl carbon (\(\mathbf{C}\text{H}_3-\text{O}-\)), characteristic of a primary \(\text{O}-\text{CH}_3\) carbon.</li>
+            <li><strong>\(21.8\text{ ppm}\):</strong> Two chemically equivalent isopropyl methyl carbons (\(-\text{CH}(\mathbf{C}\text{H}_3)_2\)), furthest from the oxygen atom.</li>
+        </ul>
+
+        <div style="margin: 14px 0; text-align: center; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 10px;">
+            <svg viewBox="0 0 540 190" style="max-width: 100%; height: auto;">
+                <text x="270" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Complete Spectral Assignment: 2-Methoxypropane (C&#8324;H&#8321;&#8320;O)</text>
+
+                <!-- Legend -->
+                <rect x="385" y="28" width="142" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+                <circle cx="396" cy="40" r="3.5" fill="#2563eb"/>
+                <text x="405" y="43" font-size="9" font-weight="bold" fill="#2563eb">&#185;H NMR Shift (ppm)</text>
+                <circle cx="396" cy="54" r="3.5" fill="#dc2626"/>
+                <text x="405" y="57" font-size="9" font-weight="bold" fill="#dc2626">&#185;&#179;C NMR Shift (ppm)</text>
+
+                <!-- Molecular Structure: CH3 - O - CH(CH3)2 -->
+                <!-- Methoxy CH3 at x=125, y=105 -->
+                <text x="125" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH&#8323;</text>
+                <!-- Bond CH3-O -->
+                <line x1="146" y1="105" x2="188" y2="105" stroke="currentColor" stroke-width="1.8"/>
+                <!-- Ether O at x=200, y=105 -->
+                <text x="200" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">O</text>
+                <!-- Bond O-CH -->
+                <line x1="212" y1="105" x2="254" y2="105" stroke="currentColor" stroke-width="1.8"/>
+                <!-- Methine CH at x=272, y=105 -->
+                <text x="272" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH</text>
+
+                <!-- Branch up-right to top CH3 -->
+                <line x1="286" y1="96" x2="324" y2="74" stroke="currentColor" stroke-width="1.8"/>
+                <text x="344" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH&#8323;</text>
+
+                <!-- Branch down-right to bottom CH3 -->
+                <line x1="286" y1="114" x2="324" y2="136" stroke="currentColor" stroke-width="1.8"/>
+                <text x="344" y="144" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">CH&#8323;</text>
+
+                <!-- Callout 1: Methoxy CH3 -->
+                <line x1="125" y1="116" x2="125" y2="144" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="125" y="157" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">55.8 ppm</text>
+                <text x="125" y="170" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">3.1 ppm (3H, s)</text>
+
+                <!-- Callout 2: Methine CH -->
+                <line x1="272" y1="116" x2="272" y2="144" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="272" y="157" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">73.1 ppm</text>
+                <text x="272" y="170" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">3.5 ppm (1H, septet)</text>
+
+                <!-- Callout 3: Equivalent Isopropyl CH3 groups -->
+                <path d="M 365,69 Q 382,105 365,141" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2,2"/>
+                <text x="442" y="96" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">21.8 ppm (2 &#215; CH&#8323;)</text>
+                <text x="442" y="109" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">1.15 ppm (6H, d)</text>
+                <text x="442" y="121" text-anchor="middle" font-size="8.5" fill="currentColor">(chemically equivalent)</text>
+            </svg>
+        </div>
+
+        <table style="width:100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94em;">
+            <thead>
+                <tr style="border-bottom: 2px solid currentColor; text-align: left;">
+                    <th style="padding: 6px;">Structural Group</th>
+                    <th style="padding: 6px;">\(^{1}\text{H}\) NMR Shift (\(\delta\))</th>
+                    <th style="padding: 6px;">Multiplicity &amp; Integration</th>
+                    <th style="padding: 6px;">\(^{13}\text{C}\) NMR Shift (\(\delta\))</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+                    <td style="padding: 6px;"><strong>\(-\text{O}-\mathbf{C}\mathbf{H}(\text{CH}_3)_2\)</strong> (isopropyl methine)</td>
+                    <td style="padding: 6px;">\(\sim 3.5\text{ ppm}\)</td>
+                    <td style="padding: 6px;">Septet (\(1\text{H}\))</td>
+                    <td style="padding: 6px;">\(73.1\text{ ppm}\)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+                    <td style="padding: 6px;"><strong>\(\mathbf{C}\mathbf{H}_3-\text{O}-\)</strong> (methoxy methyl)</td>
+                    <td style="padding: 6px;">\(\sim 3.1\text{ ppm}\)</td>
+                    <td style="padding: 6px;">Singlet (\(3\text{H}\))</td>
+                    <td style="padding: 6px;">\(55.8\text{ ppm}\)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px;"><strong>\(-\text{CH}(\mathbf{C}\mathbf{H}_3)_2\)</strong> (two equivalent methyls)</td>
+                    <td style="padding: 6px;">\(\sim 1.15\text{ ppm}\)</td>
+                    <td style="padding: 6px;">Doublet (\(6\text{H}\))</td>
+                    <td style="padding: 6px;">\(21.8\text{ ppm}\)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="answer"><strong>Answer:</strong> The compound is <strong>2-methoxypropane</strong> (<strong>isopropyl methyl ether</strong>, \(\text{CH}_3\text{OCH}(\text{CH}_3)_2\)), confirmed by \(\text{HDI} = 0\), the isopropyl \(6\text{H}\) doublet (\(1.15\text{ ppm}\)) and \(1\text{H}\) septet (\(3.5\text{ ppm}\)), the methoxy \(3\text{H}\) singlet (\(3.1\text{ ppm}\)), and three \(^{13}\text{C}\) signals at \(73.1\), \(55.8\), and \(21.8\text{ ppm}\).</p>
+    </div>
+    </details>
+</div>
+
+
+        <hr>  
+    </div>
+</body>
+</html>
